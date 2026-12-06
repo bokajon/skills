@@ -33,7 +33,7 @@ Then install a skill by name:
 | `lie-detector` | Makes your agent measure claims like faster, smaller or unused |
 | `measure-ui` | Checks a web page with measured numbers instead of by eye |
 | `media-review` | Checks generated images, audio and video against your brief |
-| `mission-brief` | Collects small wishes and builds them together in one batch |
+| `mission-brief` | Collects small tasks and builds them together in one batch |
 | `morning-paper` | After a break, shows where your work stands in one report |
 | `nothing-lost` | Backs up before a big rewrite, then checks that no line got lost |
 | `now-and-then` | Remembers decisions and open points, so every session knows them |
