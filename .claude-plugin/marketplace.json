@@ -4,6 +4,7 @@
     "name": "Jakob Christensen",
     "url": "https://jakobchristensen.com"
   },
+  "description": "Free skills for coding agents by Jakob Christensen, one plugin per skill.",
   "plugins": [
     {
       "name": "am-i-done",
