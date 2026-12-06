@@ -23,6 +23,8 @@ Skill folders: where your agent keeps its skills, `<skills folder>/<name>/SKILL.
 
 Before reading, name the model, the number of sessions (`list_sessions`) and the readers. On the most expensive model, ask for a mid-priced one first (cold-case's cost rule). More than 15 sessions to read: at most two cheap-model readers. More agents only after the user agrees. Read each session once: steps 3 and 8 share one read.
 
+**One run, one session.** Every follow-up session the crew starts is one more row in the sidebar it is trying to shorten. Hand over to a fresh session only when the context really gets large, and let the state file carry the resume.
+
 ## Step 1: strays
 
 Read `strays` parts 1 and 2. Repos: every folder you name (your projects folder and the drives you work on) that holds a `.git` folder. A `.git` file marks a worktree, skip it. Keep an exclusion list for stale clones. Ask the push question now, once for all repos, with commit counts: the later steps compare against the remote default branch, and unpushed landed work looks unlanded to them. Part 3 of `strays` (the pushes) runs only on a yes. Without a push, the report marks such worktrees "landed locally, not pushed". A push updates the local remote ref, so run the later steps after it.
@@ -33,7 +35,7 @@ Read `attic` in full (it is short). It reads no events and shortens the reading 
 
 ## Step 3: tidy-sessions
 
-Read `tidy-sessions` steps 0 to 4a and its "Waiting report". Archive without asking (the request is the permission). The 4b box waits for step 7. Write rescued soft points to the scratch folder, not the system temp folder. Write the settled, kept and waiting lists to the state file. The waiting sessions are the input of step 8.
+Read `tidy-sessions` steps 0 to 4a, including its idle rule and chains as one unit, and its "Waiting report". Archive without asking (the request is the permission). The 4b box waits for step 7. Write rescued soft points to the scratch folder, not the system temp folder. Write the settled, kept and waiting lists to the state file. The waiting sessions are the input of step 8.
 
 ## Step 4: tidy-worktrees
 
@@ -45,7 +47,7 @@ If the app offers a worktree clean-up tool (30/60/90 days inactive, sessions and
 
 ## Step 6: one box
 
-One box (max 4 questions), each option with pro, con and recommendation: `git worktree prune` for prunable entries, the 4b sessions of `tidy-sessions`, optional step 5. A yes runs the matching command from the single skill. In away or show-only mode: no box, everything goes to the report.
+One box (max 4 questions), each option with pro, con and recommendation: `git worktree prune` for prunable entries, the 4b sessions of `tidy-sessions` (a chain is one line), optional step 5. A yes runs the matching command from the single skill. In away or show-only mode: no box, everything goes to the report.
 
 ## Step 7: tidy-worktrees again
 
@@ -63,8 +65,8 @@ This session itself is sealed last, with the final report after step 10, and onl
 
 ## Step 10: attic again
 
-Run `attic` once more, so the parents freed by step 9 and the sealed leaves are archived in this run. One exception to its step 2: a session this run sealed in step 9 is a candidate without the 20-minute wait, because step 9 has just checked that nothing runs or waits there. A running session still stays. Every other session keeps the 20-minute rule, and so does `/attic` on its own. In show-only mode, list "would archive" and change nothing. If step 9 sealed nothing and step 2 kept no parent, skip it with one line in the report.
+Run `attic` once more, so the parents freed by step 9 and the sealed leaves are archived in this run. One exception to its step 2: a session this run sealed in step 9 is a candidate without the 20-minute wait, because step 9 has just checked that nothing runs or waits there. A running session still stays. Every other session keeps the 20-minute rule, and so does `/attic` on its own. Own earlier parts: the sessions of this run's own series (an earlier crew part that started this one, found through the session's started-by link or a title ending in "part N") are settled by hand-off, so archive them here, except this session. Check their endings for an open question first. In show-only mode, list "would archive" and change nothing. If step 9 sealed nothing and step 2 kept no parent, skip it with one line in the report.
 
 ## Report
 
-One short block per step: counts taken from this run's results, what was kept and why, "not checked" where it applies, every "Needs your attention" line from the single skills. State the mode on top. A step that was skipped or failed says so in one line.
+One short block per step: counts taken from this run's results, what was kept and why, "not checked" where it applies, every "Needs your attention" line from the single skills. State the mode on top. Then one table of every session still in the sidebar with its bucket and one-line reason (the `tidy-sessions` report). A step that was skipped or failed says so in one line.
