@@ -7,7 +7,7 @@ This repo is a Claude Code plugin marketplace with 26 free skills for coding age
 Add the marketplace once:
 
 ```
-/plugin marketplace add bokajon/agent-skills
+/plugin marketplace add bokajon/skills
 ```
 
 Then install a skill by name:
