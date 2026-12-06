@@ -1,0 +1,10 @@
+{
+  "name": "attic",
+  "description": "Archive every session in the Claude desktop app whose title starts with the check mark ✓, and keep their sub-sessions unless those carry a check mark too. Use with /attic, or when the user explicitly asks to archive all ticked or check-marked sessions. Not for judging whether a session is really finished and never for deleting.",
+  "author": {
+    "name": "Jakob Christensen",
+    "url": "https://jakobchristensen.com"
+  },
+  "homepage": "https://jakobchristensen.com/skills/attic/",
+  "license": "MIT"
+}

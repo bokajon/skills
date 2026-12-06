@@ -1,0 +1,10 @@
+{
+  "name": "tidy-worktrees",
+  "description": "Remove local git worktrees and branches whose work has safely landed in the default branch and whose worktree is clean, and keep everything else. Use when the user asks to tidy up, clean up or remove old worktrees and branches in a git repository, or asks which ones would be removed. Needs only git and runs in any tool. Not for pushing unpushed work, not for the single worktree a session just finished with, not for remote branches and not for archiving sessions in an app.",
+  "author": {
+    "name": "Jakob Christensen",
+    "url": "https://jakobchristensen.com"
+  },
+  "homepage": "https://jakobchristensen.com/skills/tidy-worktrees/",
+  "license": "MIT"
+}

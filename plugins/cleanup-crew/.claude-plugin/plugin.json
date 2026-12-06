@@ -1,0 +1,10 @@
+{
+  "name": "cleanup-crew",
+  "description": "Runs the whole tidy-up in one fixed order by conducting six single skills - strays, attic, tidy-sessions, tidy-worktrees (a second time after the questions), cold-case, stamped, attic (a second time after the seals). Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes \"show only\" (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.",
+  "author": {
+    "name": "Jakob Christensen",
+    "url": "https://jakobchristensen.com"
+  },
+  "homepage": "https://jakobchristensen.com/skills/cleanup-crew/",
+  "license": "MIT"
+}

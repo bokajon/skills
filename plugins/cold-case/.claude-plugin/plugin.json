@@ -1,0 +1,10 @@
+{
+  "name": "cold-case",
+  "description": "Gathers every open question, pending approval or decision that sessions in the Claude desktop app's sidebar are waiting on and packs them into clickable boxes (up to 4 questions per box) so you can answer them all in one pass, each with a link to its session. In every question the recommended option comes first, and answering \"R\" means \"take the recommended option\". Use when the user asks for all open questions, an inbox of decisions, \"what is waiting on me, let me answer it now\", pending approvals, open start cards for new sessions or blocked chats across many sessions. By default it reads only sessions without a check mark that were active in the last 3 days, and says what the run costs before it starts. Not for archiving or cleaning up sessions, not for judging whether a task is finished, and never for answering on the user's behalf.",
+  "author": {
+    "name": "Jakob Christensen",
+    "url": "https://jakobchristensen.com"
+  },
+  "homepage": "https://jakobchristensen.com/skills/cold-case/",
+  "license": "MIT"
+}

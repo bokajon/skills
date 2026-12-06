@@ -1,0 +1,10 @@
+{
+  "name": "tidy-sessions",
+  "description": "Archive every finished or superseded session in the Claude desktop app's session list so the sidebar stays short. Use only when the user asks to tidy up, clean up or archive their Claude Code sessions in the desktop app (not code, files or git), or asks which sessions would be archived or which are waiting for them. Not for deleting sessions and not for the running session. To remove landed git worktrees and branches without the desktop app, use the tidy-worktrees skill.",
+  "author": {
+    "name": "Jakob Christensen",
+    "url": "https://jakobchristensen.com"
+  },
+  "homepage": "https://jakobchristensen.com/skills/tidy-sessions/",
+  "license": "MIT"
+}

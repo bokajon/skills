@@ -1,0 +1,165 @@
+{
+  "name": "jakob-christensen",
+  "owner": {
+    "name": "Jakob Christensen",
+    "url": "https://jakobchristensen.com"
+  },
+  "plugins": [
+    {
+      "name": "am-i-done",
+      "source": "./plugins/am-i-done",
+      "description": "Checks whether the whole task is finished before the user closes a chat - this conversation, every session it started, the session that started it, other parts of the same /fresh series, and the git and deploy state - and answers with a green \"done, you can close this chat\", an orange \"nothing open found, but not everything checked\" or a red \"not yet\" plus the list of open points. Use with /am-i-done, or when the user asks whether the whole task is finished or the chat can be closed (\"am I done with this whole task?\", \"can I close this chat?\", \"anything left?\", \"bin ich fertig?\", \"kann ich den Chat schließen?\"). Not for a single build, test, commit or deploy (\"did the build finish?\"), not for a project-wide backlog (\"what is still open in this project?\"), not for action requests (\"wrap this up\", \"commit and push\"), not for archiving sessions (that is tidy-sessions), not for handing unfinished work to a new session (that is fresh), and it does not fix the open points it finds.",
+      "homepage": "https://jakobchristensen.com/skills/am-i-done/"
+    },
+    {
+      "name": "attic",
+      "source": "./plugins/attic",
+      "description": "Archive every session in the Claude desktop app whose title starts with the check mark ✓, and keep their sub-sessions unless those carry a check mark too. Use with /attic, or when the user explicitly asks to archive all ticked or check-marked sessions. Not for judging whether a session is really finished and never for deleting.",
+      "homepage": "https://jakobchristensen.com/skills/attic/"
+    },
+    {
+      "name": "blindfold",
+      "source": "./plugins/blindfold",
+      "description": "Blind, countable evidence of whether a prompt, skill or agent change really does better than the old version and than a baseline without it, or an audit that calibrates blind readers on known bad and good examples before a clean result over many texts is trusted. Use when the user asks for a blind or counted test of whether a change helps, or wants many texts read by calibrated blind readers. Not for wording or typo fixes, plain diffs or changes that add no new logic.",
+      "homepage": "https://jakobchristensen.com/skills/blindfold/"
+    },
+    {
+      "name": "cheap-agents",
+      "source": "./plugins/cheap-agents",
+      "description": "Decides whether to hand part of a task to another agent or session, picks the cheapest model and effort that does that part well, writes a brief the helper can build from, and checks what comes back before relying on it. Use when a task has independent parts, a long search or read, work that should run in parallel or in the background, or when the user asks for agents, sub-sessions or lower token or model cost. Not for small tasks that can be finished in a few tool calls.",
+      "homepage": "https://jakobchristensen.com/skills/cheap-agents/"
+    },
+    {
+      "name": "chop-shop",
+      "source": "./plugins/chop-shop",
+      "description": "Cut a single-mesh 3D model (a robot, vehicle, turret, machine or piece of furniture from an AI generator or any file Blender imports) into named parts with pivots, give the parts moving clips without a skeleton, and export GLB, optional FBX for Unreal or Unity, and optional STL per part for 3D printing. Use when a 3D model that is one solid piece should get wheels, arms, doors, drawers, antennas or hanging lamps that move on their own, when you need an exploded view of a machine, or when you want a quick motion test of a model. Soft parts such as rope, sack, canopy, hose or sling are cut and marked with a soft role, and a small bundled runtime simulates them in your game or viewer instead of a clip. Not for soft skinned characters that bend at the joints (use an auto-rigger), not for textures or modelling from scratch.",
+      "homepage": "https://jakobchristensen.com/skills/chop-shop/"
+    },
+    {
+      "name": "cleanup-crew",
+      "source": "./plugins/cleanup-crew",
+      "description": "Runs the whole tidy-up in one fixed order by conducting six single skills - strays, attic, tidy-sessions, tidy-worktrees (a second time after the questions), cold-case, stamped, attic (a second time after the seals). Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes \"show only\" (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.",
+      "homepage": "https://jakobchristensen.com/skills/cleanup-crew/"
+    },
+    {
+      "name": "cold-case",
+      "source": "./plugins/cold-case",
+      "description": "Gathers every open question, pending approval or decision that sessions in the Claude desktop app's sidebar are waiting on and packs them into clickable boxes (up to 4 questions per box) so you can answer them all in one pass, each with a link to its session. In every question the recommended option comes first, and answering \"R\" means \"take the recommended option\". Use when the user asks for all open questions, an inbox of decisions, \"what is waiting on me, let me answer it now\", pending approvals, open start cards for new sessions or blocked chats across many sessions. By default it reads only sessions without a check mark that were active in the last 3 days, and says what the run costs before it starts. Not for archiving or cleaning up sessions, not for judging whether a task is finished, and never for answering on the user's behalf.",
+      "homepage": "https://jakobchristensen.com/skills/cold-case/"
+    },
+    {
+      "name": "fingerprints",
+      "source": "./plugins/fingerprints",
+      "description": "Checks a folder before it is shared or published, most often a skill folder. Runs a bundled script that finds private words, absolute and home paths, email addresses, keys and tokens, and for a skill folder also wrong or missing SKILL.md fields and terms that belong to one tool, then reports what to fix. Use when the user is about to share, publish, zip or push a skill, repository, project or site folder, or asks whether it is safe to release. Not a replacement for a dedicated secret scanner, and not for judging whether the content is any good.",
+      "homepage": "https://jakobchristensen.com/skills/fingerprints/"
+    },
+    {
+      "name": "fresh",
+      "source": "./plugins/fresh",
+      "description": "Ends a long or finished session cleanly - writes a handoff file without asking, names the model and effort for the next session, numbers the sessions of one task (part 1, part 2, ...) so the newest is always clear, and offers a fresh one. Also resumes work from a handoff file or after a crash or stop: it checks the real state first, names every difference from the handoff, then continues. Use at a natural break when the context is large (about 150k tokens), after a pause of over an hour on a context of 60k tokens or more, when the user moves to a different task with unfinished work behind, after image-heavy work, or when a task is merged and other work follows. Also use it to resume, when a session starts from a handoff file or from handoff text pasted into its first message, or the user says to continue after a crash or stop. Not for sessions with nothing to carry over, and never before the current request is done.",
+      "homepage": "https://jakobchristensen.com/skills/fresh/"
+    },
+    {
+      "name": "lanes",
+      "source": "./plugins/lanes",
+      "description": "How several agent sessions work on one git repository at the same time without breaking each other. One worktree and branch per session, a main checkout that stays clean and is only the integration target, named-file staging, a check before every commit, and a bundled script that integrates a branch one at a time (merge and full check in a temporary worktree, fast-forward only). Use when starting work in a repository other sessions also use, when finishing a branch that must reach the default branch, or when the user asks to set up parallel agent sessions in a project. Not for projects that integrate only through hosted pull requests.",
+      "homepage": "https://jakobchristensen.com/skills/lanes/"
+    },
+    {
+      "name": "lie-detector",
+      "source": "./plugins/lie-detector",
+      "description": "Measures performance, timing, size, share, ranking and unused-code claims about software itself, with a warm-up, repeated runs, median and spread, a machine-load check and runtime values taken from the running app and not from test fixtures. Use when about to report or confirm that something is faster, slower, smaller, under a time limit, the largest, a given share of a folder or bundle, a frame rate, a load time, or unused or dead code. For a single fixed fact that can be read directly (a line count, one file's size) one command is enough and no repetition applies. It does not review other people's claims or reports.",
+      "homepage": "https://jakobchristensen.com/skills/lie-detector/"
+    },
+    {
+      "name": "measure-ui",
+      "source": "./plugins/measure-ui",
+      "description": "Checks the layout and behavior of a web page in a real browser with measured numbers instead of judging by eye. Sets the viewport first, reports element sizes and positions as numbers, switches between items in more than one order, and keeps one tab open for before and after comparisons. Use it after a visual, CSS or interaction change to a page, when the user reports alignment, spacing, overflow, responsive or mobile problems or says something looks off, asks whether a layout works, or before declaring a UI change done or a page correct. It uses DOM numbers, not screenshots alone. Not for unit tests (they do no layout), backend-only or API changes, code review without a rendered page, or an environment without browser access.",
+      "homepage": "https://jakobchristensen.com/skills/measure-ui/"
+    },
+    {
+      "name": "media-review",
+      "source": "./plugins/media-review",
+      "description": "Check media made by another model (images, music, voices, video) against the requirement before the user sees it or before more money is spent on it. Turns the requirement into measurable checks, runs them on the actual result and not on the prompt, and says up front which requirements cannot be measured. Use when generating or receiving generated media, running a batch of generations, or being asked whether a generated result is good enough. Not for taste-only critique.",
+      "homepage": "https://jakobchristensen.com/skills/media-review/"
+    },
+    {
+      "name": "mission-brief",
+      "source": "./plugins/mission-brief",
+      "description": "Keeps one wish queue per project in a file and works it off as a single package. \"/mission-brief <wish>\" or \"put this on the queue: ...\" appends a dated line, \"/mission-brief\" alone shows the open lines, \"/mission-brief go\" or \"work the queue\" does every open line in one run with one check at the end, strikes the finished lines and reports each as done or not possible. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.",
+      "homepage": "https://jakobchristensen.com/skills/mission-brief/"
+    },
+    {
+      "name": "morning-paper",
+      "source": "./plugins/morning-paper",
+      "description": "One read-only overview of where your own work stands (not a news digest), for coming back after a break - coding sessions waiting for you, open items in the TODO lists of all your projects, unpushed or uncommitted git work, scheduled tasks and usage, in one report. Use with /morning-paper, with /morning-paper news N (N = hours, for example news 3, news 10, news 24) for the same report plus the important things that happened in the last N hours, with /morning-paper crash [N] (N = hours, default 6) to list the sessions a crash interrupted mid-work, with their git state, and resume them only after the user chooses, or when the user asks what is pending or open across projects (\"what's pending\", \"where was I\", \"what's waiting on me\", \"catch me up after my break\"). Changes nothing, except that crash mode sends a resume line to sessions the user picked. Not for cleaning up or archiving, not for answering the waiting questions, and not for checking whether one single task is finished.",
+      "homepage": "https://jakobchristensen.com/skills/morning-paper/"
+    },
+    {
+      "name": "nothing-lost",
+      "source": "./plugins/nothing-lost",
+      "description": "Guards a large rewrite of text or data files against silent loss: commits the old state, moves text verbatim, then runs a bundled script that checks line by line that no old line was lost. Lists every old line found in none of the new files and marks lines that changed on purpose instead of failing on them. Use when restructuring, shortening, splitting, merging or reformatting documents, rule files, content or data across many files (rough guide: 5 or more files, or a rewrite touching 100 or more lines), or when the user asks that nothing gets lost. Not for smaller edits.",
+      "homepage": "https://jakobchristensen.com/skills/nothing-lost/"
+    },
+    {
+      "name": "now-and-then",
+      "source": "./plugins/now-and-then",
+      "description": "Maintains a project's decision log (DECISIONS.md, append only, each line dated with its source) and a short STATE.md for the current state and open points. Use when the user states something that should outlive the task (a name, an assignment, a project rule, a choice between options, or a correction of something the agent did or assumed), when a project has these files, when a session that changed the state ends, and when the user asks to set the files up.",
+      "homepage": "https://jakobchristensen.com/skills/now-and-then/"
+    },
+    {
+      "name": "reroll",
+      "source": "./plugins/reroll",
+      "description": "Rerolls the last answer blind by handing the user's own request word for word to a brand-new session that has never seen the rejected answer. Use with /reroll, or when the user says \"reroll\", \"ask a fresh chat\" or \"try again without seeing your answer\", or wants an unanchored second attempt at an answer they disliked (ideas, brainstorm, tips, a plan). Not for fixing a factual error in the answer (just fix it) and not for continuing work.",
+      "homepage": "https://jakobchristensen.com/skills/reroll/"
+    },
+    {
+      "name": "stamped",
+      "source": "./plugins/stamped",
+      "description": "Seals a finished chat session so it is easy to spot in the session list - puts a check mark at the very start of the session title, marks the session completed, and ends the last message with a short bullet report and the word \"Done.\" as its own paragraph. Use when the user asks to mark a session as finished, done, sealed or ticked off, or says wrap up, finish or sign off for the session, or when another skill says to seal the session. The skill still checks every condition below itself before it seals. Not for a session that still has open work that is not written down with a date, pending operations, unresolved failures or open questions, not for archiving sessions (that is attic) or deleting them, and not for deciding whether the work is finished (that is a separate check).",
+      "homepage": "https://jakobchristensen.com/skills/stamped/"
+    },
+    {
+      "name": "strays",
+      "source": "./plugins/strays",
+      "description": "Find stray local git work (branches and commits not on the remote yet) and push it with safe pushes only - no force, each branch by its exact commit, the default branch only fast-forwarded. Shows an overview first and pushes nothing before the user agrees. Use when the user asks to push their already committed work, to find unpushed commits or branches, or to check what is only local. Not for staging or committing changes, opening pull requests, merging or resolving diverged branches.",
+      "homepage": "https://jakobchristensen.com/skills/strays/"
+    },
+    {
+      "name": "sweep",
+      "source": "./plugins/sweep",
+      "description": "Frees disk space on Windows drives (C: and others). Use with /sweep or when the user asks for space (\"C is full\", \"free up disk space\", \"find duplicate files\", \"what is eating my drive\"). Cleans rebuildable caches after one yes, shows the biggest folders of every drive, and finds duplicates, archives next to their extracted folder and big files in folders the user names, removed only by number after a second yes.",
+      "homepage": "https://jakobchristensen.com/skills/sweep/"
+    },
+    {
+      "name": "tidy-sessions",
+      "source": "./plugins/tidy-sessions",
+      "description": "Archive every finished or superseded session in the Claude desktop app's session list so the sidebar stays short. Use only when the user asks to tidy up, clean up or archive their Claude Code sessions in the desktop app (not code, files or git), or asks which sessions would be archived or which are waiting for them. Not for deleting sessions and not for the running session. To remove landed git worktrees and branches without the desktop app, use the tidy-worktrees skill.",
+      "homepage": "https://jakobchristensen.com/skills/tidy-sessions/"
+    },
+    {
+      "name": "tidy-worktrees",
+      "source": "./plugins/tidy-worktrees",
+      "description": "Remove local git worktrees and branches whose work has safely landed in the default branch and whose worktree is clean, and keep everything else. Use when the user asks to tidy up, clean up or remove old worktrees and branches in a git repository, or asks which ones would be removed. Needs only git and runs in any tool. Not for pushing unpushed work, not for the single worktree a session just finished with, not for remote branches and not for archiving sessions in an app.",
+      "homepage": "https://jakobchristensen.com/skills/tidy-worktrees/"
+    },
+    {
+      "name": "touch-grass",
+      "source": "./plugins/touch-grass",
+      "description": "Away mode. The user leaves for a longer while and the session works through the existing plan alone to the end, answers every question with its own recommendation, skips what only the user can decide, and ends with a colour-coded report of what was decided for them and what waits. Use when the user says they are away or unreachable (\"I'm away for a while\", \"I'll be gone for a while\", \"afk for a while\", \"touch grass\", \"gone fishing\", \"finish this without me\", \"work through the rest without me\") or types /touch-grass. Not for brief pauses (\"brb\", \"back in a minute\"), not for a single task the user is watching, and not when no plan or task list exists to work through.",
+      "homepage": "https://jakobchristensen.com/skills/touch-grass/"
+    },
+    {
+      "name": "unrobot",
+      "source": "./plugins/unrobot",
+      "description": "Turn text into prose that carries no marks of machine writing, based on the Wikipedia \"Signs of AI writing\" catalogue plus further prose tics (dramatic one-line closers, deep-sounding sayings, repeated sentence starts, \"not X, but Y\", inflated significance, brochure tone, vague attribution, em dashes, bold-label bullets, chatbot leftovers). Use when text should be de-AI'd, humanised, made \"less robotic\", or checked for AI tells before publishing: blog posts, web copy, emails, docs, game text, whole sites. Also use when the user asks to make text \"sound less like AI\" or to \"remove the AI tells\", or says a draft sounds like AI. Not for proofreading, grammar fixes, translation or tone changes unless AI tells are the stated concern.",
+      "homepage": "https://jakobchristensen.com/skills/unrobot/"
+    },
+    {
+      "name": "workaround",
+      "source": "./plugins/workaround",
+      "description": "Find another working route when the direct one is blocked by something outside your control (a tool fails or is missing, an API or feature is unavailable, a bug you cannot fix directly). Use when the user asks for a workaround or to get around a blocker, or when the direct route has failed for such a reason. Not for ordinary errors you can simply debug, and never for getting around a permission, an approval or a security check.",
+      "homepage": "https://jakobchristensen.com/skills/workaround/"
+    }
+  ]
+}

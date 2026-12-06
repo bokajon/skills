@@ -1,0 +1,166 @@
+{
+ "name": "mule",
+ "triangles": null,
+ "mode": "loose",
+ "rotate_z_deg": 90,
+ "consts": {},
+ "cuts": [],
+ "rules": [
+  {
+   "part": "body",
+   "when": "polys > 1700"
+  },
+  {
+   "part": "bell",
+   "when": "-0.04 < x < 0.14 and -0.43 < y < -0.28 and 0.08 < z < 0.28 and wx < 0.1"
+  },
+  {
+   "part": "weapon_arm",
+   "when": "x < -0.14 and y < 0.01 and z > 0.23"
+  },
+  {
+   "part": "lantern",
+   "when": "x > 0.22 and y < -0.17 and 0.2 < z < 0.42"
+  },
+  {
+   "part": "mower_bar",
+   "when": "y < -0.25 and z < 0.2"
+  },
+  {
+   "part": "wheel_right",
+   "when": "abs(x) > 0.13 and hi[2] < 0.22 and -0.27 < y < 0.4 and x < 0"
+  },
+  {
+   "part": "wheel_left",
+   "when": "abs(x) > 0.13 and hi[2] < 0.22 and -0.27 < y < 0.4"
+  },
+  {
+   "part": "key",
+   "when": "y > 0.345 and z < 0.4 and abs(x) < 0.1"
+  },
+  {
+   "part": "rear_handle",
+   "when": "y > 0.2 and z > 0.4"
+  },
+  {
+   "part": "front_grips",
+   "when": "y < 0.0 and z > 0.55"
+  },
+  {
+   "part": "windshield",
+   "when": "y < -0.19 and z > 0.17 and abs(x) < 0.16"
+  },
+  {
+   "part": "tank_right",
+   "when": "abs(x) > 0.14 and 0.03 < y < 0.34 and 0.23 < z < 0.42 and x < 0"
+  },
+  {
+   "part": "tank_left",
+   "when": "abs(x) > 0.14 and 0.03 < y < 0.34 and 0.23 < z < 0.42"
+  }
+ ],
+ "default": "body",
+ "parts": [
+  {
+   "name": "mule",
+   "parent": null,
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "role": "root",
+   "empty": true
+  },
+  {
+   "name": "body",
+   "parent": "mule",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "role": "body"
+  },
+  {
+   "name": "weapon_arm",
+   "parent": "body",
+   "pivot": [
+    -0.19,
+    -0.051,
+    0.409
+   ],
+   "role": "arm"
+  },
+  {
+   "name": "bell",
+   "parent": "body",
+   "pivot": "top",
+   "role": "hang"
+  },
+  {
+   "name": "lantern",
+   "parent": "body",
+   "pivot": "top",
+   "role": "hang"
+  },
+  {
+   "name": "mower_bar",
+   "parent": "body",
+   "pivot": [
+    0.045,
+    -0.19,
+    0.17
+   ],
+   "role": "turret"
+  },
+  {
+   "name": "wheel_right",
+   "parent": "body",
+   "pivot": "center",
+   "role": "wheel"
+  },
+  {
+   "name": "wheel_left",
+   "parent": "body",
+   "pivot": "center",
+   "role": "wheel"
+  },
+  {
+   "name": "key",
+   "parent": "body",
+   "pivot": "center",
+   "role": "antenna"
+  },
+  {
+   "name": "rear_handle",
+   "parent": "body",
+   "pivot": "center",
+   "role": "antenna"
+  },
+  {
+   "name": "front_grips",
+   "parent": "body",
+   "pivot": "center",
+   "role": "body"
+  },
+  {
+   "name": "windshield",
+   "parent": "body",
+   "pivot": "center",
+   "role": "body"
+  },
+  {
+   "name": "tank_right",
+   "parent": "body",
+   "pivot": "center",
+   "role": "hang"
+  },
+  {
+   "name": "tank_left",
+   "parent": "body",
+   "pivot": "center",
+   "role": "hang"
+  }
+ ]
+}

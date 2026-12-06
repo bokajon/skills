@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chop-shop viewer</title>
+<style>
+  :root { color-scheme: dark; --bg: #16161b; --ink: #e6e4dc; --dim: #8d8b84; --line: #34343c; --accent: #e0a040; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px system-ui, sans-serif; }
+  #side { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; padding: 12px; box-sizing: border-box; overflow: auto; border-right: 1px solid var(--line); background: var(--bg); z-index: 2; }
+  #view { position: fixed; inset: 0 0 0 260px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 16px 0 6px; }
+  button { display: block; width: 100%; margin: 3px 0; padding: 6px 8px; text-align: left; background: #20202a; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; font: inherit; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  #tree { font: 12px ui-monospace, monospace; line-height: 1.5; white-space: pre; color: var(--dim); }
+  #hint { color: var(--dim); }
+  @media (max-width: 640px) {
+    #side { position: relative; width: auto; border: 0; background: rgba(22,22,27,.85); max-height: 45vh; }
+    #view { inset: 0; z-index: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="side">
+  <strong>Chop-shop viewer</strong>
+  <p id="hint">Drop a .glb on this page, or open it as <code>index.html?src=model.glb</code> from a local web server.</p>
+  <h2>Clips</h2><div id="clips"></div>
+  <h2>Nodes</h2><div id="tree"></div>
+</div>
+<div id="view"></div>
+<script>
+  // three.js version pinned; the import map is built here
+  const base = 'https://cdn.jsdelivr.net/npm/three' + String.fromCharCode(64) + '0.160.0/';
+  const map = document.createElement('script');
+  map.type = 'importmap';
+  map.textContent = JSON.stringify({ imports: { 'three': base + 'build/three.module.js', 'three/addons/': base + 'examples/jsm/' } });
+  document.head.appendChild(map);
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x16161b);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x333340, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(3, 5, 4);
+scene.add(sun);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+const controls = new OrbitControls(camera, renderer.domElement);
+const clock = new THREE.Clock();
+let mixer = null, current = null, model = null;
+
+function resize() {
+  const w = view.clientWidth, h = view.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+function listTree(node, depth, lines) {
+  lines.push('  '.repeat(depth) + (node.name || '(unnamed)') + (node.isMesh ? ' *' : ''));
+  node.children.forEach((c) => listTree(c, depth + 1, lines));
+}
+
+function play(clip, button) {
+  if (current) current.stop();
+  mixer.stopAllAction();
+  document.querySelectorAll('#clips button').forEach((b) => b.classList.remove('on'));
+  if (!clip) return;
+  current = mixer.clipAction(clip);
+  current.reset().play();
+  button.classList.add('on');
+}
+
+function show(gltf) {
+  if (model) scene.remove(model);
+  model = gltf.scene;
+  scene.add(model);
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3()).length();
+  const centre = box.getCenter(new THREE.Vector3());
+  controls.target.copy(centre);
+  camera.position.copy(centre).add(new THREE.Vector3(0.8, 0.5, 1).normalize().multiplyScalar(size * 1.3));
+  controls.update();
+  mixer = new THREE.AnimationMixer(model);
+  current = null;
+  const clips = document.getElementById('clips');
+  clips.innerHTML = '';
+  for (const clip of gltf.animations) {
+    const b = document.createElement('button');
+    b.textContent = clip.name + ' (' + clip.duration.toFixed(1) + ' s)';
+    b.onclick = () => play(clip, b);
+    clips.appendChild(b);
+  }
+  const lines = [];
+  listTree(model, 0, lines);
+  document.getElementById('tree').textContent = lines.join('\n');
+  document.getElementById('hint').textContent = gltf.animations.length + ' clips, ' + lines.length + ' nodes (* = mesh).';
+}
+
+const loader = new GLTFLoader();
+function loadBuffer(buffer) {
+  loader.parse(buffer, '', show, (e) => { document.getElementById('hint').textContent = 'Could not read the file: ' + e.message; });
+}
+addEventListener('dragover', (e) => e.preventDefault());
+addEventListener('drop', (e) => {
+  e.preventDefault();
+  const file = e.dataTransfer.files[0];
+  if (file) file.arrayBuffer().then(loadBuffer);
+});
+const src = new URLSearchParams(location.search).get('src');
+if (src) fetch(src).then((r) => r.arrayBuffer()).then(loadBuffer);
+
+renderer.setAnimationLoop(() => {
+  if (mixer) mixer.update(clock.getDelta());
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
