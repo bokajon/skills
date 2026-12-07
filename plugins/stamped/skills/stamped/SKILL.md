@@ -23,6 +23,8 @@ Seal only when all of this holds. Read each point from the current state, never 
 - No background task, build or test run is still running, and the checks reflect the latest edits.
 - In a git repository with file changes: `git status` is clean (no uncommitted edits or unintended untracked files) and any requested push, merge or deploy has completed. Skip this point if the session changed no files.
 
+**Turns started by an event.** A turn that a notification started (a child session finished, or any other automated event) seals the session by the same checks when it ends with nothing open. Do not wait for the user to come back. The usual closing report is not repeated if the earlier turn already gave it.
+
 If one point fails, do not seal. Say which point and keep the title as it is. A check mark already on a title is not evidence that the work is finished: always check again.
 
 ## Steps
