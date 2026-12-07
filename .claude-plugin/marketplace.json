@@ -73,6 +73,12 @@
       "homepage": "https://jakobchristensen.com/skills/lie-detector/"
     },
     {
+      "name": "lost-and-found",
+      "source": "./plugins/lost-and-found",
+      "description": "Finds the user's own past questions, observations and ideas in their Claude Code chats again. Keeps a local copy of the messages the user typed (and only those), searches it by words, project and period, picks out the interesting questions of a period, and lists messages that sound like an idea the user wanted to keep. Use when the user wants to recover something they typed in an earlier Claude Code chat, asks where they asked or said something, or wants to review their own questions or ideas of a period. Not for restoring a whole deleted chat, not for assistant answers, not for searching the project or its files, and not for questions that sessions asked the user.",
+      "homepage": "https://jakobchristensen.com/skills/lost-and-found/"
+    },
+    {
       "name": "measure-ui",
       "source": "./plugins/measure-ui",
       "description": "Checks the layout and behavior of a web page in a real browser with measured numbers instead of judging by eye. Sets the viewport first, reports element sizes and positions as numbers, switches between items in more than one order, and keeps one tab open for before and after comparisons. Use it after a visual, CSS or interaction change to a page, when the user reports alignment, spacing, overflow, responsive or mobile problems or says something looks off, asks whether a layout works, or before declaring a UI change done or a page correct. It uses DOM numbers, not screenshots alone. Not for unit tests (they do no layout), backend-only or API changes, code review without a rendered page, or an environment without browser access.",

@@ -1,0 +1,10 @@
+{
+  "name": "lost-and-found",
+  "description": "Finds the user's own past questions, observations and ideas in their Claude Code chats again. Keeps a local copy of the messages the user typed (and only those), searches it by words, project and period, picks out the interesting questions of a period, and lists messages that sound like an idea the user wanted to keep. Use when the user wants to recover something they typed in an earlier Claude Code chat, asks where they asked or said something, or wants to review their own questions or ideas of a period. Not for restoring a whole deleted chat, not for assistant answers, not for searching the project or its files, and not for questions that sessions asked the user.",
+  "author": {
+    "name": "Jakob Christensen",
+    "url": "https://jakobchristensen.com"
+  },
+  "homepage": "https://jakobchristensen.com/skills/lost-and-found/",
+  "license": "MIT"
+}

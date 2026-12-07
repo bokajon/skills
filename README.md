@@ -1,6 +1,6 @@
 # Agent skills by Jakob Christensen
 
-This repo is a Claude Code plugin marketplace with 26 free skills for coding agents. Each skill is its own plugin, so you install only the ones you want. The repo is generated from the skill files published on https://jakobchristensen.com, so please do not edit it by hand.
+This repo is a Claude Code plugin marketplace with 27 free skills for coding agents. Each skill is its own plugin, so you install only the ones you want. The repo is generated from the skill files published on https://jakobchristensen.com, so please do not edit it by hand.
 
 ## Install
 
@@ -35,6 +35,7 @@ Codex does not read this marketplace. Every skill folder under `plugins/<skill>/
 | `fresh` | Spots when a session gets too long and hands the work to a fresh one |
 | `lanes` | Keeps agent sessions from overwriting each other's work in one repo |
 | `lie-detector` | Makes your agent measure claims like faster, smaller or unused |
+| `lost-and-found` | Finds the questions and ideas you once typed into a chat |
 | `measure-ui` | Checks a web page with measured numbers instead of by eye |
 | `media-review` | Checks generated images, audio and video against your brief |
 | `mission-brief` | Collects small tasks and builds them together in one batch |
