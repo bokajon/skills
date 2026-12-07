@@ -16,6 +16,10 @@ Then install a skill by name:
 /plugin install <skill>@jakob-christensen
 ```
 
+## Install in Codex
+
+Codex does not read this marketplace. Every skill folder under `plugins/<skill>/skills/<skill>/` is a plain skill folder with a `SKILL.md`, so copy the folder into `~/.agents/skills/` (the Codex documentation names `$HOME/.agents/skills` for personal skills) and restart Codex if the skill does not show up. Skills marked "for Claude Code Desktop" on https://jakobchristensen.com need that app's session tools and are not checked in Codex.
+
 ## Skills
 
 | Skill | What it does |
