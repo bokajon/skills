@@ -13,6 +13,7 @@ else works on that store, without any model:
              (default: last 30 days); candidates only, a model judges them
   forget     remove messages by id, session or project and never collect them again
   stats      size of the store and the period it covers
+  selftest   check the collect rules on a built-in sample
 
 Only the standard library is used. The store is one JSON line per message in
 messages.jsonl, plus files.json (which logs were already read) and
@@ -27,6 +28,8 @@ DEFAULT_LOGS = os.environ.get('LOSTFOUND_LOGS') or os.path.join(CONFIG, 'project
 # a message starting like this is a system or tool message, not typed text
 SKIP_START = ('<', 'Stop hook', 'Base directory for this skill', 'Caveat:', '[Request interrupted',
               'Background (from', 'This session is being continued')
+# the app puts reminder blocks in front of what the user typed; they are cut off first, the typed text stays
+LEADING_REMINDERS = re.compile(r'\A\s*(?:<system-reminder>.*?</system-reminder>\s*)+', re.S)
 IDEA_WORDS = re.compile(r"\b(merk\w*|sp[äa]ter|ideen?|idea|aufschreib\w*|notier\w*|festhalt\w*|nicht vergessen|"
                         r"remember|later|write (it )?down|note (it )?down|don.?t forget|todo)\b", re.I)
 # obvious secrets are replaced before anything is stored; this is a safety net, not a guarantee
@@ -108,6 +111,11 @@ def user_text(e):
     return c.strip() if isinstance(c, str) else ''
 
 
+def typed_text(e):
+    """The text the user typed: leading app reminder blocks removed. Empty if nothing typed is left."""
+    return LEADING_REMINDERS.sub('', user_text(e)).strip()
+
+
 def excluded_sets(p):
     ids, sessions, projects = set(), set(), set()
     if os.path.exists(p):
@@ -166,7 +174,7 @@ def cmd_collect(a):
                     if uid in seen or uid in x_ids:
                         n['dup'] += 1
                         continue
-                    t = user_text(e)
+                    t = typed_text(e)
                     if not t or t.startswith(SKIP_START):
                         n['filtered'] += 1
                         continue
@@ -339,6 +347,36 @@ def cmd_stats(a):
           f"{sum(len(m['text']) for m in ms)} characters, last collect {last}")
 
 
+def cmd_selftest(a):
+    import tempfile
+    rem = '<system-reminder>\nLinked sessions now: x\n</system-reminder>'
+
+    def rec(i, content):
+        return json.dumps({'type': 'user', 'uuid': 'u%d' % i, 'timestamp': '2026-12-07T10:00:0%dZ' % i, 'sessionId': 's1',
+                           'cwd': '/work/p', 'message': {'role': 'user', 'content': content}})
+    recs = [rec(1, 'plain question?'),
+            rec(2, rem + '\n\nwhy does this fail?'),
+            rec(3, [{'type': 'text', 'text': rem}, {'type': 'text', 'text': rem}, {'type': 'text', 'text': 'two blocks then text'}]),
+            rec(4, rem),
+            rec(5, '<command-name>/x</command-name>'),
+            rec(6, rem + ' This session is being continued from a previous conversation that ran out of context.'),
+            rec(7, 'mid ' + rem + ' stays')]
+    with tempfile.TemporaryDirectory() as d:
+        logs, store = os.path.join(d, 'logs'), os.path.join(d, 'store')
+        os.makedirs(os.path.join(logs, 'proj'))
+        with open(os.path.join(logs, 'proj', 's1.jsonl'), 'w', encoding='utf-8') as fh:
+            fh.write('\n'.join(recs) + '\n')
+        b = argparse.Namespace(store=store, logs=logs, max_chars=1500, rescan=False)
+        cmd_collect(b)
+        got = sorted(m['text'] for m in load(store))
+        want = sorted(['plain question?', 'why does this fail?', 'two blocks then text', 'mid ' + rem + ' stays'])
+        assert got == want, (got, want)
+        b.rescan = True
+        cmd_collect(b)  # a full reread adds nothing twice
+        assert len(load(store)) == len(want)
+    print('selftest OK: reminder blocks stripped, compact summaries, tag-only texts and duplicates handled')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--store', default=DEFAULT_STORE, help='folder of the growing store (env LOSTFOUND_DIR)')
@@ -350,7 +388,8 @@ def main():
         p.add_argument('--project', help='part of the project folder or working directory')
 
     p = sub.add_parser('collect'); p.add_argument('--logs', default=DEFAULT_LOGS)
-    p.add_argument('--max-chars', type=int, default=1500); p.add_argument('--rescan', action='store_true', help='read unchanged logs again')
+    p.add_argument('--max-chars', type=int, default=1500); p.add_argument('--rescan', '--full', dest='rescan', action='store_true',
+                   help='read every log again, also unchanged ones (known messages are still skipped by id)')
     p.set_defaults(f=cmd_collect)
     p = sub.add_parser('search'); p.add_argument('words', nargs='+'); rng(p)
     p.add_argument('--limit', type=int, default=20); p.add_argument('--offset', type=int, default=0); p.set_defaults(f=cmd_search)
@@ -361,6 +400,7 @@ def main():
     p = sub.add_parser('forget'); p.add_argument('--id'); p.add_argument('--session'); p.add_argument('--project')
     p.set_defaults(f=cmd_forget)
     p = sub.add_parser('stats'); p.set_defaults(f=cmd_stats)
+    p = sub.add_parser('selftest', help='check the collect rules on a built-in sample'); p.set_defaults(f=cmd_selftest)
     a = ap.parse_args()
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
