@@ -37,6 +37,7 @@ import glob
 import json
 import os
 import shutil
+import string
 import subprocess
 import sys
 
@@ -166,8 +167,12 @@ def find_blender():
         "/usr/bin/blender", "/usr/local/bin/blender", "/snap/bin/blender",
         os.path.expanduser("~/blender*/blender"),
     ]
+    if os.name == "nt":
+        for letter in string.ascii_uppercase:
+            patterns.append(letter + ":\\Program Files\\Blender Foundation\\Blender *\\blender.exe")
+            patterns.append(letter + ":\\Program Files (x86)\\Steam\\steamapps\\common\\Blender\\blender.exe")
     for pattern in patterns:
-        hits = sorted(glob.glob(pattern))
+        hits = sorted(glob.glob(pattern), key=lambda p: [int(t) if t.isdigit() else 0 for t in p.replace(".", " ").split()])
         if hits:
             return hits[-1]
     return None

@@ -12,7 +12,7 @@ metadata:
 
 Turn one connected mesh into a machine with rigid moving parts. The result is a glTF node tree (every part is a node with its own pivot), plus clips that rotate, slide or swing those nodes. No skeleton is involved, so the file loads in Unreal, Unity, three.js and any glTF viewer.
 
-Everything runs through one launcher: `python -I scripts/chop.py <command> ...` (paths here are relative to this skill's folder). It finds Blender on its own (`CHOP_BLENDER`, then `blender` on the PATH, then the usual install folders) and always starts Blender with `-b --factory-startup`. Run `python -I scripts/chop.py where` first: it prints the Blender it will use, or says there is none.
+Everything runs through one launcher: `python -I scripts/chop.py <command> ...` (paths here are relative to this skill's folder). It finds Blender on its own (`CHOP_BLENDER`, then `blender` on the PATH, then the usual install folders on every drive, newest version first) and always starts Blender with `-b --factory-startup`. Run `python -I scripts/chop.py where` first: it prints the Blender it will use, or says there is none.
 
 Every output gets a new file name. The scripts refuse to overwrite an existing file, so the raw model and every earlier cut stay as they are.
 
