@@ -15,7 +15,7 @@ Every message re-reads the whole context. Cached tokens are cheaper, but the cac
 
 Finish the user's current request first, then run this skill when any of these holds:
 
-- The context is large: about 150k tokens. In Claude Code the optional hook (see Hook setup) reads the token count of the last model call from the transcript and adds a note at that limit. This skill ships no hook for Codex (whether Codex hooks can read the token count is not checked), so in Codex and other tools, or without the hook, count only a token figure the tool puts into your context or the user tells you. Never estimate one yourself.
+- The context is large: about 150k tokens. In Claude Code the optional hook (see Hook setup) reads the token count of the last model call from the transcript and adds a note at that limit. This skill ships no hook for Codex (whether Codex hooks can read the token count is not checked, the handoff itself was checked in Codex), so in Codex and other tools, or without the hook, count only a token figure the tool puts into your context or the user tells you. Never estimate one yourself.
 - The user returns after a pause of over 60 minutes and the context is 60k tokens or more. Count this only when the hook note or message timestamps show it.
 - The user moves to a different task while the old one has unfinished work or decisions worth keeping. A side question is not a new task.
 - The work was image-heavy: in most tools images stay in context until it is compacted.
