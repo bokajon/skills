@@ -2,7 +2,7 @@
 name: attic
 license: MIT
 description: Archive every session in the Claude desktop app whose title starts with the check mark ✓, and keep their sub-sessions unless those carry a check mark too. Use with /attic, or when the user explicitly asks to archive all ticked or check-marked sessions. Not for judging whether a session is really finished and never for deleting.
-compatibility: Claude desktop app (Code tab) only. Needs the session tools list_sessions, archive_session and set_pinned, and a shell to read the clock. Codex: not checked, its session tools are not documented, so treat the skill as Claude Code Desktop only.
+compatibility: "Claude desktop app (Code tab) only. Needs the session tools list_sessions, archive_session and set_pinned, and a shell to read the clock. Codex: not checked, its session tools are not documented, so treat the skill as Claude Code Desktop only."
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"

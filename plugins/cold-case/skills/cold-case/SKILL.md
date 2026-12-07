@@ -2,7 +2,7 @@
 name: cold-case
 license: MIT
 description: Gathers every open question, pending approval or decision that sessions in the Claude desktop app's sidebar are waiting on and packs them into clickable boxes (up to 4 questions per box) so you can answer them all in one pass, each with a link to its session. In every question the recommended option comes first, and answering "R" means "take the recommended option". Use when the user asks for all open questions, an inbox of decisions, "what is waiting on me, let me answer it now", pending approvals, open start cards for new sessions or blocked chats across many sessions. By default it reads only sessions without a check mark that were active in the last 3 days, and says what the run costs before it starts. Not for archiving or cleaning up sessions, not for judging whether a task is finished, and never for answering on the user's behalf.
-compatibility: Claude desktop app (Code tab) only. Needs its session tools list_sessions, list_events and send_message, and a clickable multiple-choice question box. Checked in Codex: it stops at the environment check, so treat it as Claude Code Desktop only.
+compatibility: "Claude desktop app (Code tab) only. Needs its session tools list_sessions, list_events and send_message, and a clickable multiple-choice question box. Checked in Codex: it stops at the environment check, so treat it as Claude Code Desktop only."
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"

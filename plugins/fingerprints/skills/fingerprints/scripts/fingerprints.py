@@ -12,7 +12,8 @@ Frontmatter rules follow the Agent Skills specification: name required, max 64
 characters, lowercase letters, digits and single hyphens, equal to the folder
 name; description required, max 1024 characters; optional fields license,
 compatibility (max 500), metadata, allowed-tools. The frontmatter reader handles
-simple "key: value" lines only. It is not a full YAML parser.
+simple "key: value" lines only. It is not a full YAML parser, but it does flag an
+unquoted value that contains ": " or " #", because strict YAML parsers reject those.
 
 Symlinks are not followed (reported as hints). The folders .git, node_modules and
 __pycache__ are skipped (reported as hints). Found emails, keys and tokens
@@ -105,6 +106,31 @@ def parse_frontmatter(text):
     return fields
 
 
+def unquoted_yaml_risks(text):
+    """Top-level frontmatter values that start unquoted and contain ': ' or ' #'.
+    Strict YAML parsers (the reference validator skills-ref, drskill) reject
+    these. Block scalars (| and >) and quoted values are fine."""
+    lines = text.splitlines()
+    if not lines or lines[0].rstrip() != "---":
+        return []
+    end = next((i for i in range(1, len(lines)) if lines[i].rstrip() == "---"), None)
+    if end is None:
+        return []
+    found = []
+    for line in lines[1:end]:
+        m = re.match(r"^([A-Za-z0-9_-]+):[ \t]+(\S.*)$", line)
+        if not m or line.startswith(" "):
+            continue
+        value = m.group(2).strip()
+        if value[0] in "\"'|>[{&*!":
+            continue
+        for marker in (": ", " #"):
+            if marker in value:
+                found.append((m.group(1), marker))
+                break
+    return found
+
+
 def list_files(folder, hints):
     """All regular files below folder; symlinks and SKIP_DIRS are reported, not followed."""
     files = []
@@ -164,6 +190,8 @@ def check(folder, words, no_dashes, english):
             problems.append("frontmatter: description missing or empty")
         elif len(desc) > 1024:
             problems.append(f"frontmatter: description longer than 1024 characters ({len(desc)})")
+        for key, raw in unquoted_yaml_risks(text):
+            problems.append(f"frontmatter: '{key}' is an unquoted value containing '{raw}', which strict YAML parsers reject (put the value in double quotes)")
         if len(fields.get("compatibility", "")) > 500:
             problems.append("frontmatter: compatibility longer than 500 characters")
         for key in fields:
