@@ -2,6 +2,7 @@
 name: unrobot
 license: MIT
 description: "Turn text into prose that carries no marks of machine writing, based on the Wikipedia \"Signs of AI writing\" catalogue plus further prose tics (dramatic one-line closers, deep-sounding sayings, repeated sentence starts, \"not X, but Y\", inflated significance, brochure tone, vague attribution, em dashes, bold-label bullets, chatbot leftovers). Use when text should be de-AI'd, humanised, made \"less robotic\", or checked for AI tells before publishing: blog posts, web copy, emails, docs, game text, whole sites. Also use when the user asks to make text \"sound less like AI\" or to \"remove the AI tells\", or says a draft sounds like AI. Not for proofreading, grammar fixes, translation or tone changes unless AI tells are the stated concern."
+compatibility: "Needs no special tools. The optional scanner scripts/check_ai_signs.py needs Python 3. Checked in Codex: it read the catalogue and rewrote a text, the scanner did not run there because Windows could not execute python, so the hit counts are not checked."
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"

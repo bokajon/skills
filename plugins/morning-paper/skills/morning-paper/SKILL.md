@@ -2,7 +2,7 @@
 name: morning-paper
 license: MIT
 description: One read-only overview of where your own work stands (not a news digest), for coming back after a break - coding sessions waiting for you, open items in the TODO lists of all your projects, unpushed or uncommitted git work, scheduled tasks and usage, in one report. Use with /morning-paper, with /morning-paper news N (N = hours, for example news 3, news 10, news 24) for the same report plus the important things that happened in the last N hours, with /morning-paper crash [N] (N = hours, default 6) to list the sessions a crash interrupted mid-work, with their git state, and resume them only after the user chooses, or when the user asks what is pending or open across projects ("what's pending", "where was I", "what's waiting on me", "catch me up after my break"). Changes nothing, except that crash mode sends a resume line to sessions the user picked. Not for cleaning up or archiving, not for answering the waiting questions, and not for checking whether one single task is finished.
-compatibility: Windows with git and PowerShell. The session part needs the Claude desktop app (Code tab) and its tools list_sessions and list_events. Without them the report covers lists and git only. In Codex the lists and git part is expected to work, the session part is not checked there.
+compatibility: "Windows with git and PowerShell. The session part needs the Claude desktop app (Code tab) and its tools list_sessions and list_events. Without them the report covers lists and git only. Checked in Codex: the scan script ran and reported the git state, the session part was reported as not run."
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
