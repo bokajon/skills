@@ -1,6 +1,6 @@
 # Agent skills by Jakob Christensen
 
-27 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
+28 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
 
 ## Install
 
@@ -83,6 +83,7 @@ Every finished chat and every merged copy of a project stays behind until someon
 An AI generated model is usually one single mesh. This skill cuts it into named parts with pivots and exports it for your engine.
 
 - [`chop-shop`](https://jakobchristensen.com/skills/chop-shop/) - Cuts a one-piece 3D model into parts that move
+- [`sprite-shop`](https://jakobchristensen.com/skills/sprite-shop/) - Turns a 3D model's motion into pixel sprites
 
 ## Evidence
 
