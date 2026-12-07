@@ -53,7 +53,7 @@ Agents say that numbers are measured, that layouts fit and that nothing got lost
 
 - [`lie-detector`](https://jakobchristensen.com/skills/lie-detector/) - Makes your agent measure claims like faster, smaller or unused
 - [`measure-ui`](https://jakobchristensen.com/skills/measure-ui/) - Checks a web page with measured numbers instead of by eye
-- [`media-review`](https://jakobchristensen.com/skills/media-review/) - Checks generated images, audio and video against your brief
+- [`media-review`](https://jakobchristensen.com/skills/media-review/) - Checks generated images, audio, video and 3D models against your brief
 - [`blindfold`](https://jakobchristensen.com/skills/blindfold/) - Blind-tests whether a changed prompt really is better
 - [`nothing-lost`](https://jakobchristensen.com/skills/nothing-lost/) - Backs up before a big rewrite, then checks that no line got lost
 - [`fingerprints`](https://jakobchristensen.com/skills/fingerprints/) - Checks a folder for names, paths and keys before you share it

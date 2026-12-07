@@ -51,7 +51,7 @@ Show the parts sheet to the user and ask whether the cuts are right, with one op
 8. **Export.**
    - GLB is the result of step 6. It is the file to keep.
    - FBX for Unreal or Unity: `python -I scripts/chop.py export <clips.glb> --fbx <out.fbx>`. Animations are included.
-   - STL per part for 3D printing: `python -I scripts/chop.py export <clips.glb> --stl <new-folder> --height-mm 120`. One file per part, scaled so the model is that tall.
+   - STL per part for 3D printing: `python -I scripts/chop.py export <clips.glb> --stl <new-folder> --height-mm 120`. One file per part, scaled so the model is that tall. The export checks every part for a closed shell and prints one line per part, `PASS <part>` or `FAIL <part>` with the open and non-manifold edge counts. It warns and still writes the file.
 9. **Verify.** Open the GLB in a viewer and check that the node tree and the clips are there. Use the viewer page of this skill: serve the folder (`python -m http.server`) and open `viewer/index.html?src=<file>.glb`, or drop the file on the page. It lists the clips and the nodes and plays each clip. Other glTF viewers work too, as long as they show nodes and animations. `python -I scripts/chop.py tree <a.glb> [<b.glb>]` prints the node tree or compares two files (`TREES EQUAL`).
 
 ## Engines
@@ -60,7 +60,7 @@ Unreal first: import the FBX (animations included) or the GLB through the glTF i
 
 ## 3D printing honesty
 
-The cut caps close the faces where the model was cut. Holes that were already in the source mesh stay open. The export prints `OPEN <part> <count>` for every part with open edges, after merging vertices. Tell the user these numbers. A part with `OPEN` above 0 needs a repair in the slicer or in Blender before it prints well.
+The cut caps close the faces where the model was cut. Holes that were already in the source mesh stay open. The export prints `PASS <part>` or `FAIL <part>` for every part, after merging vertices, with the counts of open edges and non-manifold edges. Tell the user these lines. A part with `FAIL` needs a repair in the slicer or in Blender before it prints well.
 
 ## Optional hint for AI generator models
 

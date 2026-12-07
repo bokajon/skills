@@ -6,8 +6,9 @@ blender -b --factory-startup -P export.py -- <model.glb> [--fbx <out.fbx>] [--st
         and scale settings, meshes with materials, textures embedded by path copy).
 --stl   writes one binary STL per part into the folder (absolute path, must not exist yet or be empty), in the
         rest pose and at its world position, so the printed parts fit together. The cut closes every cut face with its own cap, so a part is a closed shell when the source
-        was one. After merging vertices closer than 0.00001 a part with open edges is printed as `OPEN <name> <count>`:
-        the source mesh itself has holes there (common for generated meshes), repair it in the slicer or Blender. --height-mm scales the whole model to that height (default: model units are mm).
+        was one. After merging vertices closer than 0.00001 every part gets one line, `PASS <name>` when it is closed, or
+        `FAIL <name>` with its open and non-manifold edge counts. The file is written either way. A FAIL means the source mesh
+        itself has holes there (common for generated meshes), repair it in the slicer or Blender. --height-mm scales the whole model to that height (default: model units are mm).
 Existing files are never overwritten: the script stops first. Needs only Blender.
 """
 import os
@@ -59,7 +60,8 @@ if stl:
         bm.from_mesh(o.data)
         bm.transform(o.matrix_world)
         bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)  # glTF splits vertices at UV and normal seams
-        open_edges = sum(1 for e in bm.edges if not e.is_manifold)
+        open_edges = sum(1 for e in bm.edges if len(e.link_faces) < 2)
+        bad_edges = sum(1 for e in bm.edges if len(e.link_faces) > 2)
         bm.to_mesh(o.data)
         bm.free()
         o.parent = None
@@ -72,6 +74,8 @@ if stl:
         target = os.path.join(stl, o.name + '.stl')
         bpy.ops.wm.stl_export(filepath=target, export_selected_objects=True)
         print('STL', o.name, len(o.data.polygons), 'faces')
-        if open_edges:
-            print('OPEN', o.name, open_edges)
+        if open_edges or bad_edges:
+            print('FAIL', o.name, f'not printable: {open_edges} open edges, {bad_edges} non-manifold edges (file written anyway)')
+        else:
+            print('PASS', o.name, 'closed, printable')
 print('DONE')
