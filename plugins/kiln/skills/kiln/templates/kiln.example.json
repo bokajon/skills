@@ -1,0 +1,40 @@
+{
+  "game": "\"<Game name>\"",
+  "styleRefs": ["<absolute path of style reference image 1>", "<absolute path of image 2>"],
+  "styleText": "<the painting style in one sentence: medium, brushwork, palette, outline, background>",
+  "world": "<two sentences: the world of the game.>",
+  "tone": "<what it must feel like and what it must never look like.>",
+  "view": "<camera sentence, e.g. The game is seen from the side, so draw every asset in a clear side view standing on its own base line.>",
+  "yardstick": "<a human of known height, e.g. a grown person (about 1.75 m)>",
+  "catalogue": "docs/kiln/katalog.md",
+  "worktree": {"create": "git worktree add ../<Repo>-<name> -b <name>/<topic> master", "note": "the project rule for working in a separate checkout"},
+  "outputs": {
+    "work": "<absolute folder>/kiln-<set>-<date>/",
+    "raw": "<absolute folder>/raw/kiln-<set>-tripo-<date>/",
+    "library": "<absolute folder>/library/kiln-<set>-<date>/",
+    "partsFiles": "tools/kiln/"
+  },
+  "blender": "<absolute path of blender.exe, version 4.2 or newer>",
+  "codex": {"model": "gpt-6.1-terra", "effort": "low"},
+  "tripo": {
+    "family": "hd",
+    "model_version": "v3.5-20261108",
+    "texture": true,
+    "texture_quality": "detailed",
+    "pbr": false,
+    "delight": false,
+    "face_limit": 850000,
+    "generate_parts": false,
+    "creditsPerRun": 50,
+    "export": {"format": "glb", "texture_size": 4096}
+  },
+  "kinds": {
+    "props": {"grid": "5x2", "template": null, "trianglesPerPart": 6000, "trianglesMin": 4000, "trianglesMax": 8000, "texture": 2048}
+  },
+  "libraryCmd": "<project skill or command that files results, or none>",
+  "closingPageUrl": {"base": "<http prefix that serves a library file, or none>", "rootDir": "<folder the path after the prefix is relative to>"},
+  "commit": {"rule": "one commit per set at the end, named files only", "files": ["docs/kiln/katalog.md", "tools/kiln/<set>_v<N>.teile.json"]},
+  "integrateCmd": "<the project's integrate command, or: merge the branch into master>",
+  "promptCollection": "<where prompts are collected and who may write there, or none>",
+  "projectRules": ["<project rules the run must keep>"]
+}
