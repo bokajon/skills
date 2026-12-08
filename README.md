@@ -78,17 +78,12 @@ Every finished chat and every merged copy of a project stays behind until someon
 - [`tidy-worktrees`](https://jakobchristensen.com/skills/tidy-worktrees/) - Removes merged worktrees and branches, keeps the rest
 - [`sweep`](https://jakobchristensen.com/skills/sweep/) - Frees disk space on Windows drives, deletes only what you approve
 
-### You have a 3D model from a generator and need it split into parts, turned into sprites or checked
+### You need game props or 3D models and have no artist to make, cut and check them
 
-An AI generated model is usually one single mesh. These skills cut it into named parts with pivots, bake it into pixel sprites for a 2D game and check the result before you spend more on it.
+An AI generated model is usually one single mesh, and painting, modelling and cutting a batch of props by hand takes days. These skills build ten props from one word, cut a model into named parts with pivots, bake it into pixel sprites for a 2D game and check the result before you spend more on it.
 
 - [`chop-shop`](https://jakobchristensen.com/skills/chop-shop/) - Cuts a one-piece 3D model into parts that move
 - [`sprite-shop`](https://jakobchristensen.com/skills/sprite-shop/) - Turns a 3D model's motion into pixel sprites
-
-### You need a batch of game props and have no artist for them
-
-Painting, modelling, cutting and thinning each prop by hand takes days. This skill runs the whole chain for ten props at a time.
-
 - [`kiln`](https://jakobchristensen.com/skills/kiln/) - Builds a batch of game props end to end
 
 ## Evidence

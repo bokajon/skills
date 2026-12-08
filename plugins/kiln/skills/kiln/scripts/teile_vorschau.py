@@ -28,7 +28,7 @@ if not os.path.isabs(out):
     sys.exit(f'Ordner muss absolut sein: {out}')
 os.makedirs(out, exist_ok=True)
 if os.listdir(out):
-    sys.exit(f'Ordner ist nicht leer, neuen Namen waehlen: {out}')
+    sys.exit(f'folder is not empty, choose a new name:{out}')
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=src)

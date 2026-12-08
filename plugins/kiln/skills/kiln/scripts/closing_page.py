@@ -61,8 +61,13 @@ for kind, label in (('schnitt', 'Cut, 4K'), ('spiel', 'Game version')):
             imgs.append((f'{label}: {text}', dst_name))
 
 e = html.escape
-total = sum(s.get('seconds') or 0 for s in steps)
+_tot = [s.get('seconds') for s in steps if s['step'] == 'total' and s.get('seconds')]
+# two numbers, both shown: work = sum of the timed steps (plus the cut script's own steps), wall = start to finish
+# of the whole run including waits, stops and hand-overs
+work = sum(s.get('seconds') or 0 for s in steps if s['step'] != 'total') + sum(t.get('seconds') or 0 for t in rep.get('times', []))
+wall_txt = f'<b>{_tot[0]:.0f} s</b> ({_tot[0] / 60:.0f} min)' if _tot else '<b>not recorded</b>'
 rows = ''.join(f'<tr><td>{e(s["step"])}</td><td>{s.get("seconds", "")}</td><td>{e(s.get("note", ""))}</td></tr>' for s in steps)
+rows += ''.join(f'<tr><td>cut: {e(t["step"])}</td><td>{t.get("seconds", "")}</td><td></td></tr>' for t in rep.get('times', []))
 parts = ''.join(f'<tr><td>{e(p["name"])}</td><td>{p["cut_triangles"]}</td><td>{p["game_triangles"]}</td><td>{p.get("height_m_expected") or ""}</td></tr>' for p in rep['parts'])
 def inline(f):
     # a relative src can 404 when a server serves the page from another path, so the images go in as data URIs
@@ -81,7 +86,7 @@ open(page, 'w', encoding='utf-8').write(f'''<!doctype html><html lang="en"><meta
 img{{max-width:100%;border:1px solid #333}}figure{{margin:1rem 0}}figcaption{{color:#a59f90}}table{{border-collapse:collapse}}
 td,th{{border:1px solid #333;padding:.25rem .6rem;text-align:left}}code{{color:#d8b36a}}h1,h2{{font-weight:500}}</style>
 <h1>{e(a.title)}</h1>
-<p>{len(rep["parts"])} parts. Credits (Tripo, reference estimate): <b>{meta.get("credits", "not recorded")}</b>. Codex model: {e(str(meta.get("codex_model", "not recorded")))}. Total measured step time: <b>{total:.0f} s</b>.</p>
+<p>{len(rep["parts"])} parts. Credits (Tripo, reference estimate): <b>{meta.get("credits", "not recorded")}</b>. Codex model: {e(str(meta.get("codex_model", "not recorded")))}. Work time (sum of the timed steps below and the cut steps): <b>{work:.0f} s</b>. Wall time (start to finish, including waits, stops and hand-overs): {wall_txt}.</p>
 {figs}
 <h2>Parts</h2><table><tr><th>part</th><th>triangles 4K cut</th><th>triangles game</th><th>height (m, table)</th></tr>{parts}</table>
 <h2>Time of each step</h2><table><tr><th>step</th><th>seconds</th><th>note</th></tr>{rows}</table>

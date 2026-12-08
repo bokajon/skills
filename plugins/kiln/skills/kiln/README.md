@@ -2,13 +2,13 @@
 
 One word in, a finished set of game assets out. `/kiln props` picks 10 props from the project's catalogue, paints one sheet with Codex CLI, builds one 3D model from it with Tripo (image to model, via the Tripo MCP), cuts that model into 10 named, pivoted parts, thins each part to a game version, checks every step, commits once, integrates once and files the result. It asks nothing while it runs and shows each step's result.
 
-**Status:** the single-set path (`/kiln props`) was tested end to end. The two-set path (`/kiln props 2`) is untested.
-
 ## Folder
 
 | File | Purpose |
 |---|---|
 | `SKILL.md` | the launcher: reads the config, picks the assets, writes the prompt, starts ONE fresh Sonnet session |
+| `runbook-one.md` | kind `one`: one asset per sheet, full 4K texture, game version by `one_thin.py`, optional `--teile` (chop-shop procedure) |
+| `runbook-modul.md` | kind `modul`: 10 building modules on a 2 m grid, `modul_snap.py` (size, pivot, edges), `modul_pruefen.py` (check page G), `bruchstuecke.py` splits a closed module into fragments |
 | `runbook-props.md` | what that session follows (kind `props`), later kinds get their own `runbook-<kind>.md` |
 | `templates/props-prompt.md` | the Codex prompt with `{{PLACEHOLDERS}}` (shared scale with invisible yardstick, each asset stands alone, 5 x 2 grid) |
 | `templates/kiln.example.json` | the per-project config to copy to `.claude/kiln.json` |
@@ -41,8 +41,12 @@ Sheet: exactly 10 blobs on the background, none on the image border, drawn heigh
 
 ## Credits and cost
 
-One Tripo run per set, about 50 credits in the Studio UI (reference estimate, API charge not checked). The two-set mode `/kiln props 2` (untested) would run two sets overlapped and double it. Codex model `gpt-6.1-terra`, effort `low`, measured 234 s per sheet (one test set).
+One Tripo run per set, about 50 credits in the Studio UI (reference estimate, API charge not checked). `/kiln props 2` runs two sets overlapped and doubles it. Codex model `gpt-6.1-terra`, effort `low`, measured 234 s per sheet (set3).
 
 ## Measured (reference project, 2026-12-08)
 
 Auto-cut on the set 2 model (843 710 triangles, 702 loose islands): islands 15.8 s, 4K cut 24.6 s, thinning 10.5 s, both preview sheets 7.9 s, whole command 59 s, the grouping reproduced the hand-made set 2 order and 10 non-empty parts with 6000 triangles each. Sheet check on the set 2 sheet: 10 blobs, and it flags the oil barrel (1.55 x) and milk can (1.59 x) as drawn too large, which is what set 2 showed.
+
+## Added 2026-12-08
+
+`kiln_cut.py --rebake` (per-part texture, optional, no measured sharpness gain in the reference project), `texel_mess.py`, `vergleich_render.py`, `ansicht_render.py` (measure and compare), `one_prompt.py`, `one_thin.py`, `templates/one-prompt.md` (kind `one`). Kind `modul` and break pieces: see `runbook-modul.md` and `runbook-one.md`.

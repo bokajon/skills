@@ -86,9 +86,18 @@ def template(text, env):
     return re.sub(r'\{(.*?)\}', lambda m: str(evaluate(m.group(1), env)), text)
 
 
-def cut(bm, point, normal, inside):
-    """Splits only the faces along the plane whose centre satisfies `inside`."""
-    faces = [f for f in bm.faces if inside(f.calc_center_median())]
+def cut(bm, point, normal, inside, box=None):
+    """Splits the faces along the plane whose centre satisfies `inside`; with `box` every face whose bounds
+    overlap the box is split, so a long thin triangle that crosses the plane is never left whole (an unsplit
+    one is tagged by its centre alone and leaves a ragged part border that the cap fill turns into tears)."""
+    if box is None:
+        faces = [f for f in bm.faces if inside(f.calc_center_median())]
+    else:
+        faces = []
+        for f in bm.faces:
+            co = [v.co for v in f.verts]
+            if all(min(c[k] for c in co) < box[k][1] and max(c[k] for c in co) > box[k][0] for k in range(3)):
+                faces.append(f)
     edges = list({e for f in faces for e in f.edges})
     verts = list({v for f in faces for v in f.verts})
     bmesh.ops.bisect_plane(bm, geom=verts + edges + faces, plane_co=point, plane_no=normal)
@@ -170,6 +179,30 @@ def split_and_thin(mesh, target):
     return bpy.context.view_layer.objects.active, info
 
 
+def texture_colour(mesh):
+    """Mean colour of the base-colour texture without its near-black and near-transparent pixels, a little
+    darker: a plain colour for cut faces that sits in the neighbouring wood or stone."""
+    import numpy
+    image = None
+    for material in mesh.data.materials:
+        if material and material.use_nodes:
+            for node in material.node_tree.nodes:
+                if node.type == 'TEX_IMAGE' and node.image:
+                    image = node.image
+                    break
+        if image:
+            break
+    if image is None:
+        return CUT_COLOUR
+    w, h = image.size
+    pixels = numpy.empty(w * h * 4, dtype=numpy.float32)
+    image.pixels.foreach_get(pixels)
+    pixels = pixels.reshape(-1, 4)[::7]
+    keep = pixels[(pixels[:, :3].max(axis=1) > 0.05) & (pixels[:, 3] > 0.5)]
+    mean = keep[:, :3].mean(axis=0) * 0.8
+    return (float(mean[0]), float(mean[1]), float(mean[2]), 1.0)
+
+
 def main():
     spec_path, src, dst = sys.argv[sys.argv.index('--') + 1:]
     spec = load_spec(spec_path)
@@ -227,26 +260,52 @@ def main():
         modifier.ratio = spec['triangles'] / len(mesh.data.polygons)
         bpy.ops.object.modifier_apply(modifier=modifier.name)
 
+    if spec.get('solidify'):
+        # A generated building is a paper-thin open shell: cut as it is, the cut rims are huge ragged holes
+        # and every cap is a giant n-gon that pokes through the surface (black tears). Give the shell a real
+        # wall thickness first (inward, UVs copied, rim faces take the cut material at index 1).
+        bm0 = bmesh.new()
+        bm0.from_mesh(mesh.data)
+        bmesh.ops.recalc_face_normals(bm0, faces=bm0.faces[:])
+        bm0.to_mesh(mesh.data)
+        bm0.free()
+        modifier = mesh.modifiers.new('wall', 'SOLIDIFY')
+        modifier.thickness = float(spec['solidify'])
+        modifier.offset = -1.0
+        modifier.use_rim = True
+        modifier.material_offset_rim = 1
+        bpy.context.view_layer.objects.active = mesh
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+        print('SOLIDIFIED', spec['solidify'], 'm,', len(mesh.data.polygons), 'faces')
+    cap_colour = CUT_COLOUR
+    if spec.get('cap_colour') == 'texture':
+        cap_colour = texture_colour(mesh)
+        print('CAP COLOUR', [round(c, 3) for c in cap_colour])
     dark = bpy.data.materials.new('cut')
     dark.use_nodes = True
     shader = dark.node_tree.nodes['Principled BSDF']
-    shader.inputs['Base Color'].default_value = CUT_COLOUR
+    shader.inputs['Base Color'].default_value = cap_colour
     shader.inputs['Roughness'].default_value = 0.8
     shader.inputs['Metallic'].default_value = 0.3
-    dark.diffuse_color = CUT_COLOUR
+    dark.diffuse_color = cap_colour
     mesh.data.materials.append(dark)
 
     bm = bmesh.new()
     bm.from_mesh(mesh.data)
     axes = {'x': 0, 'y': 1, 'z': 2}
     for item in spec['cuts']:
-        axis = axes[item['axis']]
-        point = Vector((0, 0, 0))
-        point[axis] = evaluate(item['at'], env0)
-        normal = Vector((0, 0, 0))
-        normal[axis] = 1
+        if 'normal' in item:
+            # slanted plane: a point on it and its normal
+            point = Vector([evaluate(v, env0) for v in item['point']])
+            normal = Vector([evaluate(v, env0) for v in item['normal']])
+        else:
+            axis = axes[item['axis']]
+            point = Vector((0, 0, 0))
+            point[axis] = evaluate(item['at'], env0)
+            normal = Vector((0, 0, 0))
+            normal[axis] = 1
         box = [[evaluate(v, env0) for v in item[a]] if a in item else (-1e9, 1e9) for a in 'xyz']
-        cut(bm, point, normal, lambda c, box=box: all(box[k][0] < c[k] < box[k][1] for k in range(3)))
+        cut(bm, point, normal, lambda c, box=box: all(box[k][0] < c[k] < box[k][1] for k in range(3)), box if spec.get('overlap_cut') else None)
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     bm.faces.ensure_lookup_table()
     bm.faces.index_update()
@@ -303,7 +362,7 @@ def main():
         bmesh.ops.delete(part, geom=[f for f in part.faces if f[marker] != i], context='FACES')
         before = set(part.faces)
         rim = [e for e in part.edges if e.is_boundary]
-        if rim:
+        if rim and spec.get('caps', True):
             bmesh.ops.holes_fill(part, edges=rim, sides=0)
         for face in part.faces:
             if face not in before:

@@ -63,7 +63,7 @@
     {
       "name": "kiln",
       "source": "./plugins/kiln",
-      "description": "Turns one word into a finished set of game assets without asking anything - picks 10 assets from the project's catalogue, paints one sheet with Codex CLI, builds one 3D model with Tripo (image to model), cuts it into 10 named parts, thins each to a game version, checks, commits and files it. Use with /kiln, /kiln props, /kiln props barrel, bell, well or /kiln props 2 (two sets in parallel, untested), when the user wants a batch of game props made end to end. Game-neutral: everything project-specific lives in .claude/kiln.json. Not for single hand-made assets, rigged figures (kind figur, later), or editing existing art.",
+      "description": "Turns one word into a finished set of game assets without asking anything - picks 10 assets from the project's catalogue, paints one sheet with Codex CLI, builds one 3D model with Tripo (image to model), cuts it into 10 named parts, thins each to a game version, checks, commits and files it. Use with /kiln, /kiln props, /kiln props barrel, bell, well or /kiln props 2 (two sets in parallel), when the user wants a batch of game props made end to end. Game-neutral: everything project-specific lives in .claude/kiln.json. Not for single hand-made assets, rigged figures (kind figur, later), or editing existing art.",
       "homepage": "https://jakobchristensen.com/skills/kiln/"
     },
     {

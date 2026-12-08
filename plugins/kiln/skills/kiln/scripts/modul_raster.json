@@ -1,0 +1,18 @@
+{
+"grid_m": 2.0,
+"pivot": "bottom-centre of the footprint, module faces +Y front, runs along X",
+"tolerance_percent": 2.0,
+"max_stretch": 1.35,
+"modules": {
+"wall":        {"size": [2.0, 0.2, 2.4], "place": "row", "note": "plain log or plank wall, 2 m wide"},
+"corner":      {"size": [0.4, 0.4, 2.4], "place": "corner", "note": "corner post, sits between two walls"},
+"roof":        {"size": [2.0, 2.0, 0.8], "place": "roof", "note": "one roof piece, 2 m along the ridge"},
+"window_wall": {"size": [2.0, 0.2, 2.4], "place": "row", "note": "wall with one window opening"},
+"door_wall":   {"size": [2.0, 0.2, 2.4], "place": "row", "note": "wall with one door opening"},
+"beam":        {"size": [2.0, 0.2, 0.2], "place": "row_top", "note": "horizontal beam, 2 m"},
+"plank_wall":  {"size": [2.0, 0.1, 2.4], "place": "row", "note": "thin plank wall for fragments"},
+"fence":       {"size": [2.0, 0.1, 1.0], "place": "row", "note": "fence section"},
+"stair":       {"size": [2.0, 1.0, 1.2], "place": "free", "note": "straight stair"},
+"chimney":     {"size": [0.8, 0.8, 2.0], "place": "free", "note": "chimney stack"}
+}
+}

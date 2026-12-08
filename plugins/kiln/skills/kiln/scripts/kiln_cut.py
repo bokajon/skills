@@ -36,12 +36,14 @@ ap.add_argument('--grid', required=True)
 ap.add_argument('--out-dir', required=True)
 ap.add_argument('--name', required=True)
 ap.add_argument('--heights', default='')
-ap.add_argument('--blender', default=os.environ.get('KILN_BLENDER', 'blender'), help='path of blender (4.2 or newer); default: env KILN_BLENDER, else blender on PATH')
+ap.add_argument('--blender', default=os.environ.get('KILN_BLENDER', 'blender'), help='path of blender (4.2 or newer), default: env KILN_BLENDER, else blender on PATH')
 ap.add_argument('--tris', type=int, default=6000)
 ap.add_argument('--tris-min', type=int, default=4000)
 ap.add_argument('--tris-max', type=int, default=8000)
 ap.add_argument('--tex', type=int, default=2048)
 ap.add_argument('--teile-dir', default='')
+ap.add_argument('--rebake', action='store_true', help='also write a game version with one texture per part (teile_rebake.py), optional, default off')
+ap.add_argument('--rebake-max', type=int, default=2048)
 a = ap.parse_args()
 
 names = [n.strip() for n in a.names.split(',')]
@@ -80,12 +82,59 @@ def finish(report, code):
     sys.exit(code)
 
 
-# 1 islands
+def best_turn(islands, rows, cols):
+    """Tripo sometimes lays the sheet a few degrees off the axes (set 10: 10 degrees), so neighbours overlap in
+    the horizontal projection. Return the turn in degrees about Z (smallest |turn| first) that gives every row at
+    least `cols` separate bands, 0 if none is needed, None if no turn in +-35 degrees helps."""
+    tot = sum(i['faces'] for i in islands)
+    big_ = [i for i in islands if i['faces'] >= max(50, int(0.0005 * tot))]
+    ex = [max(i['hi'][k] for i in big_) - min(i['lo'][k] for i in big_) for k in range(3)]
+    base = 0 if ex[0] > ex[1] else 90
+
+    def n_bands(items, phi):
+        c, s = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+        iv = []
+        for i in items:
+            # the box diagonal only: a rotated blob does not fill its axis-aligned box corners (measured: set 10
+            # shows 5 bands per row at 10 degrees this way, 4 with all four corners, and the cut then worked)
+            pr = [i['lo'][0] * c + i['lo'][1] * s, i['hi'][0] * c + i['hi'][1] * s]
+            iv.append((min(pr), max(pr)))
+        iv.sort()
+        merged = [list(iv[0])]
+        for lo, hi in iv[1:]:
+            if lo <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], hi)
+            else:
+                merged.append([lo, hi])
+        return len(merged)
+
+    zs = sorted(set(round((i['lo'][2] + i['hi'][2]) / 2, 4) for i in big_))
+    mid = (min(zs) + max(zs)) / 2 if rows > 1 else None
+    groups_ = [big_] if rows == 1 else [[i for i in big_ if (i['lo'][2] + i['hi'][2]) / 2 < mid],
+                                       [i for i in big_ if (i['lo'][2] + i['hi'][2]) / 2 >= mid]]
+    for d in sorted(range(-35, 36), key=abs):
+        if all(g and n_bands(g, base + d) >= cols for g in groups_):
+            return -d
+    return None
+
+
+# 1 islands (a sheet laid off-axis is turned about Z first)
 isl_path = os.path.join(a.out_dir, f'{a.name}-inseln.json')
 if not os.path.exists(isl_path):
     timed('inseln', lambda: blender('kiln_islands.py', a.glb, isl_path))
 data = json.load(open(isl_path))
 isl = data['islands']
+turn = best_turn(isl, rows, cols)
+if turn:
+    turned, _ = next_free(os.path.join(a.out_dir, f'{a.name}-gedreht_v{{v}}.glb'))
+    blender('teile_drehen.py', a.glb, turned, str(turn))
+    notes.append(f'sheet turned {turn} degrees about Z before the cut ({turned})')
+    print(f'TURN {turn} degrees -> {turned}', flush=True)
+    a.glb = turned
+    isl_path, _ = next_free(os.path.join(a.out_dir, f'{a.name}-gedreht-inseln_v{{v}}.json'))
+    timed('inseln_gedreht', lambda: blender('kiln_islands.py', a.glb, isl_path))
+    data = json.load(open(isl_path))
+    isl = data['islands']
 total = sum(i['faces'] for i in isl)
 print('islands', len(isl), 'triangles', total)
 
@@ -238,6 +287,21 @@ for n in names:
     if after > a.tris_max or (after < a.tris_min and before >= a.tris_min):
         problems.append(f'{n}: {after} triangles in the game version, outside {a.tris_min}-{a.tris_max}')
 
+# 4b optional: per-part texture (own UV, own size by the part's share); measured 2026-12-08: more texels per part, no visible gain
+rebake_glb = None
+if a.rebake:
+    d4k, _ = next_free(os.path.join(a.out_dir, a.name + '-spiel-4k_v{v}.glb'))
+    blender('teile_ausduennen.py', cut_glb, d4k, str(a.tris), '--tex', '4096')
+    rebake_glb, _ = next_free(os.path.join(a.out_dir, a.name + '-spiel-rebake_v{v}.glb'))
+    timed('rebake', lambda: blender('teile_rebake.py', d4k, rebake_glb, '--min', '512', '--max', str(a.rebake_max)))
+
+# 4c texel density of cut and game version (texels per model unit; real metres need the height table)
+dens = {}
+for label, glb in (('cut', cut_glb), ('game', game_glb)):
+    jp = glb[:-4] + '-texel.json'
+    blender('texel_mess.py', glb, jp)
+    dens[label] = [{'name': o['name'], 'texels_per_unit': o['texels_per_m'], 'tex': o['tex']} for o in json.load(open(jp))['objects']]
+
 # 5 sheets
 for label, glb in (('schnitt', cut_glb), ('spiel', game_glb)):
     prev = os.path.join(a.out_dir, f'vorschau-{label}_v{v}')
@@ -254,6 +318,6 @@ report = {'ok': not problems, 'problems': problems, 'notes': notes, 'name': a.na
           'islands': len(isl), 'triangles_source': total, 'teile_json': teile, 'cut_glb': cut_glb, 'game_glb': game_glb,
           'parts': [{'name': n, 'cut_triangles': parts.get(n), 'game_triangles': game.get(n, (None, None))[1],
                      'height_m_expected': heights.get(n), 'height_model': round(cell_height(o), 3)} for n, o in zip(names, order)],
-          'bytes': {'cut': os.path.getsize(cut_glb), 'game': os.path.getsize(game_glb)}, 'times': times}
+          'texel_density': dens, 'rebake_glb': rebake_glb, 'bytes': {'cut': os.path.getsize(cut_glb), 'game': os.path.getsize(game_glb)}, 'times': times}
 print('REPORT ok' if report['ok'] else 'REPORT PROBLEMS', json.dumps(problems), json.dumps(notes))
 finish(report, 0 if report['ok'] else 1)
