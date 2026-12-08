@@ -74,6 +74,13 @@ for o in [o for o in bpy.context.scene.objects if o.type == 'MESH']:
         if abs(v.co.z - want.z) < 0.005 * want.z:
             v.co.z = want.z
     o.data.update()
+    # The glTF import keeps the normals baked for the unsquashed shape; after the per-axis stretch they
+    # point the old way. Drop them so the shading follows the squashed shape (checked 2026-12-08: custom
+    # normals present before, gone after; the look change is small).
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    for p in o.data.polygons:
+        p.use_smooth = True
     o.name = key
     report[key] = {'turned_90_z': turned, 'unit_scale': round(unit, 3), 'size_raw': [round(x, 3) for x in size_raw],
                    'size_before': [round(x, 3) for x in size],'size_after': list(mods[key]['size']),
