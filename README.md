@@ -76,7 +76,7 @@ Every finished chat and every merged copy of a project stays behind until someon
 - [`attic`](https://jakobchristensen.com/skills/attic/) - Archives sessions that have a ✓ check mark in Claude Code Desktop
 - [`tidy-sessions`](https://jakobchristensen.com/skills/tidy-sessions/) - Archives finished sessions in Claude Code Desktop, keeps the rest
 - [`tidy-worktrees`](https://jakobchristensen.com/skills/tidy-worktrees/) - Removes merged worktrees and branches, keeps the rest
-- [`sweep`](https://jakobchristensen.com/skills/sweep/) - Frees disk space on Windows drives, deletes only what you approve
+- [`sweep`](https://jakobchristensen.com/skills/sweep/) - Frees disk space on Windows drives, deletes only what you approve (WIP)
 
 ### You need game props or 3D models and have no artist to make, cut and check them
 
