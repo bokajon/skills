@@ -7,8 +7,8 @@ One word in, a finished set of game assets out. `/kiln props` picks 10 props fro
 | File | Purpose |
 |---|---|
 | `SKILL.md` | the launcher: reads the config, picks the assets, writes the prompt, starts ONE fresh Sonnet session |
-| `runbook-one.md` | kind `one`: one asset per sheet, full 4K texture, game version by `one_thin.py`, optional `--teile` (chop-shop procedure) |
-| `runbook-modul.md` | kind `modul`: 10 building modules on a 2 m grid, `modul_snap.py` (size, pivot, edges), `modul_pruefen.py` (check page G), `bruchstuecke.py` splits a closed module into fragments |
+| `runbook-one.md` | kind `one`: one asset per sheet, full 4K texture, game version by `one_thin.py`, optional `--teile` (German for parts, chop-shop procedure) |
+| `runbook-modul.md` | kind `modul` (German for module): 10 building modules on a 2 m grid, `modul_snap.py` (size, pivot, edges), `modul_pruefen.py` (pruefen = check, check page G), `bruchstuecke.py` (German for fragments) splits a closed module into fragments |
 | `runbook-props.md` | what that session follows (kind `props`), later kinds get their own `runbook-<kind>.md` |
 | `templates/props-prompt.md` | the Codex prompt with `{{PLACEHOLDERS}}` (shared scale with invisible yardstick, each asset stands alone, 5 x 2 grid) |
 | `templates/kiln.example.json` | the per-project config to copy to `.claude/kiln.json` |
@@ -37,7 +37,7 @@ Sheet: exactly 10 blobs on the background, none on the image border, drawn heigh
 
 ## Add a kind
 
-`figur`, `gebaeude`, `environment` later: add `runbook-<kind>.md` (props = cut and decimate, figures also rig, buildings one per image), `templates/<kind>-prompt.md`, a `kinds.<kind>` block in the config, the common steps (config, catalogue, Codex, Tripo, checks, commit, filing, closing page) stay the same.
+`figur` (figure), `gebaeude` (building), `environment` later: add `runbook-<kind>.md` (props = cut and decimate, figures also rig, buildings one per image), `templates/<kind>-prompt.md`, a `kinds.<kind>` block in the config, the common steps (config, catalogue, Codex, Tripo, checks, commit, filing, closing page) stay the same.
 
 ## Credits and cost
 

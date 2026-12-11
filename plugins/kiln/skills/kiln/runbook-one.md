@@ -1,4 +1,4 @@
-# kiln runbook: one (ONE asset per sheet, optional `--teile`)
+# kiln runbook: one (ONE asset per sheet, optional `--teile`, German for parts)
 
 Same frame as `runbook-props.md` (config `K`, skill folder `SK`, work folder `W`, worktree, steps timer, `SendUserFile` after every step, never overwrite, no questions). Differences only:
 
