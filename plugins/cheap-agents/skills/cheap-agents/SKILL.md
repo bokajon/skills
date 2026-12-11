@@ -18,7 +18,7 @@ First check what this tool offers: helpers or sub-sessions, a choice of model an
 Do it yourself when it takes a handful of tool calls, when you already know where to look, or when the answer depends on the conversation so far. Delegate when at least one of these holds:
 
 - The parts are independent: none needs another part's result, and none writes to the same files.
-- The work is long reading or searching and you only need the conclusion, not the material. If the user has `agy` (the Gemini CLI) and a `fremdlesen` script, that is the cheapest reader: it takes the question and file paths, runs agy in read-only plan mode and writes the answer to a file. Treat the answer like any helper report (step 5): check the cited lines in the source before you build on them.
+- The work is long reading or searching and you only need the conclusion, not the material. Treat the answer like any helper report (step 5): check the cited lines in the source before you build on them.
 - The user wants it in the background or in parallel.
 - A second reader with no stake in your own reasoning is the point (a review).
 
