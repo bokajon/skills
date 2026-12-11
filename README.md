@@ -31,11 +31,11 @@ The command lists the skills and lets you pick the ones to install for your agen
 
 After a few days of parallel sessions it is hard to say which project is waiting on you, what was decided, or where that one question went. These skills give you the overview again and let you queue small tasks.
 
-- [`morning-paper`](https://jakobchristensen.com/skills/morning-paper/) - After a break, shows where your work stands in one report
-- [`cold-case`](https://jakobchristensen.com/skills/cold-case/) - Collects every question your sessions are waiting on into clickable boxes
-- [`now-and-then`](https://jakobchristensen.com/skills/now-and-then/) - Remembers decisions and open points, so every session knows them
-- [`lost-and-found`](https://jakobchristensen.com/skills/lost-and-found/) - Finds the questions and ideas you once typed into a chat
 - [`mission-brief`](https://jakobchristensen.com/skills/mission-brief/) - Collects small tasks and builds them together in one batch
+- [`now-and-then`](https://jakobchristensen.com/skills/now-and-then/) - Remembers decisions and open points, so every session knows them
+- [`cold-case`](https://jakobchristensen.com/skills/cold-case/) - Collects every question your sessions are waiting on into clickable boxes
+- [`morning-paper`](https://jakobchristensen.com/skills/morning-paper/) - After a break, shows where your work stands in one report
+- [`lost-and-found`](https://jakobchristensen.com/skills/lost-and-found/) - Finds the questions and ideas you once typed into a chat
 
 ### Several agents work at once and get in each other's way
 
@@ -43,30 +43,30 @@ Parallel sessions can overwrite each other's work, a blocker can stall a run, an
 
 - [`cheap-agents`](https://jakobchristensen.com/skills/cheap-agents/) - Decides if a helper agent is worth it, and which model is good enough
 - [`lanes`](https://jakobchristensen.com/skills/lanes/) - Keeps agent sessions from overwriting each other's work in one repo
+- [`touch-grass`](https://jakobchristensen.com/skills/touch-grass/) - Works through your plan alone while you are away, then reports back
 - [`workaround`](https://jakobchristensen.com/skills/workaround/) - Finds another route when the direct one is blocked
 - [`reroll`](https://jakobchristensen.com/skills/reroll/) - Asks again in a new chat that never saw the first answer
-- [`touch-grass`](https://jakobchristensen.com/skills/touch-grass/) - Works through your plan alone while you are away, then reports back
 
 ### You want to share something and need to know the claims hold up
 
 Agents say that numbers are measured, that layouts fit and that nothing got lost, and they are often wrong. These skills check claims, media, prompts and private content before anything leaves your machine.
 
+- [`fingerprints`](https://jakobchristensen.com/skills/fingerprints/) - Checks a folder for names, paths and keys before you share it
+- [`nothing-lost`](https://jakobchristensen.com/skills/nothing-lost/) - Backs up before a big rewrite, then checks that no line got lost
 - [`lie-detector`](https://jakobchristensen.com/skills/lie-detector/) - Makes your agent measure claims like faster, smaller or unused
+- [`blindfold`](https://jakobchristensen.com/skills/blindfold/) - Blind-tests whether a changed prompt really is better
 - [`measure-ui`](https://jakobchristensen.com/skills/measure-ui/) - Checks a web page with measured numbers instead of by eye
 - [`media-review`](https://jakobchristensen.com/skills/media-review/) - Checks generated images, audio, video and 3D models against your brief
-- [`blindfold`](https://jakobchristensen.com/skills/blindfold/) - Blind-tests whether a changed prompt really is better
-- [`nothing-lost`](https://jakobchristensen.com/skills/nothing-lost/) - Backs up before a big rewrite, then checks that no line got lost
-- [`fingerprints`](https://jakobchristensen.com/skills/fingerprints/) - Checks a folder for names, paths and keys before you share it
 - [`unrobot`](https://jakobchristensen.com/skills/unrobot/) - Makes a text read as if a person wrote it (WIP)
 
 ### You close a chat and are not sure the work is really finished
 
 Forgotten commits, unpushed branches and half-done follow-ups hide behind a chat that looks complete. These skills check the state and hand the rest over to a fresh session.
 
-- [`am-i-done`](https://jakobchristensen.com/skills/am-i-done/) - Checks whether the whole task is finished before you close the chat
+- [`fresh`](https://jakobchristensen.com/skills/fresh/) - Spots when a session gets too long and hands the work to a fresh one
 - [`strays`](https://jakobchristensen.com/skills/strays/) - Finds commits you never pushed, and pushes them after your OK
 - [`stamped`](https://jakobchristensen.com/skills/stamped/) - Puts a ✓ check mark on finished sessions in Claude Code Desktop
-- [`fresh`](https://jakobchristensen.com/skills/fresh/) - Spots when a session gets too long and hands the work to a fresh one
+- [`am-i-done`](https://jakobchristensen.com/skills/am-i-done/) - Checks whether the whole task is finished before you close the chat
 
 ### Old sessions, worktrees and files pile up and eat your disk
 
