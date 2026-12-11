@@ -1,7 +1,7 @@
 ---
 name: fresh
 license: MIT
-description: "Ends a long or finished session cleanly - writes a handoff file without asking, names the model and effort for the next session, numbers the sessions of one task (part 1, part 2, ...) so the newest is always clear, and offers a fresh one. Also resumes work from a handoff file or after a crash or stop: it checks the real state first, names every difference from the handoff, then continues. Use at a natural break when the context is large (about 120k tokens), after a pause of over an hour on a context of 60k tokens or more, when the user moves to a different task with unfinished work behind, after image-heavy work, or when a task is merged and other work follows. Also use it to resume, when a session starts from a handoff file or from handoff text pasted into its first message, or the user says to continue after a crash or stop. Not for sessions with nothing to carry over, and never before the current request is done."
+description: "Ends a long or finished session cleanly - writes a handoff file without asking, names the model and effort for the next session, numbers the sessions of one task (part 1, part 2, ...) so the newest is always clear, and offers a fresh one. Also resumes work from a handoff file or after a crash or stop: it checks the real state first, names every difference from the handoff, then continues. Use at a natural break when the context is large (about 120k tokens), after a pause of over an hour on a context of 60k tokens or more, when the user moves to a different task with unfinished work behind and the context is already large, after image-heavy work, or when a task is merged and other work follows. Also use it to resume, when a session starts from a handoff file or from handoff text pasted into its first message, or the user says to continue after a crash or stop. Not for sessions with nothing to carry over, and never before the current request is done."
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
@@ -9,7 +9,7 @@ metadata:
 
 # Fresh
 
-Every message re-reads the whole context. Cached tokens are cheaper, but the cache expires after a pause (how soon depends on the tool and plan), and then the whole context is written again. A fresh session with a good handoff file is often cheaper and sharper than continuing.
+Every message re-reads the whole context. Cached tokens are cheaper, but the cache expires after a pause (how soon depends on the tool and plan), and then the whole context is written again. A fresh session with a good handoff file is often cheaper than continuing (in a test, the first request after a 73-minute pause cost 0.63 dollars, against 0.045 dollars in a fresh session with a handoff). It is not more accurate: a test of 72 runs found no quality loss from a long context.
 
 ## When to run
 
@@ -17,7 +17,7 @@ Finish the user's current request first, then run this skill when any of these h
 
 - The context is large: about 120k tokens. In Claude Code the optional hook (see Hook setup) reads the token count of the last model call from the transcript and adds a note at that limit. This skill ships no hook for Codex (whether Codex hooks can read the token count is not checked, the handoff itself was checked in Codex), so in Codex and other tools, or without the hook, count only a token figure the tool puts into your context or the user tells you. Never estimate one yourself.
 - The user returns after a pause of over 60 minutes and the context is 60k tokens or more. Count this only when the hook note or message timestamps show it.
-- The user moves to a different task while the old one has unfinished work or decisions worth keeping. A side question is not a new task.
+- The user moves to a different task while the old one has unfinished work or decisions worth keeping, and the context is already large. With a small context a new session is not cheaper: in a test, three small tasks in one session cost 29 % less than in three fresh sessions. A side question is not a new task.
 - The work was image-heavy: in most tools images stay in context until it is compacted.
 - The task is committed and merged, and the user goes on with other work. If nothing follows, this skill does not apply.
 - The context was just compacted. Write only what is still known and mark the rest "unknown". Never fill a gap by guessing.
