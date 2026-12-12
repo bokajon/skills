@@ -1,10 +1,10 @@
 # Agent skills by Jakob Christensen
 
-29 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
+30 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
 
 ## Install
 
-Each skill is its own plugin, so you install only the ones you want.
+Each skill is its own plugin, so you install only the ones you want. Badge needs native Codex app tools to change titles. In other tools it can only suggest titles.
 
 ### Claude Code
 
@@ -33,6 +33,7 @@ After a few days of parallel sessions it is hard to say which project is waiting
 
 - [`mission-brief`](https://jakobchristensen.com/skills/mission-brief/) - Collects small tasks and builds them together in one batch
 - [`now-and-then`](https://jakobchristensen.com/skills/now-and-then/) - Remembers decisions and open points, so every session knows them
+- [`badge`](https://jakobchristensen.com/skills/badge/) - Marks Codex chats by role in the sidebar
 - [`cold-case`](https://jakobchristensen.com/skills/cold-case/) - Collects every question your sessions are waiting on into clickable boxes
 - [`morning-paper`](https://jakobchristensen.com/skills/morning-paper/) - After a break, shows where your work stands in one report
 - [`lost-and-found`](https://jakobchristensen.com/skills/lost-and-found/) - Finds the questions and ideas you once typed into a chat
