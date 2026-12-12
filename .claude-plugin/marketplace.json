@@ -99,7 +99,7 @@
     {
       "name": "mission-brief",
       "source": "./plugins/mission-brief",
-      "description": "Keeps one queue of gigs per project (a gig is a small task the user wants made) in a file and works it off as a single package. \"/mission-brief <gig>\" or \"put this on the queue: ...\" appends a dated line, \"/mission-brief\" alone shows the open lines, \"/mission-brief go\" or \"work the queue\" does every open line in one run with one check at the end, strikes the finished lines and reports each as done or not possible. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.",
+      "description": "Keeps one queue of gigs per project (a gig is a small task the user wants made) in a file and works it off as a single package. \"/mission-brief <gig>\" or \"put this on the queue: ...\" appends a dated line, \"/mission-brief\" alone shows the open lines, \"/mission-brief go\" or \"work the queue\" does every open line in one run with one check at the end, removes the finished lines and reports each as done, not possible or needs you. Not for a task the user wants done right now, and not for a to-do list the user keeps elsewhere.",
       "homepage": "https://jakobchristensen.com/skills/mission-brief/"
     },
     {
