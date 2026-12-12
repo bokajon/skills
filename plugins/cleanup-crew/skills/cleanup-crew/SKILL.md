@@ -23,6 +23,8 @@ Skill folders: where your agent keeps its skills, `<skills folder>/<name>/SKILL.
 
 Before reading, name the model, the number of sessions (`list_sessions`) and the readers. On the most expensive model, ask for a mid-priced one first (cold-case's cost rule). More than 15 sessions to read: at most two cheap-model readers. More agents only after the user agrees. Read each session once: steps 3 and 8 share one read.
 
+**One run at a time.** If another session with `cleanup`, `tidy` or `attic` in its title is running, do not start: report it and stop (the parallel-run lock of `tidy-sessions`). The state file also names the running crew session, so a resume can tell its own run from a foreign one.
+
 **One run, one session.** Every follow-up session the crew starts is one more row in the sidebar it is trying to shorten. Hand over to a fresh session only when the context really gets large, and let the state file carry the resume.
 
 ## Step 1: strays
