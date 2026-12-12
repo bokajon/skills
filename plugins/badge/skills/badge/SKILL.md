@@ -30,10 +30,10 @@ Use read_thread with includeTurns=false for each exact target. Require a confirm
 
 1. Keep a leading ✓ first, even when attached. Never add or remove a tick. Preserve one existing leading emoji as a whole grapheme, including flags, skin tones and joined sequences. Skip ambiguous or multiple prefixes and titles with protected handoff suffixes. Leave a meaningful title with an emoji alone in default mode.
 2. Use an explicit role in the title first, then a short summary or clear task. Prefer existing trusted project role mappings when available for that target. Otherwise choose a clear symbol such as 🐛 for debugging or 📝 for writing. Never guess from a folder. An existing emoji wins. Skip unclear roles. For a placeholder only, if needed, read the minimum user task context available without outputs. Never expose private details, credentials, paths or sensitive topics in proposals, reports or titles. Skip unsafe cases.
-3. Replace only empty text or an exact generic placeholder such as New chat, New voice chat, New thread, Untitled, Neuer Chat, Neuer Sprachchat or Unbenannt. Require a clear task. Write a short title in the task's language. Preserve all other wording verbatim, including punctuation. Put one space between prefix elements and before the text.
+3. Replace only empty text or an exact generic placeholder such as New chat, New voice chat, New thread or Untitled. Accept an exact localized equivalent of a default title in the app’s language. Require a clear task. Write a short title in the task's language. Preserve all other wording verbatim, including punctuation. Put one space between prefix elements and before the text.
 4. Only in a naming mode join the base and label with exactly ` · ` (space, U+00B7, space). Use that separator for every generated title join. Keep a placeholder's new base short so the detail appears once. Never repeat a label already present (ignore case and spacing), replace an existing detail or stack another one after it. If already named, leave the title intact. Skip an identical result.
 
-Examples: `✓ Fix login crash` becomes `✓ 🐛 Fix login crash`. With `$badge name Wintermühle`, `💡 Licht` becomes `💡 Licht · Wintermühle`. With the clear task of lighting the winter mill, `$badge auto` can turn `💡 Lighting` into `💡 Lighting · Winter mill`.
+Examples: `✓ Fix login crash` becomes `✓ 🐛 Fix login crash`. With `$badge name Windmill`, `💡 Lighting` becomes `💡 Lighting · Windmill`. If the task is to light the harbor, `$badge auto` can turn `💡 Lighting` into `💡 Lighting · Harbor`.
 
 ## Verify
 
