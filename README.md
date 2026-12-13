@@ -85,7 +85,7 @@ An AI generated model is usually one single mesh, and painting, modelling and cu
 
 - [`chop-shop`](https://jakobchristensen.com/skills/chop-shop/) - Cuts a one-piece 3D model into parts that move
 - [`sprite-shop`](https://jakobchristensen.com/skills/sprite-shop/) - Turns a 3D model's motion into pixel sprites
-- [`kiln`](https://jakobchristensen.com/skills/kiln/) - Builds a batch of game props end to end
+- [`kiln`](https://jakobchristensen.com/skills/kiln/) - Builds a batch of 3D game props end to end
 
 ## Evidence
 
