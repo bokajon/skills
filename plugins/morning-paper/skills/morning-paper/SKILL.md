@@ -58,6 +58,8 @@ pwsh -NoProfile -File "<skill folder>/scripts/scan.ps1"
 
 Where `pwsh` is missing, use `powershell -NoProfile -File` with the same path. Only when the execution policy blocks it, add `-ExecutionPolicy Bypass`, and only if the user agrees to that flag. Without that yes, or when the script fails for any other reason or ends without `Repos checked:`, do not retry or rebuild the scan by hand: report "Lists and git: not checked" with the reason and go to step 3. Add `-Max 20` when the user wants more entries per list. A list with checkboxes is counted by its unchecked `- [ ]` lines. A list without any checkbox is counted by its list lines. Such list lines can include done or parked notes and are cut at 200 characters, so pick the entries that read as still open and open the file when the printed lines do not settle it.
 
+The script passes `safe.directory=*` only to its individual read-only Git commands, so Windows ownership checks do not hide repository state. It never changes the global Git configuration.
+
 **News mode:** add `-NewsHours N` to the same command. The output then also holds a block "News: commits of the last N hours" per repository (all local branches, merges left out, at most 40 each) before `Repos checked:`.
 
 Done when the output ends with `Repos checked:`. Lines saying "not checked" or "skipped" go into the report. On `Lists found: 0`, finish the report anyway, say that no list matched the patterns and end by asking once what the user calls their list files. On an answer, add it to `lists` (or pass `-Lists` when there is no settings file) and run the script once more.

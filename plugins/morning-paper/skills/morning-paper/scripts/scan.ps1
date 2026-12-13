@@ -57,7 +57,7 @@ $mains = @($folders | Where-Object { (Test-GitFolder $_.FullName) -and -not (Tes
 $seen = @{}
 $folders = @(foreach ($f in $folders) {
     if (Test-LinkedFolder $f.FullName) {
-        $common = git -C $f.FullName rev-parse --git-common-dir 2>$null
+        $common = git -c safe.directory=* -C $f.FullName rev-parse --git-common-dir 2>$null
         if ($common) {
             $common = [IO.Path]::GetFullPath([IO.Path]::Combine($f.FullName, $common))
             if ($seen[$common] -or $mains -contains (Split-Path $common -Parent)) { continue }
@@ -128,11 +128,11 @@ foreach ($f in $folders) {
     $checked++
     $path = $f.FullName
     # core.fsmonitor=false: a repository's config must not start a program during the scan.
-    $dirty = @(git -c core.fsmonitor=false -C $path status --porcelain 2>$null)
+    $dirty = @(git -c safe.directory=* -c core.fsmonitor=false -C $path status --porcelain 2>$null)
     if ($LASTEXITCODE -ne 0) { "- $path : git status FAILED, not checked"; continue }
 
     # Linked worktrees: their branch commits are counted below, their uncommitted files here.
-    $porcelain = @(git -C $path worktree list --porcelain 2>$null)
+    $porcelain = @(git -c safe.directory=* -C $path worktree list --porcelain 2>$null)
     if ($LASTEXITCODE -ne 0) { $notes += "- $path : worktrees not checked"; $porcelain = @() }
     $trees = $porcelain -match '^worktree ' -replace '^worktree ', ''
     foreach ($tree in @($trees)) {
@@ -143,14 +143,14 @@ foreach ($f in $folders) {
             $notes += "- $tree : worktree of $path is missing on disk, not checked"
             continue
         }
-        $treeDirty = @(git -c core.fsmonitor=false -C $tree status --porcelain 2>$null)
+        $treeDirty = @(git -c safe.directory=* -c core.fsmonitor=false -C $tree status --porcelain 2>$null)
         if ($LASTEXITCODE -ne 0) { "- $tree : git status FAILED, not checked" }
         elseif ($treeDirty.Count) { "- $tree : worktree of $path, $($treeDirty.Count) uncommitted paths" }
     }
 
     # Stashes and detached HEADs are on no branch, so the branch count misses them.
     $extra = ''
-    $stashes = @(git -C $path stash list 2>$null).Count
+    $stashes = @(git -c safe.directory=* -C $path stash list 2>$null).Count
     if ($LASTEXITCODE -ne 0) { $extra += ', stashes not checked' }
     elseif ($stashes) { $extra += ", $stashes stashes" }
     $head = $null
@@ -159,18 +159,18 @@ foreach ($f in $folders) {
         elseif ($line -eq 'detached') { $head }
     })
     if ($detached.Count) {
-        $loose = git -C $path rev-list --count @detached --not --branches --remotes 2>$null
+        $loose = git -c safe.directory=* -C $path rev-list --count @detached --not --branches --remotes 2>$null
         if ($LASTEXITCODE -ne 0) { $extra += ', detached HEAD commits not checked' }
         elseif ([int]$loose -gt 0) { $extra += ", $loose commits only on a detached HEAD" }
     }
 
-    $remotes = @(git -C $path remote 2>$null)
+    $remotes = @(git -c safe.directory=* -C $path remote 2>$null)
     if ($LASTEXITCODE -ne 0) { "- $path : remotes FAILED, not checked"; continue }
     if ($remotes.Count -eq 0) {
         "- $path : no remote, $($dirty.Count) uncommitted paths$extra"
         continue
     }
-    $unpushed = git -C $path rev-list --count --branches --not --remotes 2>$null
+    $unpushed = git -c safe.directory=* -C $path rev-list --count --branches --not --remotes 2>$null
     if ($LASTEXITCODE -ne 0) { "- $path : commit count FAILED, not checked"; continue }
     if ([int]$unpushed -gt 0 -or $dirty.Count -or $extra) {
         "- $path : $unpushed commits on no remote branch, $($dirty.Count) uncommitted paths$extra"
@@ -182,7 +182,7 @@ if ($NewsHours -gt 0) {
     $newsRepos = 0
     foreach ($f in $folders) {
         if (-not (Test-GitFolder $f.FullName)) { continue }
-        $log = @(git -C $f.FullName log --all --no-merges --since="$NewsHours hours ago" --format='%h %ad %s' --date=format:'%m-%d %H:%M' 2>$null)
+        $log = @(git -c safe.directory=* -C $f.FullName log --all --no-merges --since="$NewsHours hours ago" --format='%h %ad %s' --date=format:'%m-%d %H:%M' 2>$null)
         if ($LASTEXITCODE -ne 0) { $notes += "- $($f.FullName) : news log FAILED, not checked"; continue }
         if (-not $log.Count) { continue }
         $newsRepos++
