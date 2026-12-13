@@ -19,6 +19,10 @@ Skill folders: where your agent keeps its skills, `<skills folder>/<name>/SKILL.
 - **Show only**: the single skills' dry runs. Nothing is pushed, archived, removed, deleted or sent. Every "would ..." lands in the report. Use it for a first run.
 - **Away**: no push, no deletion, no question box. Gathered questions wait for the final report.
 
+## On Codex and other apps without Claude session tools
+
+Run the repository inventory in step 1. Carry forward its normal push approval and show-only or away rules. For steps 4 and 6, preview worktree cleanup only, since this run cannot establish which worktrees belong to archived sessions. Report the session, archive and question-delivery steps as unavailable. Continue the report without requiring the session count in step 0. If the user names worktrees known to have no live chat, apply tidy-worktrees’ existing checks before acting on them.
+
 ## Step 0: cost and model
 
 Before reading, name the model, the number of sessions (`list_sessions`) and the readers. On the most expensive model, ask for a mid-priced one first (cold-case's cost rule). More than 15 sessions to read: at most two cheap-model readers. More agents only after the user agrees. Read each session once: steps 3 and 8 share one read.
