@@ -66,7 +66,7 @@ Forgotten commits, unpushed branches and half-done follow-ups hide behind a chat
 
 - [`fresh`](https://jakobchristensen.com/skills/fresh/) - Spots when a session gets too long and hands the work to a fresh one
 - [`strays`](https://jakobchristensen.com/skills/strays/) - Finds commits you never pushed, and pushes them after your OK
-- [`stamped`](https://jakobchristensen.com/skills/stamped/) - Puts a ✓ check mark on finished sessions in Claude Code Desktop
+- [`stamped`](https://jakobchristensen.com/skills/stamped/) - Puts a ✓ check mark on finished sessions
 - [`am-i-done`](https://jakobchristensen.com/skills/am-i-done/) - Checks whether the whole task is finished before you close the chat
 
 ### Old sessions, worktrees and files pile up and eat your disk
@@ -74,7 +74,7 @@ Forgotten commits, unpushed branches and half-done follow-ups hide behind a chat
 Every finished chat and every merged copy of a project stays behind until someone cleans up. These skills archive, remove and free space without touching work that is still open.
 
 - [`cleanup-crew`](https://jakobchristensen.com/skills/cleanup-crew/) - Tidies up after agent work, asking all questions at once
-- [`attic`](https://jakobchristensen.com/skills/attic/) - Archives sessions that have a ✓ check mark in Claude Code Desktop
+- [`attic`](https://jakobchristensen.com/skills/attic/) - Archives sessions that have a ✓ check mark
 - [`tidy-sessions`](https://jakobchristensen.com/skills/tidy-sessions/) - Archives finished sessions in Claude Code Desktop, keeps the rest
 - [`tidy-worktrees`](https://jakobchristensen.com/skills/tidy-worktrees/) - Removes merged worktrees and branches, keeps the rest
 - [`sweep`](https://jakobchristensen.com/skills/sweep/) - Frees disk space on Windows drives, deletes only what you approve (WIP)
@@ -85,7 +85,7 @@ An AI generated model is usually one single mesh, and painting, modelling and cu
 
 - [`chop-shop`](https://jakobchristensen.com/skills/chop-shop/) - Cuts a one-piece 3D model into parts that move
 - [`sprite-shop`](https://jakobchristensen.com/skills/sprite-shop/) - Turns a 3D model's motion into pixel sprites
-- [`kiln`](https://jakobchristensen.com/skills/kiln/) - Builds a batch of 3D game props end to end
+- [`kiln`](https://jakobchristensen.com/skills/kiln/) - Creates a batch of 3D game props end to end
 
 ## Evidence
 
