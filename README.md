@@ -89,7 +89,7 @@ An AI generated model is usually one single mesh, and painting, modelling and cu
 
 ## Evidence
 
-The Case Files on https://jakobchristensen.com/#cases describe problems from my own sessions, with measured numbers and the rules that fixed them, for example how to reduce agent usage, how to keep parallel sessions stable and when to start a fresh chat.
+The Cases on https://jakobchristensen.com/#cases describe problems from my own sessions, with measured numbers and the rules that fixed them, for example how to reduce agent usage, how to keep parallel sessions stable and when to start a fresh chat.
 
 ## License
 
