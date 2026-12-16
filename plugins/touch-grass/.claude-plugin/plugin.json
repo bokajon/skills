@@ -1,6 +1,6 @@
 {
   "name": "touch-grass",
-  "description": "Away mode. The user leaves for a longer while and the session works through the existing plan alone to the end, answers every question with its own recommendation, skips what only the user can decide, and ends with a colour-coded report of what was decided for them and what waits. Use when the user says they are away or unreachable (\"I'm away for a while\", \"I'll be gone for a while\", \"afk for a while\", \"touch grass\", \"gone fishing\", \"finish this without me\", \"work through the rest without me\") or types /touch-grass. Not for brief pauses (\"brb\", \"back in a minute\"), not for a single task the user is watching, and not when no plan or task list exists to work through.",
+  "description": "Away mode for an existing plan. The agent makes reversible decisions, logs how to undo them and reports what still needs the user. Use when the user requests /touch-grass or explicitly asks the agent to finish the plan on their behalf while they are away. Start directly in those cases. If the user only announces an extended absence with work still open, offer Touch Grass once without interrupting normal work. Only an explicit yes activates the offer. Not for brief breaks, a discussion of the skill, or an empty plan.",
   "author": {
     "name": "Jakob Christensen",
     "url": "https://jakobchristensen.com"

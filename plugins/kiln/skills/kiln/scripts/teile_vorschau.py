@@ -25,7 +25,7 @@ spread = float(args[2]) if len(args) > 2 else 0.9
 clip = args[3] if len(args) > 3 else ''
 frames = int(args[4]) if len(args) > 4 else 0
 if not os.path.isabs(out):
-    sys.exit(f'Ordner muss absolut sein: {out}')
+    sys.exit(f'Folder path must be absolute: {out}')
 os.makedirs(out, exist_ok=True)
 if os.listdir(out):
     sys.exit(f'folder is not empty, choose a new name:{out}')
@@ -36,7 +36,7 @@ scene = bpy.context.scene
 meshes = sorted((o for o in scene.objects if o.type == 'MESH'), key=lambda o: o.name)
 parents = {o.name: (o.parent.name if o.parent else None) for o in scene.objects}
 
-# Gut unterscheidbare Farben: Farbton im goldenen Winkel, Helligkeit wechselt in drei Stufen.
+# Space hues by the golden angle and cycle through three brightness levels.
 info = []
 for i, o in enumerate(meshes):
     r, g, b = colorsys.hsv_to_rgb((i * 0.618034) % 1.0, 0.75 if i % 2 else 0.95, (1.0, 0.8, 0.62)[i % 3])
@@ -85,7 +85,7 @@ for name, d in VIEWS.items():
 if clip and frames:
     action = bpy.data.actions.get(clip)
     if not action:
-        sys.exit(f'Clip fehlt: {clip}, vorhanden: {[a.name for a in bpy.data.actions]}')
+        sys.exit(f'Missing clip: {clip}, available: {[a.name for a in bpy.data.actions]}')
     for o in scene.objects:
         ad = o.animation_data
         if not ad:

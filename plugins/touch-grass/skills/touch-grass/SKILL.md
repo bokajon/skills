@@ -1,18 +1,31 @@
 ---
 name: touch-grass
 license: MIT
-description: Away mode. The user leaves for a longer while and the session works through the existing plan alone to the end, answers every question with its own recommendation, skips what only the user can decide, and ends with a colour-coded report of what was decided for them and what waits. Use when the user says they are away or unreachable ("I'm away for a while", "I'll be gone for a while", "afk for a while", "touch grass", "gone fishing", "finish this without me", "work through the rest without me") or types /touch-grass. Not for brief pauses ("brb", "back in a minute"), not for a single task the user is watching, and not when no plan or task list exists to work through.
-compatibility: Needs an agent that can run shell commands, read the system clock and write files outside the repository. Uses git where the project is a git repository. Keep-awake, push notification and the fresh-session checkpoint use tools that only some apps offer (for example the Claude Code desktop app). Where a tool is missing the skill says so and carries on.
+description: Away mode for an existing plan. The agent makes reversible decisions, logs how to undo them and reports what still needs the user. Use when the user requests /touch-grass or explicitly asks the agent to finish the plan on their behalf while they are away. Start directly in those cases. If the user only announces an extended absence with work still open, offer Touch Grass once without interrupting normal work. Only an explicit yes activates the offer. Not for brief breaks, a discussion of the skill, or an empty plan.
 metadata:
+  compatibility: Needs an agent that can run shell commands, read the system clock and write files outside the repository. Uses git where the project is a git repository. Keep-awake, push notification and the fresh-session checkpoint use tools that only some apps offer (for example the Claude Code desktop app). Where a tool is missing the skill says so and carries on.
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
 ---
 
 # Touch grass
 
-The user is away. Work the plan alone to the end. Every question you would have asked becomes your recommendation plus a log entry. What only the user can decide is skipped. When they are back they see in one minute what was decided and what waits.
+## Before starting
 
-## 1. Start (the user is still here)
+Check the user's intent before doing anything in sections 1 to 7. Only consider an existing plan with unfinished work the user requested. A short break ("brb"), a quoted example, a discussion of this skill, a request to pause, or an empty plan needs no offer. Respect any instruction to stop.
+
+- **Direct request.** Start immediately for a deliberate invocation such as `/touch-grass` or an explicit instruction like "Finish the plan without me and decide for me." Resume an already active away-mode handoff without asking again.
+- **Absence alone.** If the user simply says they will be away for a while, offer the choice once per absence. Use a nonblocking question box in the user's language. If a box would pause work or is unavailable, use one short message with the same choices. Start directly with the question, without a heading. Use the following wording in English. In other languages, translate the question, explanation and both choices naturally into the user's language. Keep the name Touch Grass and the limits on what you can decide. If the box only supports plain text, omit the bold markers.
+
+> Should I use the **Touch Grass** skill to work through the rest of your plan and make reversible decisions for you until you return?
+>
+> I'll record each decision and how to undo it. Anything that needs your approval will wait for you.
+
+Choices: “Yes, make provisional decisions for me” / “Keep working as usual”.
+
+**While the offer is open**, keep working under the existing instructions. Silence, a default selection, a decline or an unrelated reply leaves normal mode in place. Do not start a log, enable keep-awake or mark a handoff as away while waiting. For this offer, start section 1 only after an explicit yes while the plan is still open. That yes starts the run and does not count as a return in section 7. If you hand off the work, note that the offer was already made and normal rules still apply. Drop the offer when the user returns or the plan ends. No choice grants extra permissions.
+
+## 1. Start after activation
 
 1. **Plan.** Write the steps from the conversation (task list, spec, brief) as a task list. Take only work the user asked for, never an idea that was only discussed. If there is none, say so in one line and stop. Invent nothing.
    Then check the repository: is it a git repository, which uncommitted changes exist (note them in the log, they are the user's and are never staged or committed), and which command is the project's full check (none: log "no automated check").
@@ -22,7 +35,7 @@ The user is away. Work the plan alone to the end. Every question you would have 
 
 ## 2. Decide instead of asking
 
-A question that would be a box or a prompt (also every question the user's own instructions ask for) is not asked. An approval that the user's instructions or the app's permission rules require for an action (push, deleting, publishing, a permission prompt) is no such question and stays a skip under section 3. First look the answer up in the conversation and the project's own files. Log a decision only when a real choice remains. Take your recommendation, build it as its own commit (stage only the files of this decision) so it can be reverted alone. Outside a git repository record the changed file paths and the manual undo steps instead of a commit, and in the same moment append one entry to the log: number, question, options, choice, reason in one sentence, commit, how to undo. Taste is yours to decide here. The recommendation stands. A plain step that raised no question is not an entry: the task list shows it.
+A question that would be a box or a prompt (also every question the user's own instructions ask for) is not asked. An approval that the user's instructions or the app's permission rules require for an action (push, deleting, publishing, a permission prompt) is no such question and stays a skip under section 3. First look the answer up in the conversation and the project's own files. Log a decision only when a real choice remains. Take your recommendation, build it as its own commit (stage only the files of this decision) so it can be reverted alone. Outside a git repository record the changed file paths and the manual undo steps instead of a commit, and in the same moment append one entry to the log: number, question, options, choice, reason in one sentence, commit, how to undo. Make reversible choices about implementation, order and taste within the user's plan. These decisions are provisional. Keep requirements and approval boundaries intact. A plain step that raised no question is not an entry: the task list shows it.
 
 Colour each entry when you write it: 🟢 easy to undo and nothing builds on it. 🟡 later steps build on it. Before you start a step, check the log: if it uses the result of a 🟢 entry, change that entry to 🟡 first. Before the report, check every 🟢 entry once more against the later steps.
 

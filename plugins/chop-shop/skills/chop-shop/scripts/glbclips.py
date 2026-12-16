@@ -53,7 +53,7 @@ class Glb:
     def add_clip(self, name, seconds, frame):
         """`frame(t)` returns {(node, 'translation'|'rotation'|'scale'): value}; every node that ever appears is written for every frame."""
         if name in self.names:
-            sys.exit(f'Clip existiert schon: {name}')
+            sys.exit(f'Clip already exists: {name}')
         count = max(2, round(seconds * FPS) + 1)
         times = [seconds * i / (count - 1) for i in range(count)]
         tracks = {}
@@ -86,7 +86,7 @@ class Glb:
 
 
 def quat_xyz(x=0.0, y=0.0, z=0.0):
-    """Drehung in Grad: erst um X, dann um Y, dann um Z (feste Achsen)."""
+    """Rotate in degrees around the fixed X, Y and Z axes, in that order."""
     def one(axis, degrees):
         half = math.radians(degrees) / 2
         s, c = math.sin(half), math.cos(half)

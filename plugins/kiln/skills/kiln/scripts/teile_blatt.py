@@ -33,7 +33,7 @@ def font(size):
 def target(name):
     path = os.path.join(dst, name)
     if os.path.exists(path):
-        sys.exit(f'Ziel existiert schon, neuen Ordner waehlen: {path}')
+        sys.exit(f'Target already exists, choose another folder: {path}')
     return path
 
 
@@ -58,8 +58,8 @@ def legend(parts, height):
         d.rectangle([x, y + 3, x + 22, y + 25], fill=part['farbe'])
         d.text((x + 32, y), part['name'], fill=INK, font=f)
         if part['traeger']:
-            d.text((x + 32 + d.textlength(part['name'], font=f) + 8, y + 5), 'an ' + part['traeger'], fill=DIM, font=small)
-    d.text((20, 18), f'{len(parts)} Teile', fill=INK, font=font(26))
+            d.text((x + 32 + d.textlength(part['name'], font=f) + 8, y + 5), 'on ' + part['traeger'], fill=DIM, font=small)
+    d.text((20, 18), f"{len(parts)} {'part' if len(parts) == 1 else 'parts'}", fill=INK, font=font(26))
     return im
 
 
@@ -79,9 +79,9 @@ def sheet(tiles, labels, side, name):
 
 parts = json.load(open(os.path.join(src, 'teile.json'), encoding='utf-8'))
 views = ['vorn', 'rechts', 'hinten', 'links']
-sheet([tile('farbe_' + v, 620) for v in views], views, legend(parts, 620), '01-ansichten-farbe.jpg')
-sheet([tile('auseinander_farbe', 1000)], ['auseinander'], legend(parts, 1000), '02-auseinander-farbe.jpg')
-sheet([tile('auseinander_textur', 1000)], ['auseinander, Textur'], None, '03-auseinander-textur.jpg')
+sheet([tile('farbe_' + v, 620) for v in views], ['front', 'right', 'back', 'left'], legend(parts, 620), '01-ansichten-farbe.jpg')
+sheet([tile('auseinander_farbe', 1000)], ['exploded view'], legend(parts, 1000), '02-auseinander-farbe.jpg')
+sheet([tile('auseinander_textur', 1000)], ['exploded view, textured'], None, '03-auseinander-textur.jpg')
 
 clips = sorted(n[:-4] for n in os.listdir(src) if n.startswith('clip_') and n.endswith('.png'))
 if clips:
@@ -106,4 +106,4 @@ if clips:
         strip.paste(c.convert('RGB'), ((i % 4) * w, (i // 4) * h))
     strip.save(target('05-testanimation-einzelbilder.jpg'), quality=90)
     cut[0].save(target('06-testanimation.webp'), save_all=True, append_images=cut[1:], duration=1000 // 24, loop=0, quality=85)
-print('BLATT', dst)
+print('SHEET', dst)
