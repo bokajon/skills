@@ -66,7 +66,7 @@ Forgotten commits, unpushed branches and half-done follow-ups hide behind a chat
 
 - [`fresh`](https://jakobchristensen.com/skills/fresh/) - Spots when a session gets too long and hands the work to a fresh one
 - [`strays`](https://jakobchristensen.com/skills/strays/) - Finds commits you never pushed, and pushes them after your OK
-- [`stamped`](https://jakobchristensen.com/skills/stamped/) - Puts a ✓ check mark on finished sessions
+- [`stamped`](https://jakobchristensen.com/skills/stamped/) - Marks completed chats automatically
 - [`am-i-done`](https://jakobchristensen.com/skills/am-i-done/) - Checks whether the whole task is finished before you close the chat
 
 ### Old sessions, worktrees and files pile up and eat your disk
@@ -74,7 +74,7 @@ Forgotten commits, unpushed branches and half-done follow-ups hide behind a chat
 Every finished chat and every merged copy of a project stays behind until someone cleans up. These skills archive, remove and free space without touching work that is still open.
 
 - [`cleanup-crew`](https://jakobchristensen.com/skills/cleanup-crew/) - Tidies up after agent work, asking all questions at once
-- [`attic`](https://jakobchristensen.com/skills/attic/) - Archives sessions that have a ✓ check mark
+- [`attic`](https://jakobchristensen.com/skills/attic/) - Archives verified completed chats
 - [`tidy-sessions`](https://jakobchristensen.com/skills/tidy-sessions/) - Archives finished sessions in Claude Code Desktop, keeps the rest
 - [`tidy-worktrees`](https://jakobchristensen.com/skills/tidy-worktrees/) - Removes merged worktrees and branches, keeps the rest
 - [`sweep`](https://jakobchristensen.com/skills/sweep/) - Frees disk space on Windows drives, deletes only what you approve (WIP)

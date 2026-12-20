@@ -15,7 +15,7 @@
     {
       "name": "attic",
       "source": "./plugins/attic",
-      "description": "Archive every session in the Claude desktop app whose title starts with the check mark ✓, and keep their sub-sessions unless those carry a check mark too. Use with /attic, or when the user explicitly asks to archive all ticked or check-marked sessions. Not for judging whether a session is really finished and never for deleting.",
+      "description": "Archive verified completed, check-marked chats on local Codex Desktop or ticked Claude Code Desktop sessions, deepest dependent sessions first. Use /attic to archive or /attic dry-run for a read-only preview. Never delete or archive open work.",
       "homepage": "https://jakobchristensen.com/skills/attic/"
     },
     {
@@ -141,7 +141,7 @@
     {
       "name": "stamped",
       "source": "./plugins/stamped",
-      "description": "Seals a finished chat session so it is easy to spot in the session list - puts a check mark at the very start of the session title, marks the session completed, and ends the last message with a short bullet report and the word \"Done.\" as its own paragraph. Use when the user asks to mark a session as finished, done, sealed or ticked off, or says wrap up, finish or sign off for the session, or when another skill says to seal the session. The skill still checks every condition below itself before it seals. Not for a session that still has open work that is not written down with a date, pending operations, unresolved failures or open questions, not for archiving sessions (that is attic) or deleting them, and not for deciding whether the work is finished (that is a separate check).",
+      "description": "Seal a fully completed chat with a leading check mark and a short closing report. On local Windows Codex Desktop, the global Stop and UserPromptSubmit hooks set and clear the mark automatically. Use for finishing or sealing a session, never while work remains open.",
       "homepage": "https://jakobchristensen.com/skills/stamped/"
     },
     {
