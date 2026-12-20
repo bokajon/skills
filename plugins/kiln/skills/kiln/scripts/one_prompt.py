@@ -1,8 +1,8 @@
 """Prompt for kind `one` (one asset per sheet).
 
-python -I one_prompt.py --config <kiln.json> --name <catalogue id> --out <prompt.md> --png <sheet.png>
+python -I one_prompt.py --config <kiln.json> --name <catalog id> --out <prompt.md> --png <sheet.png>
 
-Reads the catalogue row (id, height_m, length_m, look) and kiln.json (game, styleRefs, styleText, world, tone, view),
+Reads the catalog row (id, height_m, length_m, look) and kiln.json (game, styleRefs, styleText, world, tone, view),
 fills templates/one-prompt.md and prints `NAMES <id>` and `HEIGHTS <id>=<h>` like make_prompt.py. Never overwrites.
 """
 import argparse, json, os, re, sys
@@ -27,7 +27,7 @@ for line in open(cat, encoding='utf-8'):
     if cells[0] == a.name:
         row = dict(zip(header, cells))
 if row is None:
-    sys.exit(f'not in the catalogue: {a.name}')
+    sys.exit(f'not in the catalog: {a.name}')
 def num(t):
     m = re.search(r'[\d.]+', t or ''); return float(m.group()) if m else None
 h, ln = num(row.get('height_m')), num(row.get('length_m'))

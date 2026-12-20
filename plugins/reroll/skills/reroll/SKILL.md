@@ -10,7 +10,7 @@ metadata:
 
 # Reroll
 
-Goal: give the user a second attempt at their own request from a brand-new session that has never seen the rejected answer. This session only copies and never answers the request itself, also when the request came in as the skill's arguments. Anything it writes about its earlier answer is already coloured by that answer, so it never summarizes, rephrases or comments on it.
+Goal: give the user a second attempt at their own request from a brand-new session that has never seen the rejected answer. This session only copies and never answers the request itself, also when the request came in as the skill's arguments. Anything it writes about its earlier answer is already colored by that answer, so it never summarizes, rephrases or comments on it.
 
 Arguments (all optional, any text after `/reroll`, any language):
 - A model name (`sonnet`, `haiku`, `opus` or a full model id) sets the new session's model (pass the full current id of that model, as the environment info names it). Default is the current model. `start_session` only accepts the same or a cheaper model and ignores a higher one. If the user asks for a higher model, use the copy route of step 4 and say why in one line, never start a weaker session silently.

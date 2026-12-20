@@ -5,7 +5,7 @@ blender -b --factory-startup -P teile_rebake.py -- <in.glb> <new-out.glb> [--den
 
 The source texture density (texels per model unit, measured per part) times --density sets how many texels a part
 needs; the side is sqrt(area / eff) * density rounded to the nearest power of two between --min and --max. The old
-UV layout is packed (islands only, no look change) into a new UV layer and the colour is baked from the old
+UV layout is packed (islands only, no look change) into a new UV layer and the color is baked from the old
 texture (emission bake, Cycles CPU) so nothing is repainted. Meant to run on a thinned part GLB that still carries
 the 4K shared atlas (teile_ausduennen.py --tex 4096). Never overwrites: an existing target is refused.
 """

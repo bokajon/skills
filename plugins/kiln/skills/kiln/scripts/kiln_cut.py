@@ -6,12 +6,12 @@ python -I kiln_cut.py --glb <sheet.glb> --names a,b,c,... --grid 5x2 --out-dir <
 
 Steps (each timed into the report): 1 islands (kiln_islands.py), 2 group the islands by position into the grid
 and name them in prompt order (left to right, top row first), 3 write <name>_vN.teile.json and cut
-(teile_schnitt.py, the 4K cut), 4 thin every part on its own (teile_ausduennen.py, the game version), 5 colour
+(teile_schnitt.py, the 4K cut), 4 thin every part on its own (teile_ausduennen.py, the game version), 5 color
 preview sheets for both (teile_vorschau.py + teile_blatt.py). Writes <out-dir>/<name>-schnitt_vN.glb,
 <name>-spiel_vN.glb, blatt-*_vN folders, kiln-cut-report.json. Nothing existing is overwritten (new _vN).
 
 Grouping: rows come from the vertical (Z) extents of the big islands, columns inside each row from the
-horizontal extents; touching neighbours (no gap between two assets) stop the run with exit 1 and a list
+horizontal extents; touching neighbors (no gap between two assets) stop the run with exit 1 and a list
 (regenerate the sheet as _v2). The horizontal axis is the one of X/Y with the larger extent. With --heights the
 four mirror orientations (left-right, top-bottom) are compared against the height table and the best one wins.
 Exit 0 = exactly rows x cols non-empty groups and every game part inside the triangle range (or below it
@@ -83,7 +83,7 @@ def finish(report, code):
 
 
 def best_turn(islands, rows, cols):
-    """Tripo sometimes lays the sheet a few degrees off the axes (set 10: 10 degrees), so neighbours overlap in
+    """Tripo sometimes lays the sheet a few degrees off the axes (set 10: 10 degrees), so neighbors overlap in
     the horizontal projection. Return the turn in degrees about Z (smallest |turn| first) that gives every row at
     least `cols` separate bands, 0 if none is needed, None if no turn in +-35 degrees helps."""
     tot = sum(i['faces'] for i in islands)
@@ -188,7 +188,7 @@ if not problems:
             continue
         cc, merged = cut_points(items, hax, cols) if cols > 1 else ([], None)
         if cc is None:
-            problems.append(f'row {r}: neighbours touch, only {len(merged)} horizontal bands for {cols} assets')
+            problems.append(f'row {r}: neighbors touch, only {len(merged)} horizontal bands for {cols} assets')
             continue
         col_cuts[r] = cc
 if problems:
@@ -295,7 +295,7 @@ if a.rebake:
     rebake_glb, _ = next_free(os.path.join(a.out_dir, a.name + '-spiel-rebake_v{v}.glb'))
     timed('rebake', lambda: blender('teile_rebake.py', d4k, rebake_glb, '--min', '512', '--max', str(a.rebake_max)))
 
-# 4c texel density of cut and game version (texels per model unit; real metres need the height table)
+# 4c texel density of cut and game version (texels per model unit; real meters need the height table)
 dens = {}
 for label, glb in (('cut', cut_glb), ('game', game_glb)):
     jp = glb[:-4] + '-texel.json'

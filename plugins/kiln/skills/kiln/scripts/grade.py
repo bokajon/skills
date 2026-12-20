@@ -26,7 +26,7 @@ new_l = np.where(mt, np.interp(lt, src_q, dst_q), lt)
 new_l = np.power(np.maximum(lt, 1e-4), 1 - blend) * np.power(np.maximum(new_l, 1e-4), blend)
 ratio = np.where(lt > 1e-4, new_l / np.maximum(lt, 1e-4), 1.0)
 res = np.clip(tex * ratio[..., None], 0, 1)
-# desaturate towards the sheet's mean saturation
+# desaturate toward the sheet's mean saturation
 def sat(a, m):
     mx, mn = a.max(2), a.min(2)
     return ((mx - mn) / np.maximum(mx, 1e-3))[m].mean()

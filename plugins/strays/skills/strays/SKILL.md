@@ -11,7 +11,7 @@ metadata:
 
 Goal: find local commits that are not on the remote and push the ones the user releases. A push publishes work, so nothing is sent before the release.
 
-## 1. Analyse
+## 1. Analyze
 
 Keep the output to one line per branch or worktree, with no logs and no file lists. With no remote configured, say so and stop. If the request names a remote, use it. With several remotes, ask which one to use. With a single remote not named `origin`, use it. Read every `origin` in this skill as the chosen remote. Run `git fetch --no-prune --no-tags --recurse-submodules=no origin` first, so a `fetch.prune` setting deletes nothing. It updates only remote-tracking refs. If it fails, stop and report the first error line.
 

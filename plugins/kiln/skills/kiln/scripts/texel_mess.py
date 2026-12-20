@@ -1,6 +1,6 @@
 """Texel density per mesh object of a GLB.
 blender -b --factory-startup -P texel_mess.py -- <in.glb> <out.json>
-Per object: world surface area (m2), UV area share (0..1, UVs wrapped into tile), image size, texels per metre
+Per object: world surface area (m2), UV area share (0..1, UVs wrapped into tile), image size, texels per meter
 = sqrt(uv_share * W * H / area). Also the image sizes found in the file."""
 import json, math, sys
 import bpy, bmesh

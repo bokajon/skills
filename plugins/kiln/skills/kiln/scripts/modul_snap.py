@@ -5,8 +5,8 @@ blender -b --factory-startup -P modul_snap.py -- <modules.glb> <out.glb> <report
 Each mesh object of the input is one module, named like a key of modul_raster.json (wall, corner, roof, ...;
 a numeric or text suffix after '.' or '_v' is ignored). Per module: the bounding box is scaled per axis to the
 table size (an axis stretch above `max_stretch` or below 1/max_stretch is flagged as BAD: the module is then
-re-proportioned, not just snapped), the origin goes to the bottom centre of the footprint, and the faces within
-0.5 percent of the box sides are pulled exactly onto the box (so neighbours meet without hairline gaps). The
+re-proportioned, not just snapped), the origin goes to the bottom center of the footprint, and the faces within
+0.5 percent of the box sides are pulled exactly onto the box (so neighbors meet without hairline gaps). The
 source is never touched; an existing target is refused. Report: size before, stretch factors, flags.
 """
 import json, os, re, sys

@@ -5,28 +5,28 @@ python -I pixelate.py <passes-folder> <new-folder> [options]        (needs Pillo
 Reads <passes-folder> (never changed) and writes into <new-folder> (created, must be empty):
   <clip>/frame_NN.png    one image per step, transparent background, cell size
   <clip>_sheet.png       all frames of the clip in a row (or a grid with --columns)
-  <clip>.webp            animated, lossless, enlarged with nearest-neighbour (--scale)
-  palette.json           the palette, every colour in the sheets comes from it
-  palette.png            the palette as swatches, base colours in rows, steps across
+  <clip>.webp            animated, lossless, enlarged with nearest-neighbor (--scale)
+  palette.json           the palette, every color in the sheets comes from it
+  palette.png            the palette as swatches, base colors in rows, steps across
   atlas.json             cell size, fps, frame rectangles in the sheets, for an engine
-  report.json            measured numbers: colours used, held-part match, flicker
+  report.json            measured numbers: colors used, held-part match, flicker
 
 Options:
-  --palette 32       most colours in all sheets together, outline included (default 32)
-  --steps 3          light steps per base colour: 1 flat, 2 shadow + base, 3 shadow + base + light
+  --palette 32       most colors in all sheets together, outline included (default 32)
+  --steps 3          light steps per base color: 1 flat, 2 shadow + base, 3 shadow + base + light
   --light-cuts a,b   luminance limits between the steps in 0..1 (default: split the lit pixels in equal thirds)
-  --outline #16120f  colour of the 1 px outline around the silhouette, `none` for no outline
-  --clean / --no-clean   a pixel without a neighbour of its own colour takes the colour around it (default on)
+  --outline #16120f  color of the 1 px outline around the silhouette, `none` for no outline
+  --clean / --no-clean   a pixel without a neighbor of its own color takes the color around it (default on)
   --hold-top N       flicker fix: the top N rows of the figure (from the crown down) are taken from frame 0
                      in every frame and only moved by whole pixels (best match). Frames where less than
                      --hold-min (default 0.3) of the pixels match are left alone. The move is found on the
                      top --hold-match-rows rows (default: half of N), the head without the shoulders.
-  --palette-file f   use the colours of a palette.json from an earlier run (same palette in the next batch)
+  --palette-file f   use the colors of a palette.json from an earlier run (same palette in the next batch)
   --scale 4          enlargement of the WebP, whole numbers only
   --columns N        sheet columns (default: all frames in one row)
   --fps N            override the frame rate of the WebP and atlas
 
-The sheets and frames carry only palette colours, the outline colour and full transparency.
+The sheets and frames carry only palette colors, the outline color and full transparency.
 """
 import json
 import os
@@ -80,7 +80,7 @@ OUTLINE = None if outline_text == 'none' else tuple(int(outline_text.lstrip('#')
 
 
 def load_clip(info):
-    """Returns colour samples (n, H*SS, W*SS, 3) in 0..255, alpha (n, H*SS, W*SS) bool, light (n, H*SS, W*SS) 0..1."""
+    """Returns color samples (n, H*SS, W*SS, 3) in 0..255, alpha (n, H*SS, W*SS) bool, light (n, H*SS, W*SS) 0..1."""
     colour, alpha, light = [], [], []
     for i in range(info['frames']):
         stem = os.path.join(src, info['folder'], f"{info['folder']}_{i:02d}")
@@ -93,7 +93,7 @@ def load_clip(info):
 
 
 def kmeans(points, k, iterations=25):
-    """Farthest-point seeding, then plain k-means. Deterministic. Returns centres (k, 3) rounded."""
+    """Farthest-point seeding, then plain k-means. Deterministic. Returns centers (k, 3) rounded."""
     points = points.astype(np.float32)
     centres = [points[0]]
     dist = ((points - centres[0]) ** 2).sum(1)
@@ -242,7 +242,7 @@ def hold(frames, rows):
 
 
 def silhouette_outline(idx):
-    """1 px outline outside the silhouette (4-neighbours), so no figure pixel is lost."""
+    """1 px outline outside the silhouette (4-neighbors), so no figure pixel is lost."""
     occupied = idx >= 0
     padded = np.pad(occupied, 1)
     touch = padded[1:-1, 2:] | padded[1:-1, :-2] | padded[2:, 1:-1] | padded[:-2, 1:-1]
@@ -266,7 +266,7 @@ def to_rgba(idx, outline):
 
 
 def flicker_percent(frames, rows):
-    """Share of pixels in the top `rows` rows (best whole-pixel alignment) that change colour from one frame to the next."""
+    """Share of pixels in the top `rows` rows (best whole-pixel alignment) that change color from one frame to the next."""
     crown = crown_of(frames[0])
     changed = total = 0
     for i, a in enumerate(frames):
@@ -340,4 +340,4 @@ summary = {'colours_available': len(palette) + (1 if OUTLINE else 0), 'colours_u
            'cell': [W, H], 'samples': SS, 'clips': report}
 with open(os.path.join(dst, 'report.json'), 'w', encoding='utf-8') as f:
     json.dump(summary, f, indent=1)
-print('DONE', 'colours available', summary['colours_available'], 'used', summary['colours_used'])
+print('DONE', 'colors available', summary['colours_available'], 'used', summary['colours_used'])

@@ -39,7 +39,7 @@
     {
       "name": "chop-shop",
       "source": "./plugins/chop-shop",
-      "description": "Cut a single-mesh 3D model (a robot, vehicle, turret, machine or piece of furniture from an AI generator or any file Blender imports) into named parts with pivots, give the parts moving clips without a skeleton, and export GLB, optional FBX for Unreal or Unity, and optional STL per part for 3D printing. Use when a 3D model that is one solid piece should get wheels, arms, doors, drawers, antennas or hanging lamps that move on their own, when the user needs an exploded view of a machine, or when the user wants a quick motion test of a model. Soft parts such as rope, sack, canopy, hose or sling are cut and marked with a soft role, and a small bundled runtime simulates them in the user's game or viewer instead of a clip. Not for soft skinned characters that bend at the joints (use an auto-rigger), not for textures or modelling from scratch.",
+      "description": "Cut a single-mesh 3D model (a robot, vehicle, turret, machine or piece of furniture from an AI generator or any file Blender imports) into named parts with pivots, give the parts moving clips without a skeleton, and export GLB, optional FBX for Unreal or Unity, and optional STL per part for 3D printing. Use when a 3D model that is one solid piece should get wheels, arms, doors, drawers, antennas or hanging lamps that move on their own, when the user needs an exploded view of a machine, or when the user wants a quick motion test of a model. Soft parts such as rope, sack, canopy, hose or sling are cut and marked with a soft role, and a small bundled runtime simulates them in the user's game or viewer instead of a clip. Not for soft skinned characters that bend at the joints (use an auto-rigger), not for textures or modeling from scratch.",
       "homepage": "https://jakobchristensen.com/skills/chop-shop/"
     },
     {
@@ -69,7 +69,7 @@
     {
       "name": "kiln",
       "source": "./plugins/kiln",
-      "description": "Turns one word into a finished set of game assets without asking anything - picks 10 assets from the project's catalogue, paints one sheet with Codex CLI, builds one 3D model with Tripo (image to model), cuts it into 10 named parts, thins each to a game version, checks, commits and files it. Use with /kiln, /kiln props, /kiln props barrel, bell, well or /kiln props 2 (two sets in parallel), when the user wants a batch of game props made end to end. Game-neutral: everything project-specific lives in .claude/kiln.json. Not for single hand-made assets, rigged figures (a kind `figur`, German for figure, is not built yet), or editing existing art.",
+      "description": "Turns one word into a finished set of game assets without asking anything - picks 10 assets from the project's catalog, paints one sheet with Codex CLI, builds one 3D model with Tripo (image to model), cuts it into 10 named parts, thins each to a game version, checks, commits and files it. Use with /kiln, /kiln props, /kiln props barrel, bell, well or /kiln props 2 (two sets in parallel), when the user wants a batch of game props made end to end. Game-neutral: everything project-specific lives in .claude/kiln.json. Not for single hand-made assets, rigged figures (a kind `figur`, German for figure, is not built yet), or editing existing art.",
       "homepage": "https://jakobchristensen.com/skills/kiln/"
     },
     {
@@ -135,7 +135,7 @@
     {
       "name": "sprite-shop",
       "source": "./plugins/sprite-shop",
-      "description": "Render the animation clips of a 3D model (GLB or FBX, a Mixamo figure, a model from an auto-rigger or the node clips of chop-shop) in Blender as a pixel-art sprite sheet with a fixed palette, light steps, a 1 px outline and stepped motion, plus single frames, a lossless animated WebP and an atlas file for an engine. Use when a 3D character, vehicle or prop with clips must become 2D game sprites, when a 3D walk cycle should look hand-drawn, or when a pixel figure flickers from frame to frame. Not for modelling, rigging or making the clips (use an auto-rigger or chop-shop), not for photoreal renders, not for hand-painted pixel art.",
+      "description": "Render the animation clips of a 3D model (GLB or FBX, a Mixamo figure, a model from an auto-rigger or the node clips of chop-shop) in Blender as a pixel-art sprite sheet with a fixed palette, light steps, a 1 px outline and stepped motion, plus single frames, a lossless animated WebP and an atlas file for an engine. Use when a 3D character, vehicle or prop with clips must become 2D game sprites, when a 3D walk cycle should look hand-drawn, or when a pixel figure flickers from frame to frame. Not for modeling, rigging or making the clips (use an auto-rigger or chop-shop), not for photoreal renders, not for hand-painted pixel art.",
       "homepage": "https://jakobchristensen.com/skills/sprite-shop/"
     },
     {
@@ -177,7 +177,7 @@
     {
       "name": "unrobot",
       "source": "./plugins/unrobot",
-      "description": "Turn text into prose that carries no marks of machine writing, based on the Wikipedia \"Signs of AI writing\" catalogue plus further prose tics (dramatic one-line closers, deep-sounding sayings, repeated sentence starts, \"not X, but Y\", inflated significance, brochure tone, vague attribution, em dashes, bold-label bullets, chatbot leftovers). Use when text should be de-AI'd, humanised, made \"less robotic\", or checked for AI tells before publishing: blog posts, web copy, emails, docs, game text, whole sites. Also use when the user asks to make text \"sound less like AI\" or to \"remove the AI tells\", or says a draft sounds like AI. Not for proofreading, grammar fixes, translation or tone changes unless AI tells are the stated concern.",
+      "description": "Turn text into prose that carries no marks of machine writing, based on the Wikipedia \"Signs of AI writing\" catalog plus further prose tics (dramatic one-line closers, deep-sounding sayings, repeated sentence starts, \"not X, but Y\", inflated significance, brochure tone, vague attribution, em dashes, bold-label bullets, chatbot leftovers). Use when text should be de-AI'd, humanised, made \"less robotic\", or checked for AI tells before publishing: blog posts, web copy, emails, docs, game text, whole sites. Also use when the user asks to make text \"sound less like AI\" or to \"remove the AI tells\", or says a draft sounds like AI. Not for proofreading, grammar fixes, translation or tone changes unless AI tells are the stated concern.",
       "homepage": "https://jakobchristensen.com/skills/unrobot/"
     },
     {

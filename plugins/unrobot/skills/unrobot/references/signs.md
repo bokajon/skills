@@ -1,15 +1,15 @@
-# Signs of AI writing: catalogue and fixes
+# Signs of AI writing: catalog and fixes
 
-This catalogue follows the Wikipedia list of AI-writing signs and arranges each entry for the editor: how it shows up, which words to watch, what a person would write instead. Wikipedia-markup signs are omitted. Section 6 adds further prose tics from blader/humanizer and from reviewing game and web text.
+This catalog follows the Wikipedia list of AI-writing signs and arranges each entry for the editor: how it shows up, which words to watch, what a person would write instead. Wikipedia-markup signs are omitted. Section 6 adds further prose tics from blader/humanizer and from reviewing game and web text.
 
 ## 1. Content
 
 **1.1 Undue significance and legacy.** A plain fact gets an extra sentence explaining its importance. Watch: testament, indelible mark, stands/serves as, reminder, setting the stage, focal point, pivotal/crucial/vital/key role or moment, underscores, reflects broader, enduring/lasting, evolving landscape, key turning point. Fix: cut that sentence, or swap in a concrete fact.
-Before: "The harbour crane went up in 1962, a defining moment for local shipping." After: "The harbour crane was installed in 1962. It lifted 40 tonnes, twice what the old one managed."
+Before: "The harbor crane went up in 1962, a defining moment for local shipping." After: "The harbor crane was installed in 1962. It lifted 40 metric tons, twice what the old one managed."
 
 **1.2 Canned notability.** Importance argued through a list of press mentions: featured in, profiled in, independent coverage, active social media presence. Fix: state what the subject is or did.
 
-**1.3 Superficial -ing analysis.** A trailing participle phrase that comments and tells nothing: ", highlighting its importance", ", ensuring", ", reflecting", symbolising, fostering, showcasing, valuable insights. Fix: drop the phrase, or give it its own sentence backed by evidence.
+**1.3 Superficial -ing analysis.** A trailing participle phrase that comments and tells nothing: ", highlighting its importance", ", ensuring", ", reflecting", symbolizing, fostering, showcasing, valuable insights. Fix: drop the phrase, or give it its own sentence backed by evidence.
 Before: "The bakery opens at five, showcasing its commitment to early risers." After: "The bakery opens at five."
 
 **1.4 Promotional tone.** Brochure vocabulary. Watch: stunning, breathtaking, world-class, renowned, groundbreaking, seamless, vibrant, profound, boasts, rich (heritage), diverse array, state-of-the-art, in the heart of, nestled. Fix: give the fact that would justify the adjective, or leave the adjective out.
@@ -24,7 +24,7 @@ Before: "The bakery opens at five, showcasing its commitment to early risers." A
 
 ## 2. Language and grammar
 
-**2.1 AI vocabulary.** A word or two is normal. Several close together is a strong tell. Watch: delve, tapestry, intricate, meticulous, pivotal, vibrant, crucial, additionally (opening a sentence), align with, bolstered, emphasising, enduring, enhance, fostering, garner, highlighting, interplay, showcasing, testament, underscore, valuable, key (adjective), landscape (abstract). Fix: the everyday word, or nothing. A bare synonym swap is no fix.
+**2.1 AI vocabulary.** A word or two is normal. Several close together is a strong tell. Watch: delve, tapestry, intricate, meticulous, pivotal, vibrant, crucial, additionally (opening a sentence), align with, bolstered, emphasizing, enduring, enhance, fostering, garner, highlighting, interplay, showcasing, testament, underscore, valuable, key (adjective), landscape (abstract). Fix: the everyday word, or nothing. A bare synonym swap is no fix.
 
 **2.2 Copula avoidance.** A fancy verb where "is" or "has" would do: serves as, stands as, functions as, represents, boasts/features/offers/maintains (meaning "has"), "began his career as". Fix: is, are, has.
 
@@ -64,7 +64,7 @@ Before: "The recipe isn't about speed, it's about patience." After: "The recipe 
 **6.1 One-line closers and dramatic fragments.** A clipped sentence attached to make the paragraph feel finished. Tic: "She leaves the lamp lit. Waiting is hard." Fix: stop on the concrete detail: "She leaves the lamp lit in the hallway."
 **6.2 Sayings that sound deep.** A sweeping sentence that claims much and shows nothing. Tic: "Every road is a kind of promise." Fix: name the specific thing: "The road to the quarry was paved the year he promised to come back."
 **6.3 Repeated sentence starts.** Three or more consecutive lines that begin alike ("She packs. She locks up. She leaves.") unless the repetition is the joke. Fix: merge them, or open with the object.
-**6.4 Vague relation in fiction and dialogue.** "Somehow linked to the old mill." This is taste: rumours may be vague deliberately. Flag it only where the vagueness serves no purpose, and name the link.
+**6.4 Vague relation in fiction and dialogue.** "Somehow linked to the old mill." This is taste: rumors may be vague deliberately. Flag it only where the vagueness serves no purpose, and name the link.
 **6.5 Staged run-up.** A drumroll before the point: "Here's the thing.", "Let's be clear:". Fix: start with the point.
 **6.6 Arguing with no one.** Rebutting an objection that nobody made: "This isn't mostly about price." Fix: say what it is about. (Related to 2.4, but with no "but".)
 **6.7 Stacked qualifiers** (weak alone). "might possibly be considered". Fix: a single hedge, placed where the doubt is real.
@@ -73,13 +73,13 @@ Before: "The recipe isn't about speed, it's about patience." After: "The recipe 
 **6.10 Heading repeated in the first line.** "## Pricing" followed by "Pricing matters." Fix: open with the first real fact.
 **6.11 Writing about the document.** Narrating how the text or code came about rather than the subject itself: "This section was written to replace the earlier draft." Fix: say what it covers or does.
 **6.12 Re-explaining what the reader knows.** A reply that rebuilds the background before reaching the decision. Fix: decision first, background on request.
-**6.13 Labelled caveat.** A sentence that opens with a stock label to attach a downside or note: "The catch:", "The downside:", "The trade-off:", "The catch is that". Tic: "Use a lock. The catch: others wait." Fix: drop the label and the sentence, or fold the one real cost into the rule itself ("Use a lock. Others wait") only if the reader needs it.
+**6.13 Labeled caveat.** A sentence that opens with a stock label to attach a downside or note: "The catch:", "The downside:", "The trade-off:", "The catch is that". Tic: "Use a lock. The catch: others wait." Fix: drop the label and the sentence, or fold the one real cost into the rule itself ("Use a lock. Others wait") only if the reader needs it.
 
-"Weak alone" signs count only in company with other signs. Informal text (chat, rants, reviews) stays unless two unrelated signs appear together. Chatbot leftovers (4.1) go when the text came from a chat reply, but in emails and letters to a real recipient only content-free boilerplate goes. An author's writing sample (a different text by the same author, not the text being edited) overrides this catalogue, dashes included.
+"Weak alone" signs count only in company with other signs. Informal text (chat, rants, reviews) stays unless two unrelated signs appear together. Chatbot leftovers (4.1) go when the text came from a chat reply, but in emails and letters to a real recipient only content-free boilerplate goes. An author's writing sample (a different text by the same author, not the text being edited) overrides this catalog, dashes included.
 
 ## 7. What human writing does instead
 
-Simple is/has sentences and short everyday words: used rather than utilised, before rather than prior to, tried for attempted, moved for relocated, wrote for authored, to for in order to. Direct claims where true ("the only", "the first"), ordinary hedges ("very", "perhaps", "tends to"), and the odd particular detail in place of the generic one.
+Simple is/has sentences and short everyday words: used rather than utilized, before rather than prior to, tried for attempted, moved for relocated, wrote for authored, to for in order to. Direct claims where true ("the only", "the first"), ordinary hedges ("very", "perhaps", "tends to"), and the odd particular detail in place of the generic one.
 
 ## 8. Not signs: leave these alone
 

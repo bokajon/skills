@@ -4,7 +4,7 @@ blender -b --factory-startup -P modul_pruefen.py -- <snapped.glb> <out-prefix> [
 
 Test scene: a wall row (wall, door_wall, window_wall, wall, 2 m pitch) with corner posts at both ends, a beam on
 top, two roof pieces over the row, a fence row in front, a stair and a chimney beside it. Measured, as numbers:
-size error per module (percent against the table), seam gap between row neighbours (should be 0.000 m after the
+size error per module (percent against the table), seam gap between row neighbors (should be 0.000 m after the
 snap; a positive number is a gap, a negative one an overlap), top-of-row height spread. Writes <prefix>.png (the
 assembled scene), <prefix>.json and <prefix>_report.html (self-contained, image embedded). Existing files are
 refused. The page is a static report, not an interactive three.js scene: the numbers are the check.
@@ -81,7 +81,7 @@ put('stair', (total + 2.0, -1.0, 0))
 put('chimney', (total + 0.9, 1.5, 0))
 
 bpy.context.view_layer.update()
-# seam gaps between row neighbours, measured on the real vertices of the placed copies
+# seam gaps between row neighbors, measured on the real vertices of the placed copies
 gaps = []
 for i in range(len(placed) - 1):
     if placed[i] is None or placed[i + 1] is None:

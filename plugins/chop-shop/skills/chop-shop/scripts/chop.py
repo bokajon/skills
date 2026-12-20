@@ -5,7 +5,7 @@ python -I chop.py <command> [arguments]
   where                         print the Blender that will be used
   probe   <source> [bins]       measure a mesh: bounding box, islands, histograms (Blender)
   cut     <parts.json> <source> <target.glb>   cut into named, pivoted parts (Blender)
-  preview <model.glb> <folder> [spread] [clip] [frames]   colour views, exploded views, clip frames (Blender)
+  preview <model.glb> <folder> [spread] [clip] [frames]   color views, exploded views, clip frames (Blender)
   sheet   <preview-folder> <target-folder> [title]        preview sheets with legend (Pillow)
   clips   <parts.json> <in.glb> <out.glb> [moods.json] [--only idle,hit]   node clips by role (plain Python)
   tree    <a.glb> [<b.glb>]     print or compare the node tree (plain Python)

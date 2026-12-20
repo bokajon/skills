@@ -1,5 +1,5 @@
 /**
- * Shared types and helpers of the soft-part simulations. Pure maths, no DOM, three dimensions (x right, y up, z depth).
+ * Shared types and helpers of the soft-part simulations. Pure math, no DOM, three dimensions (x right, y up, z depth).
  * Parts spring live, every hit makes them worse step by step, causes are enemy hit, terrain and fire, and traces stay behind until repair.
  */
 export function nearestParticle(pos, p) {

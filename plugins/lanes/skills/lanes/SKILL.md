@@ -51,7 +51,7 @@ Work in your own worktree on a branch `<name>/setup-lanes`. The script does not 
    - `checkCommand`: the full check. Default `npm run check`. Set it for any other project, for example `{"checkCommand": "python -m pytest"}`.
    - `installCommand`: run in the temporary worktree before the check. Auto: `npm ci` when `package-lock.json` exists, `none` to skip.
    - `retryCheckCommand`: run once when the check fails, to tell a flaky red from a real one (for example the same check with one test worker). It must run the same tests with the same pass criteria, never a reduced set. Empty: no retry.
-   - `mainInstallCommand`: run in the main checkout after OK when `package-lock.json` changed. Auto: `npm install --no-save`, `none` to skip. A `vite.config.*` file there is touched afterwards so a running Vite restarts.
+   - `mainInstallCommand`: run in the main checkout after OK when `package-lock.json` changed. Auto: `npm install --no-save`, `none` to skip. A `vite.config.*` file there is touched afterward so a running Vite restarts.
    - `devServerPattern`: text such as `vite`. After OK, node processes whose command line holds it and that run from inside the branch's own worktree are stopped. Empty: none.
 3. Make sure the project has a check command that exits 0 only when everything is fine, and tell the user which one the script will run. Optionally add an alias such as an `integrate` script in `package.json`.
 4. Optional guard hook (Claude Code only, because it uses its PreToolUse hook): copy `scripts/guard-main-checkout.mjs`, then merge this into the project's `.claude/settings.json`, keeping every existing setting and hook and not adding it twice, with the absolute path of the project in the command:

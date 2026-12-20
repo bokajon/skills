@@ -1,7 +1,7 @@
 ---
 name: chop-shop
 license: MIT
-description: Cut a single-mesh 3D model (a robot, vehicle, turret, machine or piece of furniture from an AI generator or any file Blender imports) into named parts with pivots, give the parts moving clips without a skeleton, and export GLB, optional FBX for Unreal or Unity, and optional STL per part for 3D printing. Use when a 3D model that is one solid piece should get wheels, arms, doors, drawers, antennas or hanging lamps that move on their own, when the user needs an exploded view of a machine, or when the user wants a quick motion test of a model. Soft parts such as rope, sack, canopy, hose or sling are cut and marked with a soft role, and a small bundled runtime simulates them in the user's game or viewer instead of a clip. Not for soft skinned characters that bend at the joints (use an auto-rigger), not for textures or modelling from scratch.
+description: Cut a single-mesh 3D model (a robot, vehicle, turret, machine or piece of furniture from an AI generator or any file Blender imports) into named parts with pivots, give the parts moving clips without a skeleton, and export GLB, optional FBX for Unreal or Unity, and optional STL per part for 3D printing. Use when a 3D model that is one solid piece should get wheels, arms, doors, drawers, antennas or hanging lamps that move on their own, when the user needs an exploded view of a machine, or when the user wants a quick motion test of a model. Soft parts such as rope, sack, canopy, hose or sling are cut and marked with a soft role, and a small bundled runtime simulates them in the user's game or viewer instead of a clip. Not for soft skinned characters that bend at the joints (use an auto-rigger), not for textures or modeling from scratch.
 compatibility: Needs Blender 4.2 or newer (free) and Python 3. The soft-part runtime needs a current Node.js, or a browser. Pillow is needed only for the parts sheet. Set CHOP_BLENDER to the Blender executable if it is not on the PATH.
 metadata:
   author: "Jakob Christensen"
@@ -36,11 +36,11 @@ Poor fit: a soft skinned figure (a person, an animal that bends). Rigid parts ca
 3. **Write the parts file.** Copy `examples/mule.parts.json` and change it with the numbers from step 2.
    - `name`, `triangles` (target, or `null`), `rotate_z_deg` (turn the model so +X is the front), `consts` (named numbers for the rules).
    - `mode`: `loose` when the model is made of thousands of separate islands, so each island goes to one part. `faces` when it is one connected piece, so you also give `cuts` (planes) and every triangle goes to the first rule that matches.
-   - `rules`: a list of `{part, when}`. `when` is a Python expression over `x, y, z` (centre of the face or island), `wx, wy, wz` (its size), `lo, hi` (its bounding box) and `polys`. The first rule that matches wins. `default` takes the rest.
+   - `rules`: a list of `{part, when}`. `when` is a Python expression over `x, y, z` (center of the face or island), `wx, wy, wz` (its size), `lo, hi` (its bounding box) and `polys`. The first rule that matches wins. `default` takes the rest.
    - `parts`: `name`, `parent`, `pivot` (three numbers, or `center` or `top`), `role` and `empty: true` for a node without mesh.
    - Roles: `root`, `body`, `arm`, `antenna`, `hang`, `flame`, `wheel`, `door`, `turret`, and the soft roles `rope`, `sack`, `canopy`, `hose`, `sling` (see Soft parts below). The role decides which clip channels a part gets, so give every part one. A soft role gets none.
 4. **Cut.** `python -I scripts/chop.py cut <parts.json> <source> <cut.glb>`. Read the `OBJ` lines and `TOTAL`. A part with 0 triangles or one part holding almost everything means a rule is wrong. Fix the rule and cut again under a new name.
-5. **Parts sheet.** `python -I scripts/chop.py preview <cut.glb> <folder>` renders the colour views and the exploded views, then `python -I scripts/chop.py sheet <folder> <sheet-folder> "<title>"` builds the sheets with a legend (needs Pillow).
+5. **Parts sheet.** `python -I scripts/chop.py preview <cut.glb> <folder>` renders the color views and the exploded views, then `python -I scripts/chop.py sheet <folder> <sheet-folder> "<title>"` builds the sheets with a legend (needs Pillow).
 
 ## Stop after step 5
 
@@ -72,7 +72,7 @@ A rope, a sack, a canopy, a hose or a sling cannot be animated with a fixed clip
 
 - **The roles.** `rope` (a hanging cord), `sack` (a bag with contents), `canopy` (a sheet of cloth such as an umbrella shade), `hose` (a tube held at both ends), `sling` (a leather band with a pouch). Put the pivot where the part is held, for example `"pivot": "top"` for something that hangs.
 - **What the scripts do.** `cut` writes the role of every part into its node as glTF extras (`extras.role`), so the runtime finds the soft parts without a name list. `clips` gives these parts no clip channel and prints one line per soft role, so a skipped part is never a silent surprise.
-- **The runtime.** `runtime/softrig.js` is plain ES modules with pure maths: no three.js, no DOM, no dependencies. It reads the nodes with a soft role, takes the pivot as the anchor and the parent node as the thing that carries the part, and simulates the part live. Each part is scaled to its cut mesh, so everything you read is in model units.
+- **The runtime.** `runtime/softrig.js` is plain ES modules with pure math: no three.js, no DOM, no dependencies. It reads the nodes with a soft role, takes the pivot as the anchor and the parent node as the thing that carries the part, and simulates the part live. Each part is scaled to its cut mesh, so everything you read is in model units.
   - `readSoftSpecs(gltfJson, { roles? })` finds the soft parts (`glbJson(bytes)` gives the JSON of a .glb, with three.js use `gltf.parser.json`). `roles` maps node names to roles for a model cut before the roles existed, for example `{ schlauch: 'hose' }`.
   - `new SoftRig(specs, { ground, rocks, wind, durability })`, then every frame `rig.step(dt)` and `rig.positions(name)`: the particle positions of the part, three numbers each, from the anchor to the free end. Draw them as a line, a ribbon or skin your mesh onto them. The runtime does not draw.
   - `rig.follow(parentName, [dx, dy, dz])` tells the runtime that the host moved, so the parts get dragged along.

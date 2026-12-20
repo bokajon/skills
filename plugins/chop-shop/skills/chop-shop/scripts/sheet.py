@@ -2,8 +2,8 @@
 
 python -I sheet.py <preview-folder> <target-folder> [title]
 
-Writes 01-views-colour.jpg (four sides coloured), 02-exploded-colour.jpg, 03-exploded-texture.jpg and, when
-frames of a clip are present, 05-test-animation-frames.jpg and 06-test-animation.webp. Each legend lists colour,
+Writes 01-views-colour.jpg (four sides colored), 02-exploded-colour.jpg, 03-exploded-texture.jpg and, when
+frames of a clip are present, 05-test-animation-frames.jpg and 06-test-animation.webp. Each legend lists color,
 part and parent. Existing files are never overwritten: the script stops first. Needs Pillow.
 """
 import json

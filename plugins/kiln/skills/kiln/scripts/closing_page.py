@@ -4,7 +4,7 @@ python -I closing_page.py --out <library-folder> --title "Props set 3" --sheet <
         --steps <steps.json> [--check <sheet-check.json>] [--meta <meta.json>] [--sheets-dir <folder with blatt-* dirs>]
 
 meta.json (written by the runbook): {"credits": 50, "codex_model": "...", "tripo_task": "...", "notes": ["..."], "files": {"label": "path"}}.
-Images are embedded as data URIs (page is one self-contained file; it works wherever it is served, without its neighbours). Also copies the sheet and the preview jpgs next to the page (never overwrites: an existing index.html stops the
+Images are embedded as data URIs (page is one self-contained file; it works wherever it is served, without its neighbors). Also copies the sheet and the preview jpgs next to the page (never overwrites: an existing index.html stops the
 script), writes index.html (dark, one file plus images). Paths of GLBs are shown as text, GLBs are not copied.
 """
 import argparse
@@ -53,7 +53,7 @@ def take(src, label):
 take(a.sheet, 'Painted sheet (Codex)')
 for kind, label in (('schnitt', 'Cut, 4K'), ('spiel', 'Game version')):
     d = os.path.join(sd, f'blatt-{kind}_v{rep["version"]}')
-    for n, text in (('01-ansichten-farbe.jpg', 'colour views'), ('02-auseinander-farbe.jpg', 'exploded, colour'), ('03-auseinander-textur.jpg', 'exploded, textured')):
+    for n, text in (('01-ansichten-farbe.jpg', 'color views'), ('02-auseinander-farbe.jpg', 'exploded, color'), ('03-auseinander-textur.jpg', 'exploded, textured')):
         src = os.path.join(d, n)
         if os.path.exists(src):
             dst_name = f'{kind}-{n}'

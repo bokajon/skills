@@ -1,12 +1,12 @@
-"""Catalogue and prompt helper for kiln.
+"""Catalog and prompt helper for kiln.
 
 python -I make_prompt.py nextset  --catalogue <katalog.md>
 python -I make_prompt.py pick     --catalogue <katalog.md> [--names a,b,c] [--count 10]
 python -I make_prompt.py prompt   --config <kiln.json> --kind props --names a,b,... --out <prompt.md> --png <sheet.png>
 python -I make_prompt.py mark     --catalogue <katalog.md> --names a,b,... --set N
 
-Catalogue = a markdown file with one table (header row `| id | name | status | height_m | length_m | look | rests on |`):
-status is `open` or `set N`; height_m is the true height in metres (the scale table of the prompt); length_m is
+Catalog = a markdown file with one table (header row `| id | name | status | height_m | length_m | look | rests on |`):
+status is `open` or `set N`; height_m is the true height in meters (the scale table of the prompt); length_m is
 optional (long things); look is the one-sentence description drawn into the prompt; "rests on" names the design
 line the asset stands on. Rows keep their order; `pick` takes the named assets, else the first --count open ones.
 `prompt` fills the template (kind template from kiln.json `kinds.<kind>.template`, else templates/ of this skill)
@@ -70,7 +70,7 @@ elif a.cmd == 'pick':
         names = [n.strip() for n in a.names.split(',')]
         missing = [n for n in names if n not in byid]
         if missing:
-            sys.exit(f'not in the catalogue: {missing}')
+            sys.exit(f'not in the catalog: {missing}')
         taken = [n for n in names if byid[n]['status'].lower() != 'open']
         if taken:
             print('WARNING already made:', taken, file=sys.stderr)

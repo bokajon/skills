@@ -17,13 +17,13 @@ Parts file fields (strings are Python expressions over `consts`; trusted local f
                     +90 when it is -Y, 0 when it is already +X
   islands           true = islands first (mode "faces" only): split the dense source into its loose islands,
                     thin each island on its own, and give every face its island's numbers for the rules:
-                    iid, ix iy iz (island bounding box centre), ilo, ihi (bounds), ipolys (dense face count),
+                    iid, ix iy iz (island bounding box center), ilo, ihi (bounds), ipolys (dense face count),
                     iwx iwy iwz (island size). Use it when thinning the whole mesh welds touching parts.
   consts            {NAME: number} names to use in expressions below
   cuts              [{"axis": "x"|"y"|"z", "at": value, "x": [lo, hi], "y": [lo, hi], "z": [lo, hi]}]; the
                     ranges limit which faces are cut (default: all)
   rules             [{"part": "name" or "kerze_{bin_of(x, (0.04, 0.0))}", "when": "expression"}]; first match wins.
-                    Variables: x y z (face centre, or island bounding box centre in loose mode), r = hypot(x, y),
+                    Variables: x y z (face center, or island bounding box center in loose mode), r = hypot(x, y),
                     lo, hi (island bounds, loose mode), polys (island face count, loose mode), quadrant(x, y),
                     bin_of(v, edges), plus consts, math
   default           part name for faces that match no rule
@@ -87,9 +87,9 @@ def template(text, env):
 
 
 def cut(bm, point, normal, inside, box=None):
-    """Splits the faces along the plane whose centre satisfies `inside`; with `box` every face whose bounds
+    """Splits the faces along the plane whose center satisfies `inside`; with `box` every face whose bounds
     overlap the box is split, so a long thin triangle that crosses the plane is never left whole (an unsplit
-    one is tagged by its centre alone and leaves a ragged part border that the cap fill turns into tears)."""
+    one is tagged by its center alone and leaves a ragged part border that the cap fill turns into tears)."""
     if box is None:
         faces = [f for f in bm.faces if inside(f.calc_center_median())]
     else:
@@ -180,8 +180,8 @@ def split_and_thin(mesh, target):
 
 
 def texture_colour(mesh):
-    """Mean colour of the base-colour texture without its near-black and near-transparent pixels, a little
-    darker: a plain colour for cut faces that sits in the neighbouring wood or stone."""
+    """Mean color of the base-color texture without its near-black and near-transparent pixels, a little
+    darker: a plain color for cut faces that sits in the neighboring wood or stone."""
     import numpy
     image = None
     for material in mesh.data.materials:

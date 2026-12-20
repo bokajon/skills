@@ -68,7 +68,7 @@ Use before trusting that a clean result over many texts really means nothing is 
 5. **Count per reader**: hits out of all known violations, misses, and false alarms out of all clean entries. Below the pass mark, stop and report: the corpus is not run.
 6. **Corpus run** in batches. All findings of both readers go into one queue, each marked with whether one or both readers found it.
 7. **Check every finding against the live source**, never an export or backup. Reject what does not hold and count the rejections. A finding stays unconfirmed where the live source cannot be read.
-8. **Fixes** start only after the user approves an exact list. Follow the project's normal rules: back up first, tell the user the backup path, and leave texts that already say it correctly alone. On a large corpus, check a sample of the changed texts afterwards.
+8. **Fixes** start only after the user approves an exact list. Follow the project's normal rules: back up first, tell the user the backup path, and leave texts that already say it correctly alone. On a large corpus, check a sample of the changed texts afterward.
 9. **Log the counts**, including what was not covered. Where the project tracks open items, tell the user which one this closes and change the tracker only after the user agrees.
 
 Known limits, always stated in the log: all readers are one model family, and the calibration set holds only violations that earlier keyword searches found, so a good score says little about violations without marker words. New findings from the corpus run are the only evidence for those.

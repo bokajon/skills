@@ -1,11 +1,11 @@
-"""Game version of ONE asset (kind `one`): scale to the catalogue height, pivot bottom-centre, thin, keep the big texture.
+"""Game version of ONE asset (kind `one`): scale to the catalog height, pivot bottom-center, thin, keep the big texture.
 
 blender -b --factory-startup -P one_thin.py -- <raw.glb> <new-target.glb> <height_m> <triangles> [--tex 4096] [--length <m>] [--report <json>] [--quality 92]
 
 Imports the raw Tripo GLB, joins its meshes, welds vertices (glTF import splits them at UV seams), scales uniformly so the
-height (Z) equals height_m, moves the origin to bottom-centre, thins with one Decimate (collapse) to <triangles>, scales
+height (Z) equals height_m, moves the origin to bottom-center, thins with one Decimate (collapse) to <triangles>, scales
 the texture down only if larger than --tex, exports GLB (JPEG textures). --report writes a JSON with triangles before and
-after, size in metres (and the length error against --length), texels per metre at the end. An existing target is refused.
+after, size in meters (and the length error against --length), texels per meter at the end. An existing target is refused.
 """
 import json, math, os, sys
 import bmesh, bpy

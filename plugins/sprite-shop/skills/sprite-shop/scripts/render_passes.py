@@ -3,7 +3,7 @@
 blender -b --factory-startup -P render_passes.py -- <model.glb|fbx> <folder> [options]
 
 Writes into <folder> (absolute path, created, must be empty):
-  <clip>/<clip>_NN_colour.png   flat colours, no lighting, no anti-aliasing, SS times the cell size
+  <clip>/<clip>_NN_colour.png   flat colors, no lighting, no anti-aliasing, SS times the cell size
   <clip>/<clip>_NN_light.png    white model under fixed studio light (the light steps come from it)
   passes.json                   cell size, supersampling, fps, clips and frame counts, camera numbers
 
@@ -18,7 +18,7 @@ Options:
   --elevation 0     camera angle above the horizon in degrees (0 = pure side view, 30 = three-quarter)
   --margin 3        empty pixels kept around the figure (room for the outline)
   --include-end     also render the pose at the very end of each clip (default: a loop closes without it)
-  --colour-source texture|material   Workbench colour: texture (default) or the material colour
+  --colour-source texture|material   Workbench color: texture (default) or the material color
 
 One camera for all frames and all clips: the frame is fitted once around every pose, the feet sit on the
 bottom margin, so scale and ground stay the same from clip to clip. Existing files are never overwritten.

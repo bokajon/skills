@@ -22,7 +22,7 @@ The checks:
                       within 2 percent. It is read in model units and assumed to be meters (always true
                       for glTF). OBJ and STL carry no unit, so for them this is only as good as that assumption.
   --origin-floor      the lowest point of the model sits at height 0, within 1 percent of the model height
-  --normals           no flipped faces: no pair of neighbouring faces winds against each other, and no closed
+  --normals           no flipped faces: no pair of neighboring faces winds against each other, and no closed
                       shell has a negative volume (turned inside out)
   --manifold          no holes: after merging vertices closer than 0.00001 no mesh has an edge with a single
                       face (open edge) or with more than two faces
@@ -275,7 +275,7 @@ def main(argv):
 
         print("  model: %d triangles in %d mesh(es), height %.4f, size %.4f x %.4f x %.4f, lowest point at %.4f"
               % ((m["triangles"], m["meshes"], m["height"]) + tuple(m["size"]) + (m["low_z"],)))
-        print("  mesh: %d open edges, %d edges with more than 2 faces, %d edges wound against a neighbour, "
+        print("  mesh: %d open edges, %d edges with more than 2 faces, %d edges wound against a neighbor, "
               "%d closed shell(s) turned inside out" % (m["open_edges"], m["bad_edges"], m["inconsistent_edges"], m["flipped_shells"]))
         print("  textures: " + (", ".join("%s %dx%d" % tuple(t) for t in m["textures"]) or "none"))
 
@@ -293,7 +293,7 @@ def main(argv):
         if args.normals:
             bad = m["inconsistent_edges"] + m["flipped_shells"]
             line("PASS" if bad == 0 else "FAIL", "normals",
-                 "%d edges wound against a neighbour, %d shell(s) turned inside out" % (m["inconsistent_edges"], m["flipped_shells"]))
+                 "%d edges wound against a neighbor, %d shell(s) turned inside out" % (m["inconsistent_edges"], m["flipped_shells"]))
         if args.manifold:
             bad = m["open_edges"] + m["bad_edges"]
             line("PASS" if bad == 0 else "FAIL", "manifold",

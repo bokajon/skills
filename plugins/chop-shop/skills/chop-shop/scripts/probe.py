@@ -4,7 +4,7 @@ blender -b --factory-startup -P probe.py -- <source> [bins]
 
 Prints, in the source axes after import (glTF files arrive with +Y up turned into Blender's +Z up; the cut script
 works in the same axes): bounding box, triangle count, number of loose islands with the largest ones (face count and
-bounding box), and for each axis a histogram of triangle centres. Gaps in a histogram are where a cut costs little
+bounding box), and for each axis a histogram of triangle centers. Gaps in a histogram are where a cut costs little
 (a thin neck between two parts); big islands are parts that need no cut. Use `--` before the arguments. Changes nothing.
 """
 import sys

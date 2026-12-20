@@ -90,7 +90,7 @@ export class Sack {
         this.anchor[0] = x;
         this.anchor[1] = Math.max(1.6, y);
     }
-    /** Volume of the lattice hull (boundary triangles against the centre, divergence theorem). */
+    /** Volume of the lattice hull (boundary triangles against the center, divergence theorem). */
     volume() {
         let cx = 0;
         let cy = 0;
@@ -125,7 +125,7 @@ export class Sack {
     static REST_VOLUME = (2 * CELL) ** 3;
     step(dt, env, sink) {
         void sink;
-        // The rest shape grows or shrinks towards the fill level.
+        // The rest shape grows or shrinks toward the fill level.
         const target = Sack.scaleFor(this.fill);
         this.scale += (target - this.scale) * Math.min(1, dt * 6);
         const sub = 2;
@@ -169,7 +169,7 @@ export class Sack {
             this.pos[top + 2] -= dz * f * 0.5;
         }
     }
-    /** Shape matching: pull every particle towards the best rotated and moved copy of the rest shape. */
+    /** Shape matching: pull every particle toward the best rotated and moved copy of the rest shape. */
     matchShape(alpha) {
         let cx = 0;
         let cy = 0;
@@ -182,7 +182,7 @@ export class Sack {
         cx /= 27;
         cy /= 27;
         cz /= 27;
-        // A = sum p_i q_i^T (p centred, q the unscaled rest offset; the scale only matters for the goals).
+        // A = sum p_i q_i^T (p centered, q the unscaled rest offset; the scale only matters for the goals).
         const A = [0, 0, 0, 0, 0, 0, 0, 0, 0];
         for (let n = 0; n < 27; n++) {
             const px = this.pos[n * 3] - cx;

@@ -3,11 +3,11 @@
 python -I sheet_check.py <sheet.png> --count 10 [--grid 5x2] [--heights a=0.9,b=0.6,...] [--out report.json]
                           [--thr 38] [--min-area 0.0004] [--grow 5]
 
-Background = median colour of the image border. Foreground = pixels farther than --thr from it (max channel
-difference), grown by --grow pixels so a glow or a thin wire stays one object, labelled as connected blobs
+Background = median color of the image border. Foreground = pixels farther than --thr from it (max channel
+difference), grown by --grow pixels so a glow or a thin wire stays one object, labeled as connected blobs
 (blobs under --min-area of the image are dust). Exit 0 = exactly --count blobs, none touching the border;
-exit 1 = otherwise (the report says what). With --heights (metres, in prompt order) it also compares the
-blob heights with the table: it fits one pixels-per-metre scale and warns about every object more than 35 %
+exit 1 = otherwise (the report says what). With --heights (meters, in prompt order) it also compares the
+blob heights with the table: it fits one pixels-per-meter scale and warns about every object more than 35 %
 off it (an asset drawn too large or too small against the shared scale). Order = rows top to bottom,
 left to right inside a row.
 """

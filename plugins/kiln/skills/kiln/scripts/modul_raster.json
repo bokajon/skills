@@ -1,6 +1,6 @@
 {
 "grid_m": 2.0,
-"pivot": "bottom-centre of the footprint, module faces +Y front, runs along X",
+"pivot": "bottom-center of the footprint, module faces +Y front, runs along X",
 "tolerance_percent": 2.0,
 "max_stretch": 1.35,
 "modules": {

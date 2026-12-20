@@ -19,7 +19,7 @@ Parts file fields (strings are Python expressions over `consts`; trusted local f
   cuts              [{"axis": "x"|"y"|"z", "at": value, "x": [lo, hi], "y": [lo, hi], "z": [lo, hi]}]; the
                     ranges limit which faces are cut (default: all)
   rules             [{"part": "name" or "candle_{bin_of(x, (0.04, 0.0))}", "when": "expression"}]; first match wins.
-                    Variables: x y z (face centre, or island bounding box centre in loose mode), r = hypot(x, y),
+                    Variables: x y z (face center, or island bounding box center in loose mode), r = hypot(x, y),
                     lo, hi (island bounds, loose mode), polys (island face count, loose mode), quadrant(x, y),
                     bin_of(v, edges), plus consts, math
   default           part name for faces that match no rule
@@ -80,7 +80,7 @@ def template(text, env):
 
 
 def cut(bm, point, normal, inside):
-    """Splits only the faces along the plane whose centre satisfies `inside`."""
+    """Splits only the faces along the plane whose center satisfies `inside`."""
     faces = [f for f in bm.faces if inside(f.calc_center_median())]
     edges = list({e for f in faces for e in f.edges})
     verts = list({v for f in faces for v in f.verts})

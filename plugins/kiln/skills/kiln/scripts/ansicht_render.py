@@ -1,4 +1,4 @@
-"""Textured turntable stills of a whole GLB (workbench, flat texture colour): one PNG per angle.
+"""Textured turntable stills of a whole GLB (workbench, flat texture color): one PNG per angle.
 
 blender -b --factory-startup -P ansicht_render.py -- <glb> <out-prefix> [angles=0,45,90,180] [size=1200]
 

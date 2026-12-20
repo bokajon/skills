@@ -81,7 +81,7 @@ Every finished chat and every merged copy of a project stays behind until someon
 
 ### You need game props or 3D models and have no artist to make, cut and check them
 
-An AI generated model is usually one single mesh, and painting, modelling and cutting a batch of props by hand takes days. These skills build ten props from one word, cut a model into named parts with pivots, bake it into pixel sprites for a 2D game and check the result before you spend more on it.
+An AI generated model is usually one single mesh, and painting, modeling and cutting a batch of props by hand takes days. These skills build ten props from one word, cut a model into named parts with pivots, bake it into pixel sprites for a 2D game and check the result before you spend more on it.
 
 - [`chop-shop`](https://jakobchristensen.com/skills/chop-shop/) - Cuts a one-piece 3D model into parts that move
 - [`sprite-shop`](https://jakobchristensen.com/skills/sprite-shop/) - Turns a 3D model's motion into pixel sprites

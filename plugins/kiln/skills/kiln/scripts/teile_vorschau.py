@@ -1,11 +1,11 @@
-"""Colour-coded preview of a module GLB: every part gets its own colour, plus an exploded view.
+"""Color-coded preview of a module GLB: every part gets its own color, plus an exploded view.
 
 blender -b --factory-startup -P teile_vorschau.py -- <module.glb> <folder> [spacing] [clip] [frames]
 
 Writes into <folder> (absolute path, created if missing) one PNG per view and `teile.json` with the name,
-colour and carrier of every part; `teile_blatt.py` assembles preview sheets with a legend from it.
-Views: farbe_vorn/rechts/hinten/links/oben (parts coloured), auseinander_farbe and
-auseinander_textur (every part pushed away from the centre of its carrier, factor `spacing`, default 0.9). With `clip`
+color and carrier of every part; `teile_blatt.py` assembles preview sheets with a legend from it.
+Views: farbe_vorn/rechts/hinten/links/oben (parts colored), auseinander_farbe and
+auseinander_textur (every part pushed away from the center of its carrier, factor `spacing`, default 0.9). With `clip`
 and `frames`, that many evenly spaced single frames of the clip are also rendered with texture
 (clip_000.png ...). Front is +X, up is +Z (Blender axes after import). Existing
 files in the folder are never overwritten: the script aborts before writing.
@@ -112,7 +112,7 @@ if clip and frames:
         shoot('clip_%03d' % k, (0.75, -0.65, 0.25), False, (lo, hi))
     scene.frame_set(int(start))
 
-# Explosion: every part moves away from the centre of its carrier, children move along with their carrier.
+# Explosion: every part moves away from the center of its carrier, children move along with their carrier.
 bpy.context.view_layer.update()
 for o in scene.objects:
     if o.animation_data:

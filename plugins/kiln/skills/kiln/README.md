@@ -1,6 +1,6 @@
 # kiln
 
-One word in, a finished set of game assets out. `/kiln props` picks 10 props from the project's catalogue, paints one sheet with Codex CLI, builds one 3D model from it with Tripo (image to model, via the Tripo MCP), cuts that model into 10 named, pivoted parts, thins each part to a game version, checks every step, commits once, integrates once and files the result. It asks nothing while it runs and shows each step's result.
+One word in, a finished set of game assets out. `/kiln props` picks 10 props from the project's catalog, paints one sheet with Codex CLI, builds one 3D model from it with Tripo (image to model, via the Tripo MCP), cuts that model into 10 named, pivoted parts, thins each part to a game version, checks every step, commits once, integrates once and files the result. It asks nothing while it runs and shows each step's result.
 
 ## Folder
 
@@ -13,7 +13,7 @@ One word in, a finished set of game assets out. `/kiln props` picks 10 props fro
 | `templates/props-prompt.md` | the Codex prompt with `{{PLACEHOLDERS}}` (shared scale with invisible yardstick, each asset stands alone, 5 x 2 grid) |
 | `templates/kiln.example.json` | the per-project config to copy to `.claude/kiln.json` |
 | `scripts/codex_run.ps1` | finds `codex.exe` (PATH, npm global, else the Store app folder copied with its four helper exes), runs `codex exec`, waits until the PNG exists |
-| `scripts/make_prompt.py` | catalogue helper: `nextset`, `pick`, `prompt`, `mark` |
+| `scripts/make_prompt.py` | catalog helper: `nextset`, `pick`, `prompt`, `mark` |
 | `scripts/sheet_check.py` | counts the objects on the sheet (must be 10 on the dark background), border touches, scale against the height table |
 | `scripts/kiln_islands.py`, `kiln_cut.py` | island probe, grouping into the grid, parts file, cut, thinning, preview sheets, in one command |
 | `scripts/teile_*.py` | the generic Blender cut, thin and preview scripts (copies of the proven ones) |
@@ -23,7 +23,7 @@ One word in, a finished set of game assets out. `/kiln props` picks 10 props fro
 
 `game`, `styleRefs` (absolute paths of 1-2 style images), `styleText`, `world`, `tone`, `view`, `yardstick`, `catalogue`, `worktree.create`, `outputs` (`work`, `raw`, `library`, `partsFiles`, `<set>` and `<date>` are filled in), `blender`, `codex` (`model`, `effort`), `tripo` (proven settings: HD v3.5, texture detailed 4K, pbr false, delight false, face_limit 850000, no parts, export GLB 4096), `kinds.props` (`grid`, triangle range, texture size), `libraryCmd`, `commit`, `integrateCmd`, `promptCollection`, `projectRules`. If the file is missing the launcher creates it from the example on first use.
 
-## Catalogue (path in the config)
+## Catalog (path in the config)
 
 A markdown table `| id | name | status | height_m | length_m | look | rests on |`. `status` is `open` or `set N`. `height_m` feeds the prompt's scale table and the checks. The launcher takes the first 10 `open` rows or the named ones, the run marks them `set N`.
 
@@ -33,11 +33,11 @@ Codex CLI (or the Codex Store app), the Tripo MCP server connected, Blender 4.2+
 
 ## Checks the run makes
 
-Sheet: exactly 10 blobs on the background, none on the image border, drawn heights within 35 % of the shared scale. Cut: 10 non-empty groups, no touching neighbours, part heights match the table order (mirror orientations are tried). Game version: every part 4000-8000 triangles (or its own size when smaller), texture 2048, the 4K cut is kept. A failed check regenerates the sheet once as `_v2`.
+Sheet: exactly 10 blobs on the background, none on the image border, drawn heights within 35 % of the shared scale. Cut: 10 non-empty groups, no touching neighbors, part heights match the table order (mirror orientations are tried). Game version: every part 4000-8000 triangles (or its own size when smaller), texture 2048, the 4K cut is kept. A failed check regenerates the sheet once as `_v2`.
 
 ## Add a kind
 
-`figur` (figure), `gebaeude` (building), `environment` later: add `runbook-<kind>.md` (props = cut and decimate, figures also rig, buildings one per image), `templates/<kind>-prompt.md`, a `kinds.<kind>` block in the config, the common steps (config, catalogue, Codex, Tripo, checks, commit, filing, closing page) stay the same.
+`figur` (figure), `gebaeude` (building), `environment` later: add `runbook-<kind>.md` (props = cut and decimate, figures also rig, buildings one per image), `templates/<kind>-prompt.md`, a `kinds.<kind>` block in the config, the common steps (config, catalog, Codex, Tripo, checks, commit, filing, closing page) stay the same.
 
 ## Credits and cost
 

@@ -1,6 +1,6 @@
 """Close-up render of one part for before/after texture comparisons: same camera for every file.
 blender -b --factory-startup -P vergleich_render.py -- <glb> <out.png> <part-name> [size=1400]
-Workbench, flat texture colour, no shading, so only texture sharpness differs. Camera: front view (-Y), tight on the part."""
+Workbench, flat texture color, no shading, so only texture sharpness differs. Camera: front view (-Y), tight on the part."""
 import sys, bpy
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]

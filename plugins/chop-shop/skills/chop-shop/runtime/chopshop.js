@@ -2,10 +2,10 @@
  * chop-shop runtime for soft parts.
  *
  * Reads a cut model (the glTF JSON of a .glb made with chop-shop), finds the parts that carry a soft role (rope, sack, canopy, hose,
- * sling) and hangs the matching simulation on each of them. Pure maths, no three.js, no DOM: the caller reads `positions(name)`
+ * sling) and hangs the matching simulation on each of them. Pure math, no three.js, no DOM: the caller reads `positions(name)`
  * each frame and draws or skins whatever it likes.
  *
- * How a part is recognised (first match wins):
+ * How a part is recognized (first match wins):
  *   1. `node.extras.role` (chop-shop writes the role of every part there),
  *   2. the node name equals a soft role or starts with `<role>_` (e.g. `rope_left`, `hose_pump`),
  *   3. the `roles` option of `readSoftSpecs` (name -> role), for models cut before the roles existed.

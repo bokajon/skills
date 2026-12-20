@@ -1,7 +1,7 @@
 """Stand-in modules for testing modul_snap.py and modul_pruefen.py: ten boxes that miss the table like Tripo does.
 
 blender -b --factory-startup -P modul_standin.py -- <out.glb>
-Sizes are off by -12 to +15 percent, pivots sit at the centre, one module (stair) is 1.6 times too long.
+Sizes are off by -12 to +15 percent, pivots sit at the center, one module (stair) is 1.6 times too long.
 """
 import os, sys
 

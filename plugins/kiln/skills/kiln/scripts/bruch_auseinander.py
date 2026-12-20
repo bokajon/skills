@@ -1,4 +1,4 @@
-"""Push the fragments of a bruchstuecke.py result apart for a picture: frag nodes move away from the common centre.
+"""Push the fragments of a bruchstuecke.py result apart for a picture: frag nodes move away from the common center.
 
 blender -b --factory-startup -P bruch_auseinander.py -- <in.glb> <out.glb> [factor=0.5]
 """

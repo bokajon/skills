@@ -10,7 +10,7 @@
 // original file name and word count.
 // Safety: the blind folder must be empty or missing, the key file must not exist yet and must lie
 // outside the blind folder. All input errors, including unreadable files, are collected and reported
-// before anything is written (exit 1). Afterwards the script prints what stripping did and warns when an answer still contains
+// before anything is written (exit 1). Afterward the script prints what stripping did and warns when an answer still contains
 // a variant name as a whole word.
 import fs from "fs";
 import path from "path";

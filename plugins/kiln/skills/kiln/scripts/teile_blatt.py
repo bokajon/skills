@@ -2,9 +2,9 @@
 
 python -I teile_blatt.py <preview-folder> <target-folder> [title]
 
-Writes 01-ansichten-farbe.jpg (four sides colour-coded), 02-auseinander-farbe.jpg,
+Writes 01-ansichten-farbe.jpg (four sides color-coded), 02-auseinander-farbe.jpg,
 03-auseinander-textur.jpg and, if single frames of a clip exist, 05-testanimation-einzelbilder.jpg
-and 06-testanimation.webp. Each legend names colour, part and carrier. An existing file is
+and 06-testanimation.webp. Each legend names color, part and carrier. An existing file is
 left untouched: the script aborts before writing.
 """
 import json

@@ -1,4 +1,4 @@
-"""Break a closed wall or plank module into 5-15 fragments (Voronoi cells), cut faces in one plain colour.
+"""Break a closed wall or plank module into 5-15 fragments (Voronoi cells), cut faces in one plain color.
 
 blender -b --factory-startup -P bruchstuecke.py -- <in.glb | --demo> <out.glb> [count=9] [seed=1] [--cap-colour r,g,b]
 
@@ -6,8 +6,8 @@ Seeds are random points inside the bounds, biased toward one impact point (dense
 makes small chips there and big slabs farther away). Each fragment = the mesh cut by the bisector planes to
 every other seed (bmesh.ops.bisect_plane) and capped with one flat face per cut loop. The module must be a
 closed solid (a Tripo module is a shell: add wall thickness first, see teile_schnitt.py 'solidify').
-Cap colour: by default the mean of the base-colour texture, a bit darker (plain, sits in the wood).
-Nodes: frag_00 ... frag_NN, each with its origin at its own centre so a game can throw it. An existing target
+Cap color: by default the mean of the base-color texture, a bit darker (plain, sits in the wood).
+Nodes: frag_00 ... frag_NN, each with its origin at its own center so a game can throw it. An existing target
 is refused. --demo builds a 2.0 x 0.2 x 2.4 m plank wall with a procedural plank texture to test with.
 """
 import math, os, random, sys

@@ -1,11 +1,11 @@
-"""Colour-coded preview of a GLB: every part gets its own colour, plus an exploded view.
+"""Color-coded preview of a GLB: every part gets its own color, plus an exploded view.
 
 blender -b --factory-startup -P preview.py -- <model.glb> <folder> [spread] [clip] [frames]
 
 Writes one PNG per view into <folder> (absolute path, created, must be empty) and `parts.json` with the name,
-colour and parent of every part. `sheet.py` turns that into preview sheets with a legend.
-Views: colour_front/right/back/left/top (parts coloured), exploded_colour and exploded_texture (every part pushed
-away from the centre of its parent, factor `spread`, default 0.9). With `clip` and `frames` that many evenly spaced
+color and parent of every part. `sheet.py` turns that into preview sheets with a legend.
+Views: colour_front/right/back/left/top (parts colored), exploded_colour and exploded_texture (every part pushed
+away from the center of its parent, factor `spread`, default 0.9). With `clip` and `frames` that many evenly spaced
 frames of the clip are also rendered with texture (clip_000.png ...). Front is +X, up is +Z (Blender axes after
 the import). Existing files are never overwritten: the script stops first.
 """
@@ -35,7 +35,7 @@ scene = bpy.context.scene
 meshes = sorted((o for o in scene.objects if o.type == 'MESH'), key=lambda o: o.name)
 parents = {o.name: (o.parent.name if o.parent else None) for o in scene.objects}
 
-# Well separated colours: hue in golden-angle steps, brightness alternates in three levels.
+# Well separated colors: hue in golden-angle steps, brightness alternates in three levels.
 info = []
 for i, o in enumerate(meshes):
     r, g, b = colorsys.hsv_to_rgb((i * 0.618034) % 1.0, 0.75 if i % 2 else 0.95, (1.0, 0.8, 0.62)[i % 3])
@@ -111,7 +111,7 @@ if clip and frames:
         shoot('clip_%03d' % k, (0.75, -0.65, 0.25), False, (lo, hi))
     scene.frame_set(int(start))
 
-# Explosion: every part moves away from the centre of its parent, children travel with their parent.
+# Explosion: every part moves away from the center of its parent, children travel with their parent.
 bpy.context.view_layer.update()
 for o in scene.objects:
     if o.animation_data:
