@@ -2,7 +2,7 @@
 name: stamped
 license: MIT
 description: Seal a fully completed chat with a leading check mark and a short closing report. On local Windows Codex Desktop, the global Stop and UserPromptSubmit hooks set and clear the mark automatically. Use for finishing or sealing a session, never while work remains open.
-compatibility: Windows Codex Desktop with Python 3, local codex app-server and trusted hooks; Claude Code Desktop with get_session, set_session_title and mark_completed.
+compatibility: Windows Codex Desktop with Python 3, local codex app-server and trusted hooks. Claude Code Desktop with get_session, set_session_title and mark_completed.
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
