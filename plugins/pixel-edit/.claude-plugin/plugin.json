@@ -1,0 +1,10 @@
+{
+  "name": "pixel-edit",
+  "description": "Edit a specific detail of an existing still image while preserving every pixel outside a preselected mask. Use automatically for local changes, removals, additions and retouches, including short follow-ups such as \"change the buttons\", \"remove that speck\" or \"make its eyes blue\". The user need not mention a mask or pixel preservation. Exclude new images, full redesigns, global restyling, resizing and review alone.",
+  "author": {
+    "name": "Jakob Christensen",
+    "url": "https://jakobchristensen.com"
+  },
+  "homepage": "https://jakobchristensen.com/skills/pixel-edit/",
+  "license": "MIT"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel Edit"
+  short_description: "Change a detail and preserve every pixel outside it"
+  default_prompt: "Use $pixel-edit to change the top button in this image and keep everything else pixel-identical."

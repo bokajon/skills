@@ -127,6 +127,12 @@
       "homepage": "https://jakobchristensen.com/skills/now-and-then/"
     },
     {
+      "name": "pixel-edit",
+      "source": "./plugins/pixel-edit",
+      "description": "Edit a specific detail of an existing still image while preserving every pixel outside a preselected mask. Use automatically for local changes, removals, additions and retouches, including short follow-ups such as \"change the buttons\", \"remove that speck\" or \"make its eyes blue\". The user need not mention a mask or pixel preservation. Exclude new images, full redesigns, global restyling, resizing and review alone.",
+      "homepage": "https://jakobchristensen.com/skills/pixel-edit/"
+    },
+    {
       "name": "reroll",
       "source": "./plugins/reroll",
       "description": "Rerolls the last answer blind by handing the user's own request word for word to a brand-new session that has never seen the rejected answer. Use with /reroll, or when the user says \"reroll\", \"ask a fresh chat\" or \"try again without seeing your answer\", or wants an unanchored second attempt at an answer they disliked (ideas, brainstorm, tips, a plan). Not for fixing a factual error in the answer (just fix it) and not for continuing work.",
