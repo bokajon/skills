@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jot"
+  short_description: "Diary and project logs with your own words, date and mood"
+  default_prompt: "Use $jot to note this in my diary: long walk today, mood 7."

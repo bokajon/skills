@@ -1,6 +1,6 @@
 # Agent skills by Jakob Christensen
 
-31 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
+32 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
 
 ## Install
 
@@ -33,6 +33,7 @@ After a few days of parallel sessions it is hard to say which project is waiting
 
 - [`mission-brief`](https://jakobchristensen.com/skills/mission-brief/) - Collects small tasks and builds them together in one batch
 - [`badge`](https://jakobchristensen.com/skills/badge/) - Marks Codex chats by role in the sidebar
+- [`jot`](https://jakobchristensen.com/skills/jot/) - Keeps a private diary and one log per project in plain Markdown files
 - [`now-and-then`](https://jakobchristensen.com/skills/now-and-then/) - Remembers decisions and open points, so every session knows them
 - [`cold-case`](https://jakobchristensen.com/skills/cold-case/) - Collects every question your sessions are waiting on into clickable boxes
 - [`morning-paper`](https://jakobchristensen.com/skills/morning-paper/) - After a break, shows where your work stands in one report
