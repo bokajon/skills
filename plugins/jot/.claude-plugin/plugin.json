@@ -1,6 +1,6 @@
 {
   "name": "jot",
-  "description": "Save what the user says into a private diary or a project log, each a separate Markdown file with local date and time, their own words and an optional mood from 1 to 10. Use when the user wants something noted, in English or German, for example \"jot this down\", \"diary entry\", \"logbook\", \"note for the Harbor project\", \"notier das\", \"Eintrag ins Tagebuch\", \"Logbuch\". A good night message is always a diary entry, with or without a mood number: \"good night\", \"good night six\", \"gute Nacht sechs\", \"ich gehe ins Bett\". Also for their own mistakes, chat errors, decisions and insights. Not for questions about notes, examples or text to rewrite.",
+  "description": "Save what the user says into a private diary or a project log, each a separate Markdown file with local date and time, their own words and an optional mood from 1 to 10. Use when the user wants something noted, in English or German, for example \"jot this down\", \"diary entry\", \"logbook\", \"note for the Move project\", \"notier das\", \"Eintrag ins Tagebuch\", \"Logbuch\". A good night message is always a diary entry, with or without a mood number: \"good night\", \"good night six\", \"gute Nacht sechs\", \"ich gehe ins Bett\". Also for their own mistakes, chat errors, decisions and insights. Not for questions about notes, examples or text to rewrite.",
   "author": {
     "name": "Jakob Christensen",
     "url": "https://jakobchristensen.com"

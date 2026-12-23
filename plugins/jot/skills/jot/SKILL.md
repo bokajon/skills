@@ -1,7 +1,7 @@
 ---
 name: jot
 license: MIT
-description: Save what the user says into a private diary or a project log, each a separate Markdown file with local date and time, their own words and an optional mood from 1 to 10. Use when the user wants something noted, in English or German, for example "jot this down", "diary entry", "logbook", "note for the Harbor project", "notier das", "Eintrag ins Tagebuch", "Logbuch". A good night message is always a diary entry, with or without a mood number: "good night", "good night six", "gute Nacht sechs", "ich gehe ins Bett". Also for their own mistakes, chat errors, decisions and insights. Not for questions about notes, examples or text to rewrite.
+description: Save what the user says into a private diary or a project log, each a separate Markdown file with local date and time, their own words and an optional mood from 1 to 10. Use when the user wants something noted, in English or German, for example "jot this down", "diary entry", "logbook", "note for the Move project", "notier das", "Eintrag ins Tagebuch", "Logbuch". A good night message is always a diary entry, with or without a mood number: "good night", "good night six", "gute Nacht sechs", "ich gehe ins Bett". Also for their own mistakes, chat errors, decisions and insights. Not for questions about notes, examples or text to rewrite.
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
@@ -27,7 +27,7 @@ If you cannot tell whether they want an entry, ask: "Should I save this as an en
 ## Choose the book
 
 - **Diary:** personal notes, feelings, the day, good night messages, and anything without a project.
-- **Project log:** the user names a project ("for Harbor App", "im Projekt Gartenhaus"). Spoken numbers count as digits, so "Harbor App two" is "Harbor App 2". Pass the name as spoken, and the script matches it against existing logs and the aliases in the config.
+- **Project log:** the user names a project ("for the Move project", "im Projekt Umzug"). Spoken numbers count as digits, so "Move two" is "Move 2". Pass the name as spoken, and the script matches it against existing logs and the aliases in the config.
 - If the project is unknown, the script stops and lists the known ones. Ask the user whether to start a new log, then repeat the command with `--new`. Never write a project entry into the diary, or a diary entry into a project log, to get past an error.
 
 ## Choose the kind
@@ -54,10 +54,10 @@ Replace TOOL with the absolute path to `scripts/jot.py` next to this file. Run i
 ```text
 python -I TOOL add --diary --text "Long walk today." --mood 7
 python -I TOOL add --diary --kind goodnight --mood 6 --text "Good night."
-python -I TOOL add --project "Harbor App" --kind decision --text "We ship on Friday."
-python -I TOOL add --project "Harbor App" --kind insight --text-file note.txt
+python -I TOOL add --project "Move" --kind decision --text "The movers come on Saturday."
+python -I TOOL add --project "Move" --kind insight --text-file note.txt
 python -I TOOL show --diary --last 5
-python -I TOOL show --project "Harbor App" --last 5
+python -I TOOL show --project "Move" --last 5
 python -I TOOL list
 python -I TOOL where
 ```
@@ -80,7 +80,7 @@ If `where` reports no config, the data goes to `~/Jot`. To choose another folder
 {
   "root": "~/Documents/Jot",
   "lang": "de",
-  "projects": { "Harbor App 2": ["Harbor two", "HA2"] }
+  "projects": { "Move": ["Umzug", "moving house"] }
 }
 ```
 

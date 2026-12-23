@@ -6,9 +6,9 @@ Standard library only, no network access. The data folder comes from JOT_ROOT, e
 The data folder must not be inside a git working tree.
 
   python -I jot.py add --diary --text "..." [--kind goodnight] [--mood 6]
-  python -I jot.py add --project "Harbor App" --kind decision --text-file note.txt [--new]
+  python -I jot.py add --project "Move" --kind decision --text-file note.txt [--new]
   python -I jot.py show --diary [--last 5]
-  python -I jot.py show --project "Harbor App" [--last 5]
+  python -I jot.py show --project "Move" [--last 5]
   python -I jot.py list
   python -I jot.py where
 """
