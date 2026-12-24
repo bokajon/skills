@@ -21,7 +21,7 @@
     {
       "name": "badge",
       "source": "./plugins/badge",
-      "description": "Add one role emoji to a Codex chat title while preserving the user's words. Use when the user asks for a role emoji on this chat, runs $badge, or has opted into a first-task rule. Only explicit $badge preview, $badge all or Badge All may target the sidebar. Only $badge name followed by a label or $badge auto (Badge Auto) may extend a meaningful title.",
+      "description": "Add one role emoji to a chat title in Claude Code Desktop or the Codex app while preserving the user's words, and give chats that belong together the same emoji. Use when the user asks for a role emoji on this chat, runs /badge or $badge, or has opted into a first-task rule. Only an explicit badge family may target this chat's family, and only badge preview, badge all or Badge All the sidebar. Only badge name followed by a label or badge auto (Badge Auto) may extend a meaningful title.",
       "homepage": "https://jakobchristensen.com/skills/badge/"
     },
     {

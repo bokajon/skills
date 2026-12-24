@@ -4,7 +4,7 @@
 
 ## Install
 
-Each skill is its own plugin, so you install only the ones you want. Badge needs native Codex app tools to change titles. In other tools it can only suggest titles.
+Each skill is its own plugin, so you install only the ones you want. Badge changes titles in Claude Code Desktop and in the Codex app. In other tools it can only suggest titles.
 
 ### Claude Code
 
@@ -32,7 +32,7 @@ The command lists the skills and lets you pick the ones to install for your agen
 After a few days of parallel sessions it is hard to say which project is waiting on you, what was decided, or where that one question went. These skills give you the overview again and let you queue small tasks.
 
 - [`mission-brief`](https://jakobchristensen.com/skills/mission-brief/) - Collects small tasks and builds them together in one batch
-- [`badge`](https://jakobchristensen.com/skills/badge/) - Marks Codex chats by role in the sidebar
+- [`badge`](https://jakobchristensen.com/skills/badge/) - Marks chats by role and groups related ones
 - [`jot`](https://jakobchristensen.com/skills/jot/) - Keeps a private diary and one log per project in plain Markdown files
 - [`now-and-then`](https://jakobchristensen.com/skills/now-and-then/) - Remembers decisions and open points, so every session knows them
 - [`cold-case`](https://jakobchristensen.com/skills/cold-case/) - Collects every question your sessions are waiting on into clickable boxes
