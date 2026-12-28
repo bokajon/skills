@@ -1,7 +1,7 @@
 ---
 name: fresh
 license: MIT
-description: "Ends a long or finished session cleanly - writes a handoff file without asking, names the model and effort for the next session, numbers the sessions of one task (part 1, part 2, ...) so the newest is always clear, and offers a fresh one. Also resumes work from a handoff file or after a crash or stop: it checks the real state first, names every difference from the handoff, then continues. Use at a natural break when the context is large (about 150k tokens), after a pause of over an hour on a context of 60k tokens or more, when the user moves to a different task with unfinished work behind and the context is already large, after image-heavy work, or when a task is merged and other work follows. Also use it to resume, when a session starts from a handoff file or from handoff text pasted into its first message, or the user says to continue after a crash or stop. Not for sessions with nothing to carry over, and never before the current request is done."
+description: "Ends a long or finished session cleanly - writes a handoff file without asking, names the model and effort for the next session, numbers the sessions of one task (part 1, part 2, ...) so the newest is always clear, and offers a fresh one. Also resumes work from a handoff file or after a crash or stop: it checks the real state first, names every difference from the handoff, then continues. Use at a natural break when the context is large (about 150k tokens with a limited startup exception), after a pause of over an hour on a context of 60k tokens or more, when the user moves to a different task with unfinished work behind and the context is already large, after image-heavy work, or when a task is merged and other work follows. Also use it to resume, when a session starts from a handoff file or from handoff text pasted into its first message, or the user says to continue after a crash or stop. Not for sessions with nothing to carry over, and never before the current request is done."
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
@@ -13,9 +13,11 @@ Every message re-reads the whole context. Cached tokens are cheaper, but the cac
 
 ## When to run
 
-Finish the user's current request first, then run this skill when any of these holds:
+Check the startup exception first. Finish the current request before handing off at a natural break.
 
-- The context is large: about 150k tokens. In Claude Code the optional hook (see Hook setup) reads the token count of the last model call from the transcript and adds a note at that limit. This skill ships no hook for Codex (whether Codex hooks can read the token count is not checked, the handoff itself was checked in Codex), so in Codex and other tools, or without the hook, count only a token figure the tool puts into your context or the user tells you. Never estimate one yourself.
+**Startup exception (size only).** Use the latest measured input including cached input. Only during the opening prompt of a new chat, while loading instructions and required reading with no substantive progress, allow up to 40,000 extra tokens once (190,000 total). At 190,000, check again. Only if still initializing, allow up to 20,000 more once (210,000 total). Keep at least 20,000 tokens free for output or more if required. Respect tighter host limits. If the window is unknown, verify it before extending. Never infer it from a model name. Stop the exception at the first task action, including investigation, a test, an edit or delegation, or when setup ends. Recheck the normal 150,000 limit immediately. If the next read could hit a boundary, compact in place first when available and remeasure. If the task is done, close it here. If still too large, pass only essential state and links. Start every continuation prompt with `Fresh-successor`. A successor, resume or compaction never renews these allowances. If a successor is already too large before making progress, trim the input in place or report the blocker once. Never create another successor just to repeat setup. Explicit user requests and other triggers still apply.
+
+- The context is large: about 150k tokens. In Claude Code the optional hook (see Hook setup) checks the last measured input on prompts and after tools, subject to the startup exception. This skill ships no hook for Codex (whether Codex hooks can read the token count is not checked, the handoff itself was checked in Codex), so in Codex and other tools, or without the hook, count only a token figure the tool puts into your context or the user tells you. Never estimate one yourself.
 - The user returns after a pause of over 60 minutes and the context is 60k tokens or more. Count this only when the hook note or message timestamps show it.
 - The user moves to a different task while the old one has unfinished work or decisions worth keeping, and the context is already large. With a small context a new session is not cheaper: in a test, three small tasks in one session cost 29 % less than in three fresh sessions. A side question is not a new task.
 - The work was image-heavy: in most tools images stay in context until it is compacted.
@@ -35,7 +37,7 @@ Finish the user's current request first, then run this skill when any of these h
    8. **Series**: one line `Series: <task> · part N+1 · <topic> (this session is part N)` in the user's language, where the task is a name of two to four words that stays the same in every part (an emoji that leads this session's title, after any `✓`, belongs to the task name, so every part keeps it), and the topic is two or three words saying what part N+1 will do (so the sidebar shows the content, not only a number). N is the number after `part` in this session's title (`part 3`, or the user's word for it, the topic after it is ignored), or 1 if the title has no number (a title without a number is part 1: write it, do not ask). Read the title with your tool first (Claude desktop app: `get_session` with `"self"`). Only if it cannot be read at all, write "unknown" in the Series line. The closing message does not ask about it, and no number is guessed.
    9. **Away mode.** Only carry this forward if the user explicitly requested away mode or accepted an offer such as `touch-grass` and that mode is still active. A notice of absence, an unanswered offer or a decline leaves normal mode in place. For active away mode, the line `away mode on` stands right under the model line, together with the path of the away log if there is one. Every open step that would ask the user is rewritten as "take your recommendation and log it", and what only the user can do is listed as skipped. The same line opens the new session's prompt in step 4, and the session is started directly where the tool can (no one is there to click a card).
 2. **Clean and save, without asking.** Re-read the draft and remove keys, tokens, passwords, cookies, secret URLs and any personal data the work does not need. Then save it in the folder the user's instruction files (such as `CLAUDE.md` or `AGENTS.md`) name for handoffs, else in the session's scratchpad or the system temp folder, outside the repository. Name it after the task, the next part number (zero-padded, as in `part-03`) and date and time. If that name exists, add a number, never overwrite. Then list the saved file with its size from a shell. The write tool's success message alone does not count as saved. If writing fails, or the next session cannot reach that path (another machine, a cloud agent), put the cleaned text in your reply instead. If your tool can rename the session (Claude desktop app: `set_session_title`), set its title to `✓ <task> · part N · <topic>` right now, in the same step as the save (keep the part number and topic the title already has, drop an old `(handoff open)`), so the check mark is already there when the user looks at the sidebar and every part of the series is numbered. Whether a session picked the handoff up is shown by the `Picked up by:` line in the file, not by the title.
-3. **Offer the hook, once** (Claude Code only, skip this step in other tools, on a resume, and whenever one of these is true: the user-level `settings.json` already mentions `context-checkpoint.py`, the file `.hook-declined` exists in this skill's folder, neither `python3` nor `python` runs on the machine, or you already asked this session). Ask one yes/no question that opens with this skill's name (`/fresh`), in the user's language, using its question or button UI if it has one. It says in plain words what the hook does (it adds a note when the context is large or the user returns after a long pause, so the user does not pay unnoticed for a cache that expired), what it changes (one entry in the user-level `settings.json`, valid for every project, with a backup copy), and what a no costs (the skill then starts only when you notice the context is large yourself). Each option says what it means for the user. On a clear yes, follow Hook setup. On a no, create an empty `.hook-declined` file in this skill's folder so the question does not come back. If that write fails, just do not ask again this session. Any other reply installs nothing and creates no file.
+3. **Offer the hook, once** (Claude Code only, skip this step in other tools, on a resume, and whenever one of these is true: the user-level `settings.json` already mentions `context-checkpoint.py`, the file `.hook-declined` exists in this skill's folder, neither `python3` nor `python` runs on the machine, or you already asked this session). Ask one yes/no question that opens with this skill's name (`/fresh`), in the user's language, using its question or button UI if it has one. It says in plain words what the hook does (it adds a note when the context is large or the user returns after a long pause, so the user does not pay unnoticed for a cache that expired), what it changes (two hook entries in the user-level `settings.json`, valid for every project, with a backup copy), and what a no costs (the skill then starts only when you notice the context is large yourself). Each option says what it means for the user. On a clear yes, follow Hook setup. On a no, create an empty `.hook-declined` file in this skill's folder so the question does not come back. If that write fails, just do not ask again this session. Any other reply installs nothing and creates no file.
 4. **Close with one message**: which case above applied (one line). A recap of two or three sentences saying what is done, what is open and what was not checked. The selected model and effort, both by name, as in the file. Set both explicitly when starting the new session if your tool supports it. If the tool cannot set them, say so and use an authorized cheaper path when available. The file's full path, as a link where the tool renders links, and a first line for the new session, ready to paste, such as "Read <path> and continue." If the case was size or images and the user is still on the same task, add that compacting (`/compact` in Claude Code) is the alternative. After a pause or for a new task, recommend the fresh session. End the message with the offer. If your tool can start a session and the user has agreed once, for good, that follow-up sessions start without asking (a line in their rules file or their word in an earlier chat is enough), start the next part directly with the model and effort already set, never as a card to click, and ask nothing about it, also not in a closing box with buttons (in the Claude desktop app: `start_session` with initiation "user_asked", never "own_initiative", context "fresh", `model`, `effort`, `use_worktree` false so it starts in this session's folder, the ready-to-paste first line as `prompt`, and the goal, the series line and the handoff's path as `background`). Without that standing yes, if your tool can show a card that starts a new session on one click with the model and effort already set, use that card and ask nothing else about it, also not in a closing box with buttons (in the Claude desktop app: the same call with initiation "own_initiative"). The title of either start, under 60 characters, is the series line's `<task> · part N+1 · <topic>` with the model and effort in brackets after it, as in `Look 2.0 · part 7 · Zielbilder (Sonnet, medium)`, and carries no skill name (no `/fresh` prefix). Any other session you start for a part of the same task uses the same pattern. A standing yes covers the start, and the click on a card is the yes, so in both cases the old, large session does not need the extra turn that answering a question would cost. When you start the next session directly (no card), stamp the handoff in the same message as the start, as soon as the result gives the new session's title and id: write `Picked up by: <that title> (<that id>) at <date time>` directly under the file's title, then list the file with its size. The new session's resume step 2 recognizes its own id there and goes on. A second paste of the same path into another chat finds a line naming someone else and asks. Otherwise, if your tool can start a session, ask one yes/no question that opens with `/fresh`, so the user sees which skill is asking, and names both the model and the effort, using its question or button UI if it has one, and start it only on a yes. Otherwise say how to open a new session with that model and effort. Once the handoff is saved and nothing is uncommitted or waiting on the user, mark this session completed if your tool can (Claude desktop app: `mark_completed`), silently, so the one open session of the series is the newest part. Otherwise leave it open. Never archive it.
 
 ## Resume (a handoff file, or "continue" after a crash or stop)
@@ -54,35 +56,156 @@ Run this when a session starts from a handoff file or from handoff text pasted i
 
 Install the hook only after a clear yes to the question in step 3 of the steps above, or when the user asks for the hook by name. A yes to a fresh session is not a yes to the hook: it changes the user-level settings for every project. If a `.hook-declined` file exists in this skill's folder and the user now asks for the hook, delete that file first.
 
-1. If `context-checkpoint.py` is not in this skill's folder, create it there from the block at the end of this file, exactly as given.
+1. If an older checkpoint is installed, back it up and update it from the block below with permission. If `context-checkpoint.py` is not in this skill's folder, create it there from the block at the end of this file, exactly as given.
 2. Copy the user-level `settings.json` to `settings.json.bak-fresh` next to it (add a number if that exists) and keep that backup, then merge this into the settings, keeping every existing setting and hook and not adding the entry twice:
 
    ```json
-   {"hooks": {"UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python -I \"<absolute path to this folder>/context-checkpoint.py\""}]}]}}
+   {"hooks": {"UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python -I \"<absolute path to this folder>/context-checkpoint.py\""}]}], "PostToolUse": [{"hooks": [{"type": "command", "command": "python -I \"<absolute path to this folder>/context-checkpoint.py\""}], "matcher": ".*"}]}}
    ```
 
    Use whichever of `python3` or `python` exists on the machine.
 3. Check that the file is still valid JSON and that the script runs (`echo {} | python -I <path>` prints nothing and exits 0). If not, restore the backup and report. Tell the user the backup's path.
 
-The limits are constants at the top of the script.
+The hook checks prompts and tool calls. It can verify up to six required file reads in the first prompt. It falls back to the regular limit for unrecognized tools or incomplete evidence. If the host omits the window size, set `FRESH_CONTEXT_WINDOW` only to a verified token capacity for the current model. Leave it unset for mixed or unknown windows. The agent checks the startup exception itself when a hook lacks evidence.
 
 ### context-checkpoint.py
 
 ```python
-"""Claude Code only: UserPromptSubmit hook that nudges the agent to run /fresh.
+"""Claude Code only: UserPromptSubmit/PostToolUse hook that nudges the agent to run /fresh.
 
 Reads the last usage record of the session transcript. When the context is large, or the
 prompt cache has probably expired on a sizeable context, it adds one short note for the agent.
 Silent otherwise. Never blocks, never fails loudly."""
-import json, os, sys
+import json, os, re, sys
 from datetime import datetime, timezone
 
 BIG = 150_000       # tokens: the whole context is re-read on every turn
 STALE_MIN = 60      # minutes of pause after which the prompt cache has probably expired
 STALE_CTX = 60_000  # tokens: a pause only matters when the context is sizeable
 
+def startup_input(usage):
+    return sum(usage.get(key, 0) for key in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+
+
+def startup_ceiling(path, window=None, pending=None):
+    """Only a short, verifiable prefix of required reading can defer the size trigger."""
+    prompts = calls = requests = 0
+    seen = set()
+    user_items = user_events = 0
+    highest = 0
+    if os.path.getsize(path) > 8_000_000:
+        return None
+    with open(path, "rb") as stream:
+        for raw in stream:
+            try:
+                row = json.loads(raw)
+            except ValueError:
+                return None
+            if not isinstance(row, dict):
+                return None
+            kind = row.get("type")
+            payload = row.get("payload") or {}
+            message = row.get("message") or {}
+            if kind == "response_item" and payload.get("type") in ("web_search_call", "image_generation_call", "local_shell_call", "tool_search_call"):
+                return None
+            if kind == "session_meta" and (payload.get("forked_from_id") or payload.get("parent_thread_id")):
+                return None
+            if kind == "compacted" or payload.get("type") == "context_compacted" or row.get("subtype") == "compact_boundary":
+                return None
+            if kind == "response_item" and payload.get("type") == "message" and payload.get("role") == "user":
+                content = payload.get("content")
+                if isinstance(content, list) and content and str(content[0].get("text", "")).startswith("# AGENTS.md instructions"):
+                    continue
+                user_items += 1
+                prompts = max(user_items, user_events)
+                prompt = str(payload.get("content", ""))
+            elif kind == "event_msg" and payload.get("type") == "user_message":
+                user_events += 1
+                prompts = max(user_items, user_events)
+                prompt = payload.get("message", "")
+            elif kind == "user" and not row.get("isMeta") and not row.get("toolUseResult"):
+                content = message.get("content")
+                if isinstance(content, list) and any(x.get("type") == "tool_result" for x in content):
+                    continue
+                prompts += 1
+                prompt = str(content)
+            else:
+                prompt = ""
+            if prompts > 1 or re.search(r"(?i)handoff|übergabe|uebergabe|fresh-successor|picked up by:", prompt):
+                return None
+            if kind == "event_msg" and payload.get("type") == "task_started":
+                window = payload.get("model_context_window") or window
+            if payload.get("type") == "token_count":
+                window = (payload.get("info") or {}).get("model_context_window") or window
+                if (payload.get("info") or {}).get("last_token_usage"):
+                    highest = max(highest, startup_input(payload["info"]["last_token_usage"]))
+                    seen.add(row.get("timestamp") or len(seen))
+            if kind == "token_usage_record":
+                requests += 1
+                highest = max(highest, startup_input(payload.get("usage") or {}))
+            if kind == "assistant":
+                if message.get("usage"):
+                    highest = max(highest, startup_input(message["usage"]))
+                    seen.add(message.get("id") or row.get("uuid") or len(seen))
+                parts = message.get("content") or []
+                for part in parts if isinstance(parts, list) else []:
+                    if part.get("type") == "tool_use":
+                        calls += 1
+                        if not required_read(part.get("name"), part.get("input") or {}):
+                            return None
+            if kind == "response_item" and payload.get("type") in ("function_call", "custom_tool_call"):
+                calls += 1
+                if not required_read(payload.get("name"), payload):
+                    return None
+            if calls > 6 or max(requests, len(seen)) > 7:
+                return None
+    if prompts != 1 or not (requests or seen):
+        return None
+    if pending and (not pending[0] or not required_read(*pending)):
+        return None
+    # Use a verified deployment setting only when the host omits the window.
+    window = window or int(os.environ.get("FRESH_CONTEXT_WINDOW", "0"))
+    if not isinstance(window, int) or window <= 170_000:
+        return None
+    ceiling = min(210_000, window - 20_000)
+    return ceiling if highest < ceiling else None
+
+
+def required_read(name, args):
+    if name == "Read":
+        target = args.get("file_path", "")
+    elif name in ("exec", "shell_command", "exec_command"):
+        command = args.get("input") or args.get("command") or args.get("cmd") or args.get("arguments") or ""
+        if isinstance(command, str) and command.startswith("{"):
+            command = json.loads(command).get("cmd", "")
+        if name == "exec":
+            match = re.fullmatch(r"""\s*(?:text\()? *\(?(?:await )?tools\.exec_command\(\{\s*cmd:\s*(['"])([^'"\n]+)\1\s*\}\)\)?(?:\.output)?\)?;?\s*""", command)
+            if not match:
+                return False
+            command = match[2]
+        match = re.fullmatch(r"""(?i)\s*(?:cat|Get-Content|type)\s+(?:-LiteralPath\s+)?["']?([^|;&<>$\x60"'\r\n]+?)["']?\s*""", command)
+        if not match:
+            return False
+        target = match[1]
+    else:
+        return False
+    return bool(re.search(r"(?i)(?:^|[/\\])(?:AGENTS|CLAUDE|SKILL|delegation|GLOSSARY|MEMORY|CONTRIBUTING|instructions)\.md$", target))
+
+
+def startup_message(ctx, ceiling):
+    stage = min(190_000 if ctx < 190_000 else 210_000, ceiling)
+    return (f"Fresh startup only: {ctx:,} input tokens. Finish required reading below {stage:,}. "
+            "Compact here before starting work if possible. Recheck at the first substantive step. "
+            "If already working, apply the normal 150,000 limit now. Carry Fresh-successor in any handoff. "
+            "A successor with no progress must trim the input here instead of starting another session.")
+
+
+
 def main():
     data = json.loads(sys.stdin.buffer.read().decode("utf8", "replace") or "{}")
+    event = data.get("hook_event_name", "UserPromptSubmit")
+    if event not in ("UserPromptSubmit", "PostToolUse") or data.get("agent_id"):
+        return
     path = data.get("transcript_path")
     if not path or not os.path.exists(path):
         return
@@ -118,15 +241,26 @@ def main():
         gap = 0  # unreadable timestamp: the size check still works
     note = None
     if ctx >= BIG:
-        note = (f"Context checkpoint: the context is about {ctx // 1000}k tokens and is re-read on every turn. "
-                "At the end of this turn, tell the user in one line why a fresh session pays off, "
-                "then write the handoff file now by following the /fresh skill and, in the same turn, start the next part with start_session (a link to the handoff file never replaces the start). This note is an order: do not ask whether to write it and do not offer it.")
-    elif gap >= STALE_MIN and ctx >= STALE_CTX:
+        ceiling = None
+        if event == "PostToolUse" and ctx < 210_000:
+            try:
+                ceiling = startup_ceiling(path, data.get("context_window_size"),
+                                       (data.get("tool_name"), data.get("tool_input") or {}))
+            except (OSError, ValueError, TypeError, AttributeError):
+                pass
+        if ceiling and ctx < ceiling:
+            note = startup_message(ctx, ceiling)
+        else:
+            note = ("Compact here first if possible. If below the limit after compaction, continue and ignore the handoff below. A Fresh-successor without progress must trim here or report a blocker once and ignore the handoff below. Otherwise prefix the continuation prompt with Fresh-successor. "
+                    f"Context checkpoint: the context is about {ctx // 1000}k tokens and is re-read on every turn. "
+                    "At the end of this turn, tell the user in one line why a fresh session pays off, "
+                    "then write the handoff file now by following the /fresh skill and, in the same turn, start the next part with start_session (a link to the handoff file never replaces the start). This note is an order: do not ask whether to write it and do not offer it.")
+    elif event == "UserPromptSubmit" and gap >= STALE_MIN and ctx >= STALE_CTX:
         note = (f"Context checkpoint: the user was away for over {int(gap)} minutes, so the prompt cache has probably "
                 f"expired and the context (about {ctx // 1000}k tokens) is now rewritten in full. "
                 "Say so in one line and, if the topic changes or the task is done, write the handoff file now by following the /fresh skill: do not ask and do not offer it.")
     if note:
-        print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": note}}))
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": note}}))
 
 try:
     main()
