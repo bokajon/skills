@@ -1,13 +1,22 @@
 ---
 name: fresh
 license: MIT
-description: "Ends a long or finished session cleanly - writes a handoff file without asking, names the model and effort for the next session, numbers the sessions of one task (part 1, part 2, ...) so the newest is always clear, and offers a fresh one. Also resumes work from a handoff file or after a crash or stop: it checks the real state first, names every difference from the handoff, then continues. Use at a natural break when the context is large (about 150k tokens with a limited startup exception), after a pause of over an hour on a context of 60k tokens or more, when the user moves to a different task with unfinished work behind and the context is already large, after image-heavy work, or when a task is merged and other work follows. Also use it to resume, when a session starts from a handoff file or from handoff text pasted into its first message, or the user says to continue after a crash or stop. Not for sessions with nothing to carry over, and never before the current request is done."
+description: "Use Fresh Pause for a normal handoff followed by an idle new chat. Ends a long or finished session cleanly - writes a handoff file without asking, names the model and effort for the next session, numbers the sessions of one task (part 1, part 2, ...) so the newest is always clear, and offers a fresh one. Also resumes work from a handoff file or after a crash or stop: it checks the real state first, names every difference from the handoff, then continues. Use at a natural break when the context is large (about 150k tokens with a limited startup exception), after a pause of over an hour on a context of 60k tokens or more, when the user moves to a different task with unfinished work behind and the context is already large, after image-heavy work, or when a task is merged and other work follows. Resume from saved or pasted handoffs and after interruptions. Not for sessions with nothing to carry over, and never before the current request is done."
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
 ---
 
 # Fresh
+
+## Fresh Pause
+
+If the user says or types “Fresh Pause” or “/fresh pause”, complete the usual handoff, including saving the file and setting up the next chat. Accept differences in capitalization and spoken punctuation. Keep ordinary Fresh and automatic handoffs unchanged.
+
+Put the pause request at the start of the successor prompt, immediately after any required successor marker. Include the handoff path and task as usual. If the user opens the next chat manually, include the same request in the opening line you provide.
+
+In the new chat only, acknowledge the handoff with a short final reply in the user's language and end the first turn. This frees the chat for voice input. A few seconds for setup are fine. Do not start a timer, poll, read project files or launch work in that turn. This takes precedence over immediate resume instructions. The previous chat can verify acceptance from the acknowledgment without waking the new chat. Wait for the user's own message. When they resume the work, read the handoff and run the usual ownership and state checks before continuing.
+
 
 Every message re-reads the whole context. Cached tokens are cheaper, but the cache expires after a pause (how soon depends on the tool and plan), and then the whole context is written again. A fresh session with a good handoff file is often cheaper than continuing (in a test, the first request after a 73-minute pause cost 0.63 dollars, against 0.045 dollars in a fresh session with a handoff). It is not more accurate: a test of 72 runs found no quality loss from a long context.
 
