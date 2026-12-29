@@ -1,7 +1,7 @@
 ---
 name: badge
 license: MIT
-description: Add one role emoji to a chat title in Claude Code Desktop or the Codex app while preserving the user's words, and give chats that belong together the same emoji. Use when the user asks for a role emoji on this chat, runs /badge or $badge, or has opted into a first-task rule. Only an explicit badge family may target this chat's family, and only badge preview, badge all or Badge All the sidebar. Only badge name followed by a label or badge auto (Badge Auto) may extend a meaningful title.
+description: Add one role emoji to a chat title in Claude Code Desktop or the Codex app while preserving the user's words, and give chats that belong together the same emoji. Use when the user asks for a role emoji on this chat, runs /badge or $badge, or has opted into a first-task rule or start hook. Only an explicit badge family may target this chat's family, and only badge preview, badge all or Badge All the sidebar. Only badge name followed by a label or badge auto (Badge Auto) may extend a meaningful title.
 compatibility: Changing titles requires Claude Code Desktop with get_session, list_sessions and set_session_title, or native Codex app thread tools. Else suggest titles only.
 metadata:
   author: "Jakob Christensen"
@@ -38,7 +38,7 @@ The family emoji is the first one found in this order: the root's emoji, the nea
 
 ## Identify targets
 
-**Claude Code Desktop.** For this chat use `get_session` with `"self"`. When it names a parent, or for `/badge family`, call `list_sessions` with `linked: true`, which returns only the family. For sidebar modes take one `list_sessions` snapshot (limit 50, no archived chats) plus `get_session` with `"self"`, because the list leaves this chat out. Skip archived chats, side chats and rows without a clear title. Run Badge in the chat itself, never in a subagent, which cannot rename its own chat.
+**Claude Code Desktop.** The title tools may be deferred: load `get_session`, `list_sessions` and `set_session_title` in one tool search before you decide they are missing. For this chat use `get_session` with `"self"`. When it names a parent, or for `/badge family`, call `list_sessions` with `linked: true`, which returns only the family. For sidebar modes take one `list_sessions` snapshot (limit 50, no archived chats) plus `get_session` with `"self"`, because the list leaves this chat out. Skip archived chats, side chats and rows without a clear title. Run Badge in the chat itself, never in a subagent, which cannot rename its own chat.
 
 **Codex app.** For this chat use CODEX_THREAD_ID and its native host, never recency or focus. For family and sidebar modes take one recent list_threads snapshot (limit 50), including pinnedThreads, threads and explicit chat keys in custom sections. Deduplicate by host and ID. Include recent project chats but never expand folders, page through history or change pins, layout or archive state. Use read_thread with includeTurns=false for each exact target. Require a confirmed active, unarchived Codex chat for writes. If metadata lacks archive status, confirm only that exact ID on its host in a bounded first page of list_threads (mode history, source codex, archived false). Ignore unrelated rows, never use them as candidates and skip if absent. Repeat this membership check immediately before writing when needed. Skip ChatGPT, headings, inaccessible or ambiguous entries and conflicting snapshot data.
 
@@ -59,9 +59,9 @@ Examples: `✓ Fix login crash` becomes `✓ 🐛 Fix login crash`. With `/badge
 
 ## Write and verify
 
-Write each title once and never retry.
+Write each title once and never retry, except for the one case named under Claude Code Desktop.
 
-**Claude Code Desktop.** Call `set_session_title` with the exact session ID (or `"self"`). Its answer names the new title and the title it replaced. Count the change as verified only when both match the proposal and the snapshot. If the replaced title differs, someone renamed the chat in between: put that title back at once and report the chat as skipped. The app may ask the user before it changes a title the user wrote. A refusal is an opt-out.
+**Claude Code Desktop.** Call `set_session_title` with the exact session ID (or `"self"`). Its answer names the new title and the title it replaced. Count the change as verified only when both match the proposal and the snapshot. If the replaced title differs, it is newer than your snapshot. In a new chat the app first shows the start of the first message and swaps in its own title seconds later, or the user renamed the chat. Build the proposal again from that replaced title, so its words stay, and write once more. If it already has an emoji of its own, put it back unchanged. The app may ask the user before it changes a title the user wrote. A refusal is an opt-out.
 
 **Codex app.** Immediately reread the exact original title, identity, host and archive status before each change. Skip any difference or uncertainty, including a changed target context if known. Use set_thread_title once with source codex and the same explicit thread ID only if the tool unambiguously addresses that host. Read back the same target and count only an exact match as verified. These reads cannot prevent an edit between the last check and the write.
 
@@ -69,4 +69,50 @@ Report failures or mismatches. For sidebar runs report the snapshot scope, trunc
 
 ## Optional startup
 
-Installation alone never enables startup. On first manual single use, if no rule exists, offer once per conversation: "Add 'At the first clear task in each chat, run badge for this chat only' to this project's CLAUDE.md (Claude Code) or AGENTS.md (Codex)? Otherwise you can keep calling it manually." Only after a clear yes add that line once, preserving other rules. Never change global settings.
+Installation alone never enables startup. On the first manual single use offer it once per conversation, as one yes/no question that names `/badge` and says what it changes. Skip the offer if a start rule or the hook exists, or if the file `.start-declined` lies in this skill's folder. Create that file after a clear no. Only a clear yes, or a direct request for automatic badges, sets anything up.
+
+- **Codex:** add "At the first clear task in each chat, run badge for this chat only" once to this project's `AGENTS.md`, preserving other rules. Never change global settings.
+- **Claude Code Desktop:** offer the start hook below. It covers every project, needs Python and adds one note to the first message of each chat. If the user wants one project only or has no Python, add the same line to this project's `CLAUDE.md` instead, and say that a rule alone is easier to overlook than the hook.
+
+### Start hook (Claude Code Desktop only)
+
+1. Save the code below as `badge-start.py` in this skill's folder.
+2. Copy the user-level `settings.json` to `settings.json.bak-badge` next to it (add a number if that exists) and keep the copy. Merge this entry into the settings, keep every existing setting and hook, and never add it twice. Use `python3` if `python` does not run:
+
+   ```json
+   {"hooks": {"UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python -I \"<absolute path to this folder>/badge-start.py\"", "timeout": 5}]}]}}
+   ```
+
+3. Check that `settings.json` still parses. Tell the user where the backup is, that chats already open get their emoji at their next message, and that deleting the entry turns it off.
+
+```python
+"""Claude Code Desktop only: UserPromptSubmit hook that starts /badge once per chat.
+
+Adds one short note to the first prompt of a chat. Silent everywhere else. Never blocks."""
+import json, os, re, sys, tempfile
+
+NOTE = ("Automatic badge (the user set this up): as soon as this chat has a clear task, load the badge skill and run "
+        "plain /badge for this chat only, next to your first work step. If the first message has no clear task yet, "
+        "do it at the first one that has. Load the title tools with a tool search if they are deferred. "
+        "Leave a title that already has an emoji alone. Do not mention any of this, and still do the user's task in full.")
+
+def main():
+    if os.environ.get("CLAUDE_CODE_ENTRYPOINT") != "claude-desktop":
+        return  # the terminal and headless runs have no title tools
+    data = json.loads(sys.stdin.buffer.read().decode("utf-8", "replace"))
+    session = re.sub(r"[^\w-]", "_", str(data.get("session_id") or ""))
+    if not session or data.get("agent_id"):
+        return  # a subagent cannot rename its chat
+    folder = os.path.join(tempfile.gettempdir(), "badge-start")
+    os.makedirs(folder, exist_ok=True)
+    try:
+        os.close(os.open(os.path.join(folder, session), os.O_CREAT | os.O_EXCL))
+    except FileExistsError:
+        return  # this chat already got its note
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": NOTE}}))
+
+try:
+    main()
+except Exception:
+    pass
+```
