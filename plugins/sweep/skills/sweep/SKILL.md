@@ -42,12 +42,12 @@ Two kinds of work, two kinds of yes:
 2. Run `... sweep.ps1 -Find` in the background (it prints progress, the default budget is 15 minutes, `-BudgetSec` changes it, `-MinMB` and `-LargeMB` set the size limits). It writes `candidates.json` with numbers, valid for 24 hours.
 3. Show the three lists with their numbers and sizes:
    - DUPLICATE: same size and the same SHA-256 over the whole file. One copy is kept (not named like a copy, shorter path, older). A copy that cannot be read completely is listed under UNREADABLE and never offered. Say it may be damaged.
-   - ARCHIVE: a .zip/.7z/.rar next to a same-named folder. For zip the script checks that the files exist in the folder with the same size. 7z and rar are not compared and are marked.
+   - ARCHIVE: a .zip/.7z/.rar next to a same-named folder. For zip the script requires matching SHA-256 for every file inside that folder. Unsafe paths, links, duplicate targets and unreadable or mismatched ZIPs are skipped. 7z and rar are not compared and are marked.
    - LARGE: the biggest files, only a report.
    Entries marked "looks like part of an installed program" or "not in all" stay out of `all`. Say what is counted and that nothing was changed yet.
 4. Ask which numbers to remove (a box or a list with the sizes). The user may name numbers, ranges, "all" (duplicates and verified archives only) or "all except 3,7". Removal is permanent, there is no recycle bin. Say so in the question.
-5. After the answer run `... sweep.ps1 -Remove "1,3,5-8"` (or `-Remove all -Except "3,7"`) first as a dry run, then once more with `-Delete`. The script re-checks each file right before removal (still there, same size and time, kept copy or extracted folder still there, inside a scan folder, not on the keep list) and skips what changed. Report removed, skipped and the free space before and after.
-6. Protect things for good with `... sweep.ps1 -Keep "<file or folder>"`: it is never offered and never removed.
+5. After the answer run `... sweep.ps1 -Remove "1,3,5-8"` (or `-Remove all -Except "3,7"`) first as a dry run, then once more with `-Delete`. The script re-checks each file right before removal (still there, same size and time, duplicate hashes and ZIP contents verified again, 7z/rar folder still there, inside a scan folder, not on the keep list) and skips what changed. Report removed, skipped and the free space before and after.
+6. Protect things for good with `... sweep.ps1 -Keep "<file or folder>"`: it is never offered and never removed. This also applies to cache cleanup and its estimates. A protected recycle bin cannot be emptied.
 
 ## Recycle bin
 

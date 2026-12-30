@@ -2,7 +2,7 @@
 name: chop-shop
 license: MIT
 description: Cut a single-mesh 3D model (a robot, vehicle, turret, machine or piece of furniture from an AI generator or any file Blender imports) into named parts with pivots, give the parts moving clips without a skeleton, and export GLB, optional FBX for Unreal or Unity, and optional STL per part for 3D printing. Use when a 3D model that is one solid piece should get wheels, arms, doors, drawers, antennas or hanging lamps that move on their own, when the user needs an exploded view of a machine, or when the user wants a quick motion test of a model. Soft parts such as rope, sack, canopy, hose or sling are cut and marked with a soft role, and a small bundled runtime simulates them in the user's game or viewer instead of a clip. Not for soft skinned characters that bend at the joints (use an auto-rigger), not for textures or modeling from scratch.
-compatibility: Needs Blender 4.2 or newer (free) and Python 3. The soft-part runtime needs a current Node.js, or a browser. Pillow is needed only for the parts sheet. Set CHOP_BLENDER to the Blender executable if it is not on the PATH.
+compatibility: Needs Blender 4.4 or newer (free) and Python 3. The soft-part runtime needs a current Node.js, or a browser. Pillow is needed only for the parts sheet. Set CHOP_BLENDER to the Blender executable if it is not on the PATH.
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
@@ -12,7 +12,7 @@ metadata:
 
 Turn one connected mesh into a machine with rigid moving parts. The result is a glTF node tree (every part is a node with its own pivot), plus clips that rotate, slide or swing those nodes. No skeleton is involved, so the file loads in Unreal, Unity, three.js and any glTF viewer.
 
-Everything runs through one launcher: `python -I scripts/chop.py <command> ...` (paths here are relative to this skill's folder). It finds Blender on its own (`CHOP_BLENDER`, then `blender` on the PATH, then the usual install folders on every drive, newest version first) and always starts Blender with `-b --factory-startup`. Run `python -I scripts/chop.py where` first: it prints the Blender it will use, or says there is none.
+Everything runs through one launcher: `python -I scripts/chop.py <command> ...` (paths here are relative to this skill's folder). It finds Blender on its own (`CHOP_BLENDER`, then `blender` on the PATH, then the usual install folders on every drive, newest version first) and always starts Blender with `-b --factory-startup --python-exit-code 1`. Stop on a nonzero exit, even if a partial output exists. Run `python -I scripts/chop.py where` first: it prints the Blender it will use, or says there is none.
 
 Every output gets a new file name. The scripts refuse to overwrite an existing file, so the raw model and every earlier cut stay as they are.
 

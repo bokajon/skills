@@ -1,6 +1,6 @@
 """Check page G: assemble all snapped modules into one test scene, measure gaps and size errors, write an HTML report.
 
-blender -b --factory-startup -P modul_pruefen.py -- <snapped.glb> <out-prefix> [raster=tools/kiln/modul_raster.json]
+blender -b --factory-startup --python-exit-code 1 -P modul_pruefen.py -- <snapped.glb> <out-prefix> [raster=tools/kiln/modul_raster.json]
 
 Test scene: a wall row (wall, door_wall, window_wall, wall, 2 m pitch) with corner posts at both ends, a beam on
 top, two roof pieces over the row, a fence row in front, a stair and a chimney beside it. Measured, as numbers:

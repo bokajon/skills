@@ -6,7 +6,7 @@ One word in, a finished set of game assets out. `/kiln props` picks 10 props fro
 
 | File | Purpose |
 |---|---|
-| `SKILL.md` | the launcher: reads the config, picks the assets, writes the prompt, starts ONE fresh Sonnet session |
+| `SKILL.md` | the launcher: reads the config, picks the assets, writes the prompt, selects the runbook and one authorized owner |
 | `runbook-one.md` | kind `one`: one asset per sheet, full 4K texture, game version by `one_thin.py`, optional `--teile` (German for parts, chop-shop procedure) |
 | `runbook-modul.md` | kind `modul` (German for module): 10 building modules on a 2 m grid, `modul_snap.py` (size, pivot, edges), `modul_pruefen.py` (pruefen = check, check page G), `bruchstuecke.py` (German for fragments) splits a closed module into fragments |
 | `runbook-props.md` | what that session follows (kind `props`), later kinds get their own `runbook-<kind>.md` |
@@ -21,15 +21,15 @@ One word in, a finished set of game assets out. `/kiln props` picks 10 props fro
 
 ## Config `.claude/kiln.json` (per project)
 
-`game`, `styleRefs` (absolute paths of 1-2 style images), `styleText`, `world`, `tone`, `view`, `yardstick`, `catalogue`, `worktree.create`, `outputs` (`work`, `raw`, `library`, `partsFiles`, `<set>` and `<date>` are filled in), `blender`, `codex` (`model`, `effort`), `tripo` (proven settings: HD v3.5, texture detailed 4K, pbr false, delight false, face_limit 850000, no parts, export GLB 4096), `kinds.props` (`grid`, triangle range, texture size), `libraryCmd`, `commit`, `integrateCmd`, `promptCollection`, `projectRules`. If the file is missing the launcher creates it from the example on first use.
+`game`, `styleRefs` (absolute paths of 1-2 style images), `styleText`, `world`, `tone`, `view`, `yardstick`, `catalogue`, `worktree.create`, `outputs` (`work`, `raw`, `library`, `partsFiles`, `<set>` and `<date>` are filled in), `blender`, `codex` (`model`, `effort`), `tripo` (proven settings: HD v3.5, texture detailed 4K, pbr false, delight false, automatic sizing unless a face count is requested, optional grade.sat and grade.blend, no parts, export GLB 4096), `kinds.props` (`grid`, triangle range, texture size), `kinds.one`, `kinds.modul`, `libraryCmd`, `commit`, `integrateCmd`, `promptCollection`, `projectRules`. If the file is missing the launcher creates it from the example on first use.
 
 ## Catalog (path in the config)
 
-A markdown table `| id | name | status | height_m | length_m | look | rests on |`. `status` is `open` or `set N`. `height_m` feeds the prompt's scale table and the checks. The launcher takes the first 10 `open` rows or the named ones, the run marks them `set N`.
+A markdown table `| id | name | status | height_m | length_m | look | rests on |`. `status` is `open` or `set N`. `height_m` feeds the prompt's scale table and the checks. For props the launcher takes the first 10 `open` rows or the named ones, the run marks them `set N`.
 
 ## Requirements
 
-Codex CLI (or the Codex Store app), the Tripo MCP server connected, Blender 4.2+ (`blender` path in the config), Python 3 with Pillow and numpy.
+Codex CLI (or the Codex Store app), the Tripo MCP server connected, Blender 4.4+ (`blender` path in the config), Python 3 with Pillow and numpy.
 
 ## Checks the run makes
 
@@ -41,7 +41,7 @@ Sheet: exactly 10 blobs on the background, none on the image border, drawn heigh
 
 ## Credits and cost
 
-One Tripo run per set, about 50 credits in the Studio UI (reference estimate, API charge not checked). `/kiln props 2` runs two sets overlapped and doubles it. Codex model `gpt-6.1-terra`, effort `low`, measured 234 s per sheet (set3).
+One Tripo run per set, about 50 credits in the Studio UI (reference estimate, API charge not checked). `/kiln props 2` runs two sets overlapped and doubles it. Leave both CLI fields empty to inherit settings, or verify the pair against `codex debug models`. Check actual prices and authorized retries before submission.
 
 ## Measured (reference project, 2026-12-08)
 

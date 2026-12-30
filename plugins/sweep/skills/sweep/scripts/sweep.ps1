@@ -17,7 +17,7 @@
 #                    numbered list goes to ..\candidates.json. Options: -MinMB (default 50), -LargeMB (default 500),
 #                    -BudgetSec (default 900)
 #   -Remove <ids>    remove numbered candidates: "1,3,5-8" or "all" (all = duplicates and verified archives that do not
-#                    look like part of an installed program; big files and unverified ones only by number).
+#                    look like part of an installed program; big files and 7z/rar only by number).
 #                    -Except "3,7" takes numbers out of "all". Dry run unless -Delete.
 #   -EmptyBin <X>    empty the recycle bin of drive X (permanent). Dry run unless -Delete.
 #   -Drive <X>       limit the biggest-folders report and the recycle bin lines to drive X (the table rows stay as they are)
@@ -134,6 +134,8 @@ function Under([string]$p, [string]$base) {
 function Full-Path([string]$p) { try { [IO.Path]::GetFullPath($p).TrimEnd('\') } catch { $null } }
 
 function Measure-Dir([string]$Path, [double]$MinAgeHours, [string[]]$SkipUnder = @(), [int]$BudgetSec2 = 0) {
+    $SkipUnder = @($SkipUnder) + @($cfg.keep)
+    if (-not (Test-PlainPath $Path)) { return [pscustomobject]@{ Total = 0L; Old = 0L; Files = 0; Complete = $false } }
     $deadline = 0L
     if ($BudgetSec2 -gt 0) { $deadline = [DateTime]::UtcNow.AddSeconds($BudgetSec2).Ticks }
     $r = [FastWalk]::Measure($Path, $now.AddHours(-$MinAgeHours).Ticks, [string[]]$SkipUnder, $deadline)
@@ -143,22 +145,27 @@ function Measure-Dir([string]$Path, [double]$MinAgeHours, [string[]]$SkipUnder =
 function Clean-Dir([string]$Path, [double]$MinAgeHours, [string[]]$SkipUnder = @()) {
     $cut = $now.AddHours(-$MinAgeHours)
     $freed = 0L; $kept = 0
-    Get-ChildItem -LiteralPath $Path -Recurse -Force -File | ForEach-Object {
-        if ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) { return }
-        foreach ($s in $SkipUnder) { if (Under $_.FullName $s) { return } }
-        if ($_.LastWriteTime -ge $cut) { return }
-        $len = $_.Length
-        try { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction Stop; $freed += $len }
-        catch { $kept++ }
-    }
-    # empty folders older than the limit; non-empty or locked ones just stay
-    Get-ChildItem -LiteralPath $Path -Recurse -Force -Directory |
-        Sort-Object { $_.FullName.Length } -Descending | ForEach-Object {
-        if ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) { return }
-        foreach ($s in $SkipUnder) { if (Under $_.FullName $s) { return } }
-        if ($_.LastWriteTime -lt $cut -and -not (Get-ChildItem -LiteralPath $_.FullName -Force)) {
-            Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue
+    $pending = New-Object 'Collections.Generic.Stack[string]'
+    $pending.Push($Path)
+    $dirs = @()
+    while ($pending.Count) {
+        $dir = $pending.Pop()
+        if ((Is-Kept $dir) -or -not (Test-PlainPath $dir)) { continue }
+        if ($SkipUnder | Where-Object { Under $dir $_ }) { continue }
+        if ($dir -ne $Path) { $dirs += $dir }
+        foreach ($child in (Get-ChildItem -LiteralPath $dir -Force)) {
+            $name = $child.FullName
+            if ($child.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
+            if ((Is-Kept $name) -or ($SkipUnder | Where-Object { Under $name $_ })) { continue }
+            if ($child.PSIsContainer) { $pending.Push($name); continue }
+            if ($child.LastWriteTime -ge $cut -or -not (Test-PlainPath $name)) { continue }
+            $len = $child.Length
+            try { [IO.File]::Delete($name); $freed += $len }
+            catch { $kept++ }
         }
+    }
+    foreach ($dir in ($dirs | Sort-Object Length -Descending)) {
+        if ([IO.Directory]::GetLastWriteTime($dir) -lt $cut) { Remove-EmptyDir $dir }
     }
     [pscustomobject]@{ Freed = $freed; Kept = $kept }
 }
@@ -175,9 +182,13 @@ function Show-Free([string]$label) {
 # ---- config: places.json (accepted, ignored, keep, roots, tempPatterns) ----
 function As-List($x) { @($x | Where-Object { $_ }) }
 $cfg = [pscustomobject]@{ accepted = @(); ignored = @(); keep = @(); roots = @(); tempPatterns = @() }
-$cfgExisted = Test-Path -LiteralPath $cfgPath
+$cfgExisted = Test-Path -LiteralPath $cfgPath -ErrorAction Stop
 if ($cfgExisted) {
-    $j = Get-Content -LiteralPath $cfgPath -Raw | ConvertFrom-Json
+    $j = Get-Content -LiteralPath $cfgPath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+    if ($j -isnot [pscustomobject] -or ($j.PSObject.Properties['keep'] -and $j.keep -isnot [array])) { throw 'Invalid places.json. Check the keep list.' }
+    foreach ($k in $j.keep) {
+        if ($k -isnot [string] -or !$k -or (Full-Path $k) -ine $k) { throw 'Invalid keep path in places.json.' }
+    }
     if ($j) {
         $cfg = [pscustomobject]@{
             accepted = @(As-List $j.accepted); ignored = @(As-List $j.ignored); keep = @(As-List $j.keep)
@@ -185,8 +196,63 @@ if ($cfgExisted) {
         }
     }
 }
-function Save-Cfg { $cfg | ConvertTo-Json | Set-Content -LiteralPath $cfgPath -Encoding UTF8 }
+function Save-Cfg { $cfg | ConvertTo-Json | Set-Content -LiteralPath $cfgPath -Encoding UTF8 -ErrorAction Stop }
 function Is-Kept([string]$p) { foreach ($k in $cfg.keep) { if (Under $p $k) { return $true } }; $false }
+
+function Test-PlainPath([string]$Path) {
+    try {
+        $item = [IO.Path]::GetFullPath($Path)
+        while ($item) {
+            if ([IO.File]::GetAttributes($item) -band [IO.FileAttributes]::ReparsePoint) { return $false }
+            $item = [IO.Path]::GetDirectoryName($item)
+        }
+        return $true
+    } catch { return $false }
+}
+
+function Remove-EmptyDir([string]$dir) {
+    if ((Is-Kept $dir) -or -not (Test-PlainPath $dir)) { return }
+    try { [IO.Directory]::Delete($dir, $false) } catch { } # locked or no longer empty
+}
+
+function Test-ZipCopy([string]$Path) {
+    $ErrorActionPreference = 'Stop'
+    $zip = $sha = $stream = $null
+    try {
+        $base = [IO.Path]::GetFileNameWithoutExtension($Path)
+        if (!$base -or $base.EndsWith('.') -or $base.EndsWith(' ')) { return $false }
+        $folder = [IO.Path]::Combine([IO.Path]::GetDirectoryName($Path), $base)
+        if (!(Test-PlainPath $Path) -or !(Test-PlainPath $folder)) { return $false }
+        $zip = [IO.Compression.ZipFile]::OpenRead($Path)
+        $sha = [Security.Cryptography.SHA256]::Create()
+        $seen = @{}
+        foreach ($entry in $zip.Entries) {
+            $rel = $entry.FullName.Replace('/', '\')
+            if ($rel -match '(^|\\)(\.{1,2}|[^\\]*[. ])(\\|$)|^\\|\\\\|[:*?"<>|]') { return $false }
+            if ($rel.EndsWith('\')) {
+                if ($entry.Length) { return $false }
+                continue
+            }
+            if ($rel.StartsWith($base + '\', [StringComparison]::OrdinalIgnoreCase)) { $rel = $rel.Substring($base.Length + 1) }
+            $file = [IO.Path]::GetFullPath([IO.Path]::Combine($folder, $rel))
+            if (!(Under $file $folder) -or $seen.ContainsKey($file) -or !(Test-PlainPath $file)) { return $false }
+            $seen[$file] = $true
+            $stream = [IO.File]::OpenRead($file)
+            if ($stream.Length -ne $entry.Length) { return $false }
+            $expected = [BitConverter]::ToString($sha.ComputeHash($stream))
+            $stream.Dispose()
+            $stream = $entry.Open()
+            if ([BitConverter]::ToString($sha.ComputeHash($stream)) -ne $expected) { return $false }
+            $stream.Dispose()
+        }
+        return ($seen.Count -gt 0)
+    } catch { return $false }
+    finally {
+        if ($stream) { $stream.Dispose() }
+        if ($sha) { $sha.Dispose() }
+        if ($zip) { $zip.Dispose() }
+    }
+}
 
 if ($Accept.Count -or $Ignore.Count -or $Keep -or $Root) {
     $changed = $false
@@ -229,6 +295,9 @@ if ($EmptyBin) {
     $L = $EmptyBin.Trim().TrimEnd(':').ToUpper()
     if ($L.Length -ne 1 -or $fixedDrives -notcontains $L) { "REFUSED (not a fixed drive letter): $EmptyBin"; return }
     $bin = "$L`:\`$RECYCLE.BIN"
+    foreach ($k in $cfg.keep) {
+        if ((Under $bin $k) -or (Under $k $bin)) { 'REFUSED (keep list overlaps recycle bin)'; return }
+    }
     $bm = Measure-Dir $bin 0
     "Recycle bin of $L`: $(Fmt $bm.Total) in $($bm.Files) files"
     if (-not $Delete) { 'DRY RUN: nothing was changed. Run with -Delete after the user says yes (permanent).'; return }
@@ -368,27 +437,13 @@ if ($Find) {
         if ($ext -notin '.zip', '.7z', '.rar') { continue }
         if ([long]$f[1] -lt $minBytes -or $used.ContainsKey($path.ToLower()) -or (Is-Kept $path)) { continue }
         $folder = Join-Path (Split-Path $path -Parent) ([IO.Path]::GetFileNameWithoutExtension($path))
-        if (-not (Test-Path -LiteralPath $folder -PathType Container)) { continue }
-        $folderFiles = @(Get-ChildItem -LiteralPath $folder -Recurse -Force -File)
-        if ($folderFiles.Count -eq 0) { continue }
+        if (-not (Test-PlainPath $folder) -or -not (Test-Path -LiteralPath $folder -PathType Container)) { continue }
+        if (-not (Get-ChildItem -LiteralPath $folder -Force | Select-Object -First 1)) { continue }
         $evidence = 'folder with the same name exists; content not compared (7z/rar)'; $verified = $false
         if ($ext -eq '.zip') {
-            try {
-                $zip = [IO.Compression.ZipFile]::OpenRead($path)
-                $total = 0; $match = 0
-                foreach ($e in $zip.Entries) {
-                    if ($e.FullName.EndsWith('/')) { continue }
-                    $total++
-                    $rel = $e.FullName.Replace('/', '\')
-                    $stripped = if ($rel.Contains('\')) { $rel.Substring($rel.IndexOf('\') + 1) } else { $rel }
-                    foreach ($cand in @((Join-Path $folder $rel), (Join-Path (Split-Path $folder -Parent) $rel), (Join-Path $folder $stripped))) {
-                        if (Test-Path -LiteralPath $cand -PathType Leaf) { if ((Get-Item -LiteralPath $cand).Length -eq $e.Length) { $match++; break } }
-                    }
-                }
-                $zip.Dispose()
-                if ($total -gt 0 -and $match -eq $total) { $verified = $true; $evidence = "all $total files of the zip exist with the same size in $folder" }
-                else { $evidence = "only $match of $total zip files found in $folder" }
-            } catch { $evidence = 'zip could not be read; folder with the same name exists' }
+            $verified = Test-ZipCopy $path
+            if (!$verified) { "ZIP not verified, kept: $path"; $used[$path.ToLower()] = $true; continue }
+            $evidence = "every ZIP file matches SHA-256 inside $folder"
         }
         $warn = Is-InstalledLooking $path
         [void]$items.Add([pscustomobject]@{ Kind = 'ARCHIVE'; Path = $path; Size = [long]$f[1]; Mtime = [long]$f[2]
@@ -468,6 +523,7 @@ if ($Remove) {
         $why = $null
         if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { $why = 'file is gone' }
         elseif (Is-Kept $p) { $why = 'on the keep list' }
+        elseif (!(Test-PlainPath $p) -or (Full-Path $p) -ine $p) { $why = 'unsafe path' }
         else {
             $inRoot = $false; foreach ($rt in $cfg.roots) { if (Under $p $rt) { $inRoot = $true } }
             if (-not $inRoot) { $why = 'not inside a -Root folder' }
@@ -475,25 +531,31 @@ if ($Remove) {
                 $fi = Get-Item -LiteralPath $p -Force
                 if ($fi.Length -ne [long]$it.Size -or $fi.LastWriteTimeUtc.Ticks -ne [long]$it.Mtime) { $why = 'changed since the scan' }
                 elseif ($it.Kind -eq 'DUPLICATE') {
-                    if (-not (Test-Path -LiteralPath $it.KeeperPath -PathType Leaf)) { $why = 'the kept copy is gone' }
+                    if (!(Test-PlainPath $it.KeeperPath) -or $it.KeeperPath -ieq $p -or -not (Test-Path -LiteralPath $it.KeeperPath -PathType Leaf)) { $why = 'the kept copy is gone' }
                     else {
                         $ki = Get-Item -LiteralPath $it.KeeperPath -Force
                         if ($ki.Length -ne [long]$it.KeeperSize -or $ki.LastWriteTimeUtc.Ticks -ne [long]$it.KeeperMtime) { $why = 'the kept copy changed since the scan' }
+                        else {
+                            $hash = [Hasher]::Hash($p, $false)
+                            if (!$hash -or $hash -ne [Hasher]::Hash($it.KeeperPath, $false)) { $why = 'duplicate no longer verified' }
+                        }
                     }
                 }
                 elseif ($it.Kind -eq 'ARCHIVE' -and -not (Test-Path -LiteralPath $it.KeeperPath -PathType Container)) { $why = 'the extracted folder is gone' }
+                elseif ([IO.Path]::GetExtension($p) -ieq '.zip' -and !(Test-ZipCopy $p)) { $why = 'ZIP contents not verified' }
             }
         }
         if ($why) { "#$id : skipped ($why): $p"; continue }
         if ($Delete) {
             try {
-                Remove-Item -LiteralPath $p -Force -ErrorAction Stop
+                [IO.File]::Delete($p)
                 $freed += [long]$it.Size; $count++
                 "#$id : removed $(Fmt ([long]$it.Size))  $p"
                 # remove folders that are now empty, but never the -Root folder itself
                 $dir = Split-Path $p -Parent
                 while ($dir -and -not ($cfg.roots | Where-Object { $_.TrimEnd('\') -ieq $dir.TrimEnd('\') }) -and -not (Get-ChildItem -LiteralPath $dir -Force)) {
-                    Remove-Item -LiteralPath $dir -Force -ErrorAction SilentlyContinue
+                    Remove-EmptyDir $dir
+                    if ([IO.Directory]::Exists($dir)) { break }
                     $dir = Split-Path $dir -Parent
                 }
             } catch { "#$id : locked or denied, kept: $p" }
@@ -576,7 +638,7 @@ foreach ($r in $existing) {
         $fr = 0L; $kp = 0
         foreach ($pp in $paths) {
             $c = Clean-Dir $pp $r.Age $r.Skip; $fr += $c.Freed; $kp += $c.Kept
-            if ($r.RemoveRoot -and -not (Get-ChildItem -LiteralPath $pp -Force)) { Remove-Item -LiteralPath $pp -Force -ErrorAction SilentlyContinue }
+            if ($r.RemoveRoot) { Remove-EmptyDir $pp }
         }
         $action = "deleted, $kp locked/denied kept"
         $freed = Fmt $fr

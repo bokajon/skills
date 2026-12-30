@@ -36,7 +36,7 @@ ap.add_argument('--grid', required=True)
 ap.add_argument('--out-dir', required=True)
 ap.add_argument('--name', required=True)
 ap.add_argument('--heights', default='')
-ap.add_argument('--blender', default=os.environ.get('KILN_BLENDER', 'blender'), help='path of blender (4.2 or newer), default: env KILN_BLENDER, else blender on PATH')
+ap.add_argument('--blender', default=os.environ.get('KILN_BLENDER', 'blender'), help='path of blender (4.4 or newer), default: env KILN_BLENDER, else blender on PATH')
 ap.add_argument('--tris', type=int, default=6000)
 ap.add_argument('--tris-min', type=int, default=4000)
 ap.add_argument('--tris-max', type=int, default=8000)
@@ -63,7 +63,7 @@ def timed(label, fn):
 
 
 def blender(script, *args):
-    cmd = [a.blender, '-b', '--factory-startup', '-P', os.path.join(HERE, script), '--', *args]
+    cmd = [a.blender, '-b', '--factory-startup', '--python-exit-code', '1', '-P', os.path.join(HERE, script), '--', *args]
     p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
     if p.returncode != 0:
         sys.exit(f'{script} failed:\n{p.stdout[-2000:]}\n{p.stderr[-2000:]}')

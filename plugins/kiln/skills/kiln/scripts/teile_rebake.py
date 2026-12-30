@@ -1,6 +1,6 @@
 """Per-part texture rebake: give every part of a cut GLB its own tightly packed UV layout and its own texture.
 
-blender -b --factory-startup -P teile_rebake.py -- <in.glb> <new-out.glb> [--density 1.0] [--min 512] [--max 2048]
+blender -b --factory-startup --python-exit-code 1 -P teile_rebake.py -- <in.glb> <new-out.glb> [--density 1.0] [--min 512] [--max 2048]
         [--eff 0.7] [--margin 6] [--sharpen 0] [--quality 90]
 
 The source texture density (texels per model unit, measured per part) times --density sets how many texels a part

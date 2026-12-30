@@ -67,7 +67,7 @@ def main():
         if not blender:
             print('Blender not found: install Blender or set CHOP_BLENDER to the full path of the program')
             return 1
-        return subprocess.call([blender, '-b', '--factory-startup', '-P', os.path.join(HERE, BLENDER_COMMANDS[cmd]), '--'] + rest)
+        return subprocess.call([blender, '-b', '--factory-startup', '--python-exit-code', '1', '-P', os.path.join(HERE, BLENDER_COMMANDS[cmd]), '--'] + rest)
     print('Unknown command:', cmd)
     print(__doc__)
     return 2

@@ -1,6 +1,6 @@
 """Export a cut GLB for other tools: FBX (Unreal, Unity) and one STL per part (3D printing).
 
-blender -b --factory-startup -P export.py -- <model.glb> [--fbx <out.fbx>] [--stl <out-folder>] [--height-mm 120]
+blender -b --factory-startup --python-exit-code 1 -P export.py -- <model.glb> [--fbx <out.fbx>] [--stl <out-folder>] [--height-mm 120]
 
 --fbx   writes one FBX with the part hierarchy, pivots and the animation clips of the GLB (Unreal and Unity axes
         and scale settings, meshes with materials, textures embedded by path copy).

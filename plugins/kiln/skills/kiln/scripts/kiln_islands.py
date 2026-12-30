@@ -1,6 +1,6 @@
 """List the loose islands of a GLB (face count, bounding box) as JSON. Changes nothing.
 
-blender -b --factory-startup -P kiln_islands.py -- <source.glb> <islands.json>
+blender -b --factory-startup --python-exit-code 1 -P kiln_islands.py -- <source.glb> <islands.json>
 
 Axes are the ones every cut script uses (glTF +Y up becomes Blender +Z up). All mesh objects are merged first.
 """

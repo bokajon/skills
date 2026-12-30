@@ -1,9 +1,9 @@
 <#
 Run Codex CLI once to paint one image from a prompt file. Finds codex.exe itself.
   powershell -NoProfile -ExecutionPolicy Bypass -File codex_run.ps1 -Prompt <prompt.md> -OutDir <folder> -Expect <png path> `
-     [-Model gpt-6.1-terra] [-Effort low] [-Style a.webp,b.webp] [-TimeoutSec 900] [-NoWait]
+     [-Model <slug> -Effort <level>] [-CheckOnly] [-Style a.webp,b.webp] [-TimeoutSec 900] [-NoWait]
 Foreground by default: returns when the PNG exists and the process ended (exit 0), or exit 2 = process ended
-without the PNG, 3 = the PNG already exists (nothing is overwritten), 4 = timeout, 5 = no codex found.
+without the PNG, 3 = the PNG already exists (nothing is overwritten), 4 = timeout, 5 = no codex found. Exit 6 = unsupported or unverified model/effort.
 -NoWait starts the process and returns at once (prints PID and log paths); poll with
   Test-Path <png> and Get-Process -Id <pid>.
 Search order: codex on PATH, npm global, Store app (copy of codex.exe plus its four helper exes next to each
@@ -13,8 +13,9 @@ param(
   [Parameter(Mandatory)][string]$Prompt,
   [Parameter(Mandatory)][string]$OutDir,
   [Parameter(Mandatory)][string]$Expect,
-  [string]$Model = 'gpt-6.1-terra',
-  [string]$Effort = 'low',
+  [string]$Model = '',
+  [string]$Effort = '',
+  [switch]$CheckOnly,
   [string[]]$Style = @(),
   [int]$TimeoutSec = 900,
   [switch]$NoWait,
@@ -48,8 +49,23 @@ function Find-Codex {
 $exe = Find-Codex
 if (-not $exe) { Write-Output 'NO-CODEX'; exit 5 }
 
-$a = @('exec','-m',$Model,'-c',"model_reasoning_effort=`"$Effort`"",'-s','workspace-write','-C',$OutDir)
-foreach ($s in $Style) { $a += @('-i',$s) }
+$a = @('exec')
+if ($Model -or $Effort) {
+  if (!$Model -or !$Effort) { Write-Output 'Specify both Model and Effort or neither.'; exit 6 }
+  try {
+    $raw = & $exe debug models | Out-String
+    if ($LASTEXITCODE) { throw 'model catalog unavailable' }
+    $catalog = $raw | ConvertFrom-Json
+    $matchesFound = @($catalog.models | Where-Object { $_.slug -ceq $Model -and $_.visibility -eq 'list' })
+    if ($matchesFound.Count -ne 1 -or $matchesFound[0].supported_reasoning_levels.effort -cnotcontains $Effort) {
+      throw 'unsupported model or effort'
+    }
+  } catch { Write-Output "Cannot verify Codex settings: $_"; exit 6 }
+  $a += @('-m',$Model,'-c',"model_reasoning_effort='$Effort'")
+}
+if ($CheckOnly) { Write-Output 'OK configuration (no generation)'; exit 0 }
+$a += @('-s','workspace-write','-C',('"{0}"' -f $OutDir))
+foreach ($s in $Style) { $a += @('-i',('"{0}"' -f $s)) }
 $a += @('--skip-git-repo-check','-')
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $log = Join-Path $OutDir "codex-run-$stamp.log"; $err = Join-Path $OutDir "codex-run-$stamp.err"
@@ -62,5 +78,5 @@ while (-not $p.HasExited) {
   Start-Sleep -Seconds 3
 }
 $sec = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
-if (Test-Path -LiteralPath $Expect) { Write-Output "OK $Expect in $sec s (codex exit $($p.ExitCode))"; exit 0 }
-Write-Output "NO-PNG after $sec s (codex exit $($p.ExitCode)), see $log and $err"; exit 2
+if ($p.ExitCode -eq 0 -and (Test-Path -LiteralPath $Expect)) { Write-Output "OK $Expect in $sec s (codex exit $($p.ExitCode))"; exit 0 }
+Write-Output "CHECK-OUTPUT after $sec s (codex exit $($p.ExitCode)), see $log and $err"; exit 2

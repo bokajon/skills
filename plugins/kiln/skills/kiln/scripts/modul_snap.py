@@ -1,6 +1,6 @@
 """Snap building modules to the fixed grid: size, pivot, edges. Reports what Tripo missed as numbers.
 
-blender -b --factory-startup -P modul_snap.py -- <modules.glb> <out.glb> <report.json> [raster=tools/kiln/modul_raster.json]
+blender -b --factory-startup --python-exit-code 1 -P modul_snap.py -- <modules.glb> <out.glb> <report.json> [raster=tools/kiln/modul_raster.json]
 
 Each mesh object of the input is one module, named like a key of modul_raster.json (wall, corner, roof, ...;
 a numeric or text suffix after '.' or '_v' is ignored). Per module: the bounding box is scaled per axis to the

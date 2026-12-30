@@ -33,9 +33,10 @@ LEADING_REMINDERS = re.compile(r'\A\s*(?:<system-reminder>.*?</system-reminder>\
 IDEA_WORDS = re.compile(r"\b(merk\w*|sp[äa]ter|ideen?|idea|aufschreib\w*|notier\w*|festhalt\w*|nicht vergessen|"
                         r"remember|later|write (it )?down|note (it )?down|don.?t forget|todo)\b", re.I)
 # obvious secrets are replaced before anything is stored; this is a safety net, not a guarantee
+PRIVATE_BLOCK = re.compile(r"-----BEGIN ([A-Z0-9 -]*PRIVATE KEY)-----.*?(?:-----END \1-----|\Z)", re.S | re.I)
 SECRETS = re.compile(r"(sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|"
                      r"xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,}|eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}|"
-                     r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?i:bearer)\s+[A-Za-z0-9._~+/-]{20,}|"
+                     r"(?i:bearer)\s+[A-Za-z0-9._~+/-]{20,}|"
                      r"(?i:(?:password|passwort|passwd|secret|api[_-]?key|token)\s*[:=]\s*)\S{6,})")
 
 
@@ -184,8 +185,9 @@ def cmd_collect(a):
                     sid = e.get('sessionId') if isinstance(e.get('sessionId'), str) else os.path.basename(f)[:-6]
                     if sid in x_sessions:
                         continue
+                    t, blocks = PRIVATE_BLOCK.subn('[REDACTED]', t)
                     t, k = SECRETS.subn('[REDACTED]', t)
-                    n['secrets'] += k
+                    n['secrets'] += k + blocks
                     seen.add(uid)
                     cwd = e.get('cwd') if isinstance(e.get('cwd'), str) else ''
                     batch.append(json.dumps({'id': uid, 'ts': ts, 'session': sid, 'project': proj, 'cwd': cwd, 'text': t}, ensure_ascii=False))
@@ -310,21 +312,23 @@ def cmd_ideas(a):
 
 
 def cmd_forget(a):
-    if not (a.id or a.session or a.project):
-        sys.exit('give --id, --session or --project')
+    selectors = [v for v in (a.id, a.session, a.project) if v is not None]
+    if len(selectors) != 1 or not selectors[0].strip() or len(selectors[0].splitlines()) != 1 or selectors[0] != selectors[0].strip():
+        sys.exit('give exactly one nonempty --id, --session or --project')
     private_dir(a.store)
     mp, fp, xp = paths(a.store)
     with Lock(a.store):
         ms = load(a.store)
         def hit(m):
-            return (a.id and m['id'].startswith(a.id)) or (a.session and m['session'] == a.session) or \
+            return (a.id and m['id'] == a.id) or (a.session and m['session'] == a.session) or \
                    (a.project and a.project.lower() in (m['project'] + ' ' + m['cwd']).lower())
         gone = [m for m in ms if hit(m)]
+        if a.id and len(gone) != 1:
+            sys.exit('give a unique full message ID')
         keep = [m for m in ms if not hit(m)]
         with open(mp + '.tmp', 'w', encoding='utf-8') as fh:
             for m in keep:
                 fh.write(json.dumps(m, ensure_ascii=False) + '\n')
-        os.replace(mp + '.tmp', mp)
         with open(xp, 'a', encoding='utf-8') as fh:  # so collect does not bring them back while the log exists
             for m in gone:
                 fh.write('id:' + m['id'] + '\n')
@@ -333,6 +337,7 @@ def cmd_forget(a):
             if a.project:
                 for proj in {m['project'] for m in gone}:
                     fh.write('project:' + proj + '\n')
+        os.replace(mp + '.tmp', mp)
     print(f'removed {len(gone)} messages, {len(keep)} left')
 
 

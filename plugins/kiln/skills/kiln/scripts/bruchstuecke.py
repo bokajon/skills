@@ -1,6 +1,6 @@
 """Break a closed wall or plank module into 5-15 fragments (Voronoi cells), cut faces in one plain color.
 
-blender -b --factory-startup -P bruchstuecke.py -- <in.glb | --demo> <out.glb> [count=9] [seed=1] [--cap-colour r,g,b]
+blender -b --factory-startup --python-exit-code 1 -P bruchstuecke.py -- <in.glb | --demo> <out.glb> [count=9] [seed=1] [--cap-colour r,g,b]
 
 Seeds are random points inside the bounds, biased toward one impact point (denser seeds near it, so a hit
 makes small chips there and big slabs farther away). Each fragment = the mesh cut by the bisector planes to

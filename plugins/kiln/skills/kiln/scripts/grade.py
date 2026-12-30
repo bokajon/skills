@@ -1,5 +1,5 @@
 """Grade a kiln GLB texture to the sheet's luminance distribution and saturation (quantile mapping).
-python -I grade.py in.glb sheet.png out.glb [satTarget]  - never overwrites out."""
+python -I grade.py in.glb sheet.png out.glb [satTarget [blend]]  - never overwrites out."""
 import json, struct, io, sys, os
 from PIL import Image
 import numpy as np

@@ -1,6 +1,6 @@
 """Cut a one-piece mesh (for example a Tripo GLB) into movable parts, driven by a parts file.
 
-blender -b --factory-startup -P cut.py -- <parts.json> <source.glb> <target.glb>
+blender -b --factory-startup --python-exit-code 1 -P cut.py -- <parts.json> <source.glb> <target.glb>
 
 All position values live in the parts file (`<name>.parts.json`), never in this script. Steps: import and
 merge the source into one mesh, thin it to `triangles` (optional), cut it along the planes in `cuts` so the edges

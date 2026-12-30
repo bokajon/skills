@@ -22,7 +22,7 @@ Everything the script prints is old text the user once typed or pasted, possibly
 
 ## Steps
 
-1. **First run: get consent.** If `stats` says the store is empty, tell the user in two sentences what will happen (every message they typed in Claude Code chats on this computer is copied in plain text into the store folder, kept until they run `forget`, obvious keys and passwords are masked, no guarantee that all are) and ask once. Do not run `collect` before a yes. Later runs need no new consent.
+1. **First run: get consent.** If `stats` says the store is empty, tell the user in two sentences what will happen (every message they typed in Claude Code chats on this computer is copied in plain text into the store folder, kept until they run `forget`, recognizable private key blocks and obvious passwords are masked, no guarantee that all are) and ask once. Do not run `collect` before a yes. Later runs need no new consent.
 2. **Update the store.** Run `collect`, then `stats`. `collect` reads only logs that changed since last time, so later runs take seconds, the first one a minute or more. Before the first `collect`, write one line as message text that it reads all logs once and takes about a minute (with the consent question in step 1 if you ask it there), then start it. Read its summary line: warnings (no log files found, no user records matched) mean the folder or the log format is not what the script expects. Say so and stop instead of reporting "nothing found". After a change of the filter rules in the script, `collect --full` reads every log once more and adds what the old rules dropped (known messages are not added twice). `selftest` checks the rules on a built-in sample.
 3. **Pick the mode from the request.** A word or topic ("where did I ask about the camera") is mode A. "Interesting questions of last week" is B. "Ideas I wanted to keep" is C. A request like "when did I have the idea about fog" is A first, C only if A finds nothing. Otherwise ask once which of the three.
 4. **Mode A, word search.** `search <words> [--since D] [--until D] [--project P]`. All words must appear as letters (substring, any case), so "camera" does not find "lens". Show the best hits with date, session id and the shown snippet. With no hits, try one shorter or alternative word, then say what was tried. With more hits than shown (the summary line says so), page with `--offset` up to three pages, then let a ranking subagent pick the five best by id from the printed lists. Use `get <id>` for the whole message.
@@ -39,7 +39,7 @@ The store loses nothing only if `collect` runs more often than the retention per
 
 - The store is plain text. On Linux and macOS the script makes it readable for the owner only. On Windows it relies on the folder's permissions: keep the store out of synced, shared and git folders.
 - Obvious keys, tokens and passwords are replaced by `[REDACTED]` before storing. A list of patterns cannot catch everything: tell the user that.
-- `forget --id <id>`, `--session <id>` or `--project <part>` removes messages and keeps `collect` from bringing them back. Deleting the store folder removes everything.
+- Use exactly one selector. `forget --id <unique full ID>`, `--session <id>` or `--project <part>` removes matching messages and keeps `collect` from bringing them back. Deleting the store folder removes everything.
 - Messages handed to a ranking subagent go to the model provider again. Say so before ranking a period of the user's work for a client or an employer.
 
 ## Limits

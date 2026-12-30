@@ -1,6 +1,6 @@
 """Game version of ONE asset (kind `one`): scale to the catalog height, pivot bottom-center, thin, keep the big texture.
 
-blender -b --factory-startup -P one_thin.py -- <raw.glb> <new-target.glb> <height_m> <triangles> [--tex 4096] [--length <m>] [--report <json>] [--quality 92]
+blender -b --factory-startup --python-exit-code 1 -P one_thin.py -- <raw.glb> <new-target.glb> <height_m> <triangles> [--tex 4096] [--length <m>] [--report <json>] [--quality 92]
 
 Imports the raw Tripo GLB, joins its meshes, welds vertices (glTF import splits them at UV seams), scales uniformly so the
 height (Z) equals height_m, moves the origin to bottom-center, thins with one Decimate (collapse) to <triangles>, scales

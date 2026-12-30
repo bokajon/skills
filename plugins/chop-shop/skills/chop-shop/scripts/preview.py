@@ -1,6 +1,6 @@
 """Color-coded preview of a GLB: every part gets its own color, plus an exploded view.
 
-blender -b --factory-startup -P preview.py -- <model.glb> <folder> [spread] [clip] [frames]
+blender -b --factory-startup --python-exit-code 1 -P preview.py -- <model.glb> <folder> [spread] [clip] [frames]
 
 Writes one PNG per view into <folder> (absolute path, created, must be empty) and `parts.json` with the name,
 color and parent of every part. `sheet.py` turns that into preview sheets with a legend.
@@ -16,6 +16,8 @@ import os
 import sys
 
 import bpy
+if bpy.app.version < (4, 4, 0):
+    raise RuntimeError("Blender 4.4 or newer is required for action slots")
 from mathutils import Matrix, Vector
 
 args = sys.argv[sys.argv.index('--') + 1:]

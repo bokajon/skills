@@ -585,8 +585,8 @@ def cmd_draft(args):
         if not d["parts"]:
             raise JotError("the dictation is empty. Add text or discard it.", 7)
         book = Book(cfg, d["diary"], d["project"], d["new"])
-        f.unlink()
         append_entry(book, args.kind, args.mood, args.title, "\n\n".join(d["parts"]))
+        f.unlink()
 
 
 def cmd_list(args):

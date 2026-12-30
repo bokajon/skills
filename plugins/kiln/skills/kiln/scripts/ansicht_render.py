@@ -1,6 +1,6 @@
 """Textured turntable stills of a whole GLB (workbench, flat texture color): one PNG per angle.
 
-blender -b --factory-startup -P ansicht_render.py -- <glb> <out-prefix> [angles=0,45,90,180] [size=1200]
+blender -b --factory-startup --python-exit-code 1 -P ansicht_render.py -- <glb> <out-prefix> [angles=0,45,90,180] [size=1200]
 
 Angle 0 = looking from -Y at the model (Blender axes after glTF import, Z up), then turning about Z. Writes
 <out-prefix>_a<angle>.png; an existing file is refused. Same camera for every file of one comparison.

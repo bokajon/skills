@@ -1,6 +1,6 @@
 """Thin every mesh part of a cut GLB on its own and shrink its textures (game version of a cut).
 
-blender -b --factory-startup -P teile_ausduennen.py -- <cut.glb> <new-target.glb> <default-triangles> [name=triangles ...] [--tex 2048]
+blender -b --factory-startup --python-exit-code 1 -P teile_ausduennen.py -- <cut.glb> <new-target.glb> <default-triangles> [name=triangles ...] [--tex 2048]
 
 Each mesh object gets its own Decimate (collapse) modifier, so parts never merge. Node names, parents,
 origins (pivots), UVs and the glTF extras (role) stay. Images larger than --tex (default 2048) are scaled

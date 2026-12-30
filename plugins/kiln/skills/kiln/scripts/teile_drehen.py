@@ -1,6 +1,6 @@
 """Blender script: turn a GLB about the world Z axis and export it as a new GLB (never overwrites).
 
-blender -b --factory-startup -P teile_drehen.py -- <in.glb> <out.glb> <degrees>
+blender -b --factory-startup --python-exit-code 1 -P teile_drehen.py -- <in.glb> <out.glb> <degrees>
 Used by kiln_cut.py when Tripo laid a sheet of assets a few degrees off the axes.
 """
 import math

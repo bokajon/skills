@@ -37,7 +37,7 @@ Read `strays` parts 1 and 2. Repos: every folder you name (your projects folder 
 
 ## Step 2: attic
 
-Read `attic` in full (it is short). It reads no events and shortens the reading list for step 3.
+Read `attic` in full. Apply its live checks including pins, current chat and ancestors, handoff confirmation, open work and worktree state. Carry these exclusions through all archive steps.
 
 ## Step 3: tidy-sessions
 
@@ -45,7 +45,7 @@ Read `tidy-sessions` steps 0 to 4a, including its idle rule and chains as one un
 
 ## Step 4: tidy-worktrees
 
-Read `tidy-worktrees` steps 1 to 5, once per repo from step 1, and only for worktrees whose session is archived or that have none. A dev server that blocks a worktree: stop it only when its branch has landed, otherwise report it.
+Read `tidy-worktrees` steps 1 to 5, once per repo from step 1, and only for worktrees whose session is archived or that have none. A dev server that blocks a worktree: stop it only when its branch has landed and you still own the process you started, otherwise report it.
 
 ## Step 5: app storage (optional, own approval)
 
@@ -71,7 +71,7 @@ This session itself is sealed last, with the final report after step 10, and onl
 
 ## Step 10: attic again
 
-Run `attic` once more, so the parents freed by step 9 and the sealed leaves are archived in this run. One exception to its step 2: a session this run sealed in step 9 is a candidate without the 20-minute wait, because step 9 has just checked that nothing runs or waits there. A running session still stays. Every other session keeps the 20-minute rule, and so does `/attic` on its own. Own earlier parts: the sessions of this run's own series (an earlier crew part that started this one, found through the session's started-by link or a title ending in "part N") are settled by hand-off, so archive them here, except this session. Check their endings for an open question first. In show-only mode, list "would archive" and change nothing. If step 9 sealed nothing and step 2 kept no parent, skip it with one line in the report.
+Run `attic` again after sealing, with the same checks and waiting period as step 2. Earlier parts and newly sealed sessions get no exemption. Recheck descendants, pins, worktrees and handoffs immediately before each archive. In show-only mode only preview. Skip this pass if step 9 sealed nothing and step 2 kept no parent.
 
 ## Report
 

@@ -17,8 +17,7 @@
 #   RetryCheckCommand      run once if the check fails, to tell a flaky red from a real one (for example the same check with one test worker).
 #   MainInstallCommand     run in the main checkout after OK when package-lock.json changed. Auto: npm install --no-save. "none" skips it.
 #                          It runs package scripts there, so read the config of a repository you do not know before the first run.
-#   DevServerPattern       text in the command line of node processes to stop after OK, only those started inside the branch's own
-#                          worktree (for example vite). Empty: stop nothing.
+#   DevServerPattern       deprecated and ignored. Only the server launcher can establish process ownership.
 # Commands are PowerShell, run from the temporary worktree, and must exit 0 on success.
 # When the merge changes package-lock.json and vite.config.* exists in the main checkout, that file is touched so a running Vite restarts.
 # Plain ASCII on purpose: Windows PowerShell 5.1 reads .ps1 files without a UTF-8 BOM as ANSI.
@@ -250,38 +249,8 @@ function Get-Lock {
 }
 Get-Lock
 
-# Optional: after OK the branch's own dev servers are useless and can hold a lot of memory, so stop node processes whose command
-# line contains the pattern and that run from inside that worktree. Never the main checkout, never anything outside.
-# Runs after the OK line, so a failure here is only a note.
-$ownWorktree = (git rev-parse --show-toplevel).Trim() -replace '/', '\'
-function Stop-WorktreeDevServers {
-  if (-not $DevServerPattern) { return }
-  try {
-    $root = $ownWorktree.TrimEnd('\')
-    if ($root -ieq $main.Replace('/', '\').TrimEnd('\')) { Write-Host 'Dev servers: this is the main checkout, none stopped.'; return }
-    $prefix = $root + '\'
-    $stopped = @()
-    # Never stop a process this script itself runs under (for example an npm or node parent that started it).
-    $ancestors = @()
-    $current = $PID
-    for ($depth = 0; $depth -lt 10 -and $current; $depth++) {
-      $ancestors += $current
-      $parent = Get-CimInstance Win32_Process -Filter "ProcessId = $current" -ErrorAction SilentlyContinue
-      $current = if ($parent) { [int]$parent.ParentProcessId } else { 0 }
-    }
-    foreach ($p in (Get-CimInstance Win32_Process -Filter "Name = 'node.exe'")) {
-      if ($ancestors -contains [int]$p.ProcessId) { continue }
-      $cmd = [string]$p.CommandLine
-      if ($cmd.IndexOf($DevServerPattern, [StringComparison]::OrdinalIgnoreCase) -lt 0) { continue }
-      $cmdNorm = $cmd.Replace('/', '\')
-      if ($cmdNorm.IndexOf($prefix, [StringComparison]::OrdinalIgnoreCase) -lt 0) { continue }
-      try { Stop-Process -Id $p.ProcessId -Force -ErrorAction Stop; $stopped += $p.ProcessId } catch { }
-    }
-    if ($stopped.Count -gt 0) { Write-Host ("Dev servers: stopped PIDs " + ($stopped -join ', ') + " from $root") }
-    else { Write-Host 'Dev servers: no dev servers from this worktree' }
-  } catch {
-    Write-Host "Dev servers: could not check ($($_.Exception.Message))"
-  }
+if ($DevServerPattern) {
+  Write-Warning 'DevServerPattern is deprecated and ignored. Stop servers through their original launcher.'
 }
 
 $tmp = Join-Path $env:TEMP ("integrate-" + [guid]::NewGuid())
@@ -360,7 +329,6 @@ try {
       }
     }
     Write-Host "OK: $branch is in $Target at $($tested.Substring(0,7)), $($changed.Count) files. The main checkout's own changes were left as they were.$packages"
-    Stop-WorktreeDevServers
     exit 0
   }
   Fail "$Target kept moving during five attempts. Run again."

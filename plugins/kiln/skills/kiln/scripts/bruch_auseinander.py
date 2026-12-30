@@ -1,6 +1,6 @@
 """Push the fragments of a bruchstuecke.py result apart for a picture: frag nodes move away from the common center.
 
-blender -b --factory-startup -P bruch_auseinander.py -- <in.glb> <out.glb> [factor=0.5]
+blender -b --factory-startup --python-exit-code 1 -P bruch_auseinander.py -- <in.glb> <out.glb> [factor=0.5]
 """
 import os, sys
 

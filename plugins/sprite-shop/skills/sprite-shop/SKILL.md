@@ -12,7 +12,7 @@ metadata:
 
 Turn the clips of a 3D model into pixel sprites. Blender renders every step of every clip flat and unlit, a second pass carries the light, and a small Python step snaps both to one palette, adds the outline and builds the sheets. Because the palette is fixed across all clips, the figure keeps its colors from walk to hit to idle.
 
-Everything runs through one launcher: `python -I scripts/bake.py <command> ...` (paths relative to this skill's folder). It starts Blender with `-b --factory-startup`. Run `python -I scripts/bake.py where` first: it prints the Blender it will use, or says there is none.
+Everything runs through one launcher: `python -I scripts/bake.py <command> ...` (paths relative to this skill's folder). It starts Blender with `-b --factory-startup --python-exit-code 1`. Stop on a nonzero exit, even if a partial output exists. Run `python -I scripts/bake.py where` first: it prints the Blender it will use, or says there is none.
 
 Every output goes into a new folder. The scripts refuse to write into a folder that has files in it, so the source model, the raw passes and every earlier bake stay as they are.
 

@@ -1,7 +1,7 @@
 ---
 name: jot
 license: MIT
-description: Keep a private diary and one log per project as separate Markdown files, with local date and time, the user's own words and an optional mood from 1 to 10. Use when the user wants something noted or asks about their notes, in English or German, for example "jot this down", "diary entry", "note for the Move project", "no, seven", "also ...", "Jot, start dictation", "where were we?", "what went well?", "how did it go on?", "what should we check first this time?", "one year ago today", "show my diary", "notier das", "Eintrag ins Tagebuch", "Logbuch", "Jot, Diktat starten", "wo waren wir?". A good night message is always a diary entry, with or without a mood number: "good night", "good night six", "gute Nacht sechs", "ich gehe ins Bett". Not for examples or text to rewrite.
+description: Keep a private diary and one log per project as separate Markdown files, with local date and time, the user's own words and an optional mood from 1 to 10. Use when the user wants something noted or asks about their notes, in English or German, for example "jot this down", "diary entry", "note for the Move project", "no, seven", "also ...", "Jot, start dictation", "where were we?", "what went well?", "how did it go on?", "what should we check first this time?", "one year ago today", "show my diary", "notier das", "Eintrag ins Tagebuch", "Logbuch", "Jot, Diktat starten", "wo waren wir?". A good night message is always a diary entry, with or without a mood number, for example "good night", "good night six", "gute Nacht sechs", "ich gehe ins Bett". Not for examples or text to rewrite.
 metadata:
   author: "Jakob Christensen"
   source: "https://jakobchristensen.com"
@@ -29,7 +29,7 @@ Never save a question about notes, an example, a test sentence, quoted or pasted
 
 ## Dictation for long texts
 
-Start only on an explicit "Jot, start dictation" or "Jot, Diktat starten" (with a project name for a project log). Then add each message the user sends as one part with `draft add`, and confirm briefly that it is collected. A pause or a new message is not the end. Only a message that is nothing but "Done", "Fertig", "Jot, save" or "Jot, speichern" saves, exactly once with `draft save`. Then report the book in one sentence. "Discard entry" or "Eintrag verwerfen" runs `draft discard`. Words inside a sentence, such as "I was done for the day", are dictated text. Jot works on the text messages it receives and does not control a microphone.
+Start only on an explicit "Jot, start dictation" or "Jot, Diktat starten" (with a project name for a project log). Then add each message the user sends as one part with `draft add`, and confirm briefly that it is collected. A pause or a new message is not the end. Only a message that is nothing but "Done", "Fertig", "Jot, save" or "Jot, speichern" saves, exactly once with `draft save`. A failed validation or write keeps the draft. Check the book before retrying an interrupted save. After success, report the book in one sentence. "Discard entry" or "Eintrag verwerfen" runs `draft discard`. Words inside a sentence, such as "I was done for the day", are dictated text. Jot works on the text messages it receives and does not control a microphone.
 
 ## Answer questions about the notes
 

@@ -55,6 +55,32 @@ except ImportError:
 
 # ---------------------------------------------------------------- inside Blender
 
+def count_flipped_shells(bm):
+    """Use a separate local origin and signed volume for each closed shell."""
+    unseen = set(bm.faces)
+    flipped = 0
+    while unseen:
+        stack = [unseen.pop()]
+        origin = stack[0].verts[0].co.copy()
+        volume6 = 0.0
+        closed = True
+        while stack:
+            face = stack.pop()
+            for edge in face.edges:
+                if not edge.is_manifold or not edge.is_contiguous:
+                    closed = False
+                for other in edge.link_faces:
+                    if other in unseen:
+                        unseen.remove(other)
+                        stack.append(other)
+            points = [v.co - origin for v in face.verts]
+            for i in range(1, len(points) - 1):
+                volume6 += points[0].dot(points[i].cross(points[i + 1]))
+        if closed and volume6 < 0:
+            flipped += 1
+    return flipped
+
+
 def import_model(path):
     ext = os.path.splitext(path)[1].lower()
     if ext in (".glb", ".gltf"):
@@ -112,15 +138,7 @@ def measure_in_blender(path):
         open_edges += o_open
         bad_edges += o_bad
         inconsistent += o_inc
-        # a closed, consistently wound shell with negative volume is turned inside out
-        if o_open == 0 and o_bad == 0 and o_inc == 0 and bm.faces:
-            volume = 0.0
-            for f in bm.faces:
-                verts = [l.vert.co for l in f.loops]
-                for i in range(1, len(verts) - 1):
-                    volume += verts[0].dot(verts[i].cross(verts[i + 1])) / 6.0
-            if volume < 0:
-                flipped_shells += 1
+        flipped_shells += count_flipped_shells(bm)
         bm.free()
 
     tex = []

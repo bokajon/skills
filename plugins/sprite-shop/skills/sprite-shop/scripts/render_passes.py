@@ -1,6 +1,6 @@
 """Renders the clips of a 3D model as raw passes for pixel art (Blender, headless).
 
-blender -b --factory-startup -P render_passes.py -- <model.glb|fbx> <folder> [options]
+blender -b --factory-startup --python-exit-code 1 -P render_passes.py -- <model.glb|fbx> <folder> [options]
 
 Writes into <folder> (absolute path, created, must be empty):
   <clip>/<clip>_NN_colour.png   flat colors, no lighting, no anti-aliasing, SS times the cell size

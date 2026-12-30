@@ -1,7 +1,7 @@
 ---
 name: morning-paper
 license: MIT
-description: One read-only overview of where your own work stands (not a news digest), for coming back after a break - coding sessions waiting for you, open items in the TODO lists of all your projects, unpushed or uncommitted git work, scheduled tasks and usage, in one report. Use with $morning-paper in Codex or /morning-paper in Claude Code, with /morning-paper news N (N = hours, for example news 3, news 10, news 24) for the same report plus the important things that happened in the last N hours, with /morning-paper crash [N] (N = hours, default 6) to list the sessions a crash interrupted mid-work, with their git state, and resume them only after the user chooses, or when the user asks what is pending or open across projects ("what's pending", "where was I", "what's waiting on me", "catch me up after my break"). Changes nothing, except that crash mode sends a resume line to sessions the user picked. Not for cleaning up or archiving, not for answering the waiting questions, and not for checking whether one single task is finished.
+description: Read-only overview of your own work across projects after a break. Use $morning-paper in Codex or /morning-paper in Claude Code for waiting sessions, TODOs, uncommitted and unpushed Git work, scheduled tasks and usage. Also use for "what's pending", "where was I", "what's waiting on me" or "catch me up after my break". Add news N for important changes in the last N hours or crash [N] for interrupted sessions and their Git state (default 6 hours). Only resume sessions the user chooses in crash mode. Not for external news, cleanup, archiving, answering pending questions or checking a single task.
 compatibility: "Windows with git and PowerShell. Chat reports and news use the native tools in Codex Desktop or Claude Code Desktop. Crash detection and resume depend on the chat status and tools each app exposes. Without chat tools, the report still covers lists and git."
 metadata:
   author: "Jakob Christensen"
@@ -72,7 +72,7 @@ pwsh -NoProfile -File "<skill folder>/scripts/scan.ps1"
 
 Where `pwsh` is missing, use `powershell -NoProfile -File` with the same path. Only when the execution policy blocks it, add `-ExecutionPolicy Bypass`, and only if the user agrees to that flag. Without that yes, or when the script fails for any other reason or ends without `Repos checked:`, do not retry or rebuild the scan by hand: report "Lists and git: not checked" with the reason and go to step 3. Add `-Max 20` when the user wants more entries per list. A list with checkboxes is counted by its unchecked `- [ ]` lines. A list without any checkbox is counted by its list lines. Such list lines can include done or parked notes and are cut at 200 characters, so pick the entries that read as still open and open the file when the printed lines do not settle it.
 
-The script passes `safe.directory=*` only to its individual read-only Git commands, so Windows ownership checks do not hide repository state. It never changes the global Git configuration.
+Respect Git ownership checks. Report inaccessible repositories as unchecked. Never override Git trust settings or treat a failed command as a clean result.
 
 **News mode:** add `-NewsHours N` to the same command. The output then also holds a block "News: commits of the last N hours" per repository (all local branches, merges left out, at most 40 each) before `Repos checked:`.
 

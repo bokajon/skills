@@ -76,16 +76,26 @@ def word_pattern(word):
 
 
 def show_link(raw):
-    """A link without query string and credentials, with a note for each part dropped."""
+    """Keep the origin only. Even short paths can carry access tokens."""
     url = raw.rstrip(".,;:!?*]")
-    parts = urlsplit(url)
+    try:
+        parts = urlsplit(url)
+        _ = parts.port
+    except ValueError:
+        return "(invalid link omitted)"
     netloc, notes = parts.netloc, ""
     if "@" in netloc:
         netloc = netloc.rpartition("@")[2]
         notes += " (credentials omitted)"
+    if not netloc or "\\" in netloc or "%" in netloc or any(PATTERNS[k].search(netloc) for k in MASKED):
+        return "(host omitted)"
+    if parts.path not in ("", "/"):
+        notes += " (path omitted)"
+    if parts.fragment:
+        notes += " (fragment omitted)"
     if parts.query:
         notes += " (query omitted)"
-    return urlunsplit((parts.scheme, netloc, parts.path, "", parts.fragment)) + notes
+    return urlunsplit((parts.scheme, netloc, "/" if parts.path == "/" else "", "", "")) + notes
 
 
 def parse_frontmatter(text):

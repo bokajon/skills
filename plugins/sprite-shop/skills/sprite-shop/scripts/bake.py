@@ -56,7 +56,7 @@ def run_blender(args):
     if not blender:
         print(NO_BLENDER)
         return 1
-    return subprocess.call([blender, '-b', '--factory-startup', '-P', os.path.join(HERE, 'render_passes.py'), '--'] + args)
+    return subprocess.call([blender, '-b', '--factory-startup', '--python-exit-code', '1', '-P', os.path.join(HERE, 'render_passes.py'), '--'] + args)
 
 
 def run_pixel(args):

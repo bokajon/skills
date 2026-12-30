@@ -43,6 +43,8 @@ def inspect(server, thread_id, current):
     name = thread.get("name") or ""
     if not desktop(thread) or not name.startswith(MARK):
         return None, "not a marked Codex Desktop chat"
+    if "(handoff open)" in name.casefold() or thread.get("pinned") or thread.get("isPinned"):
+        return None, "pending handoff or pinned"
     if thread.get("status", {}).get("type") not in ("idle", "notLoaded"):
         return None, "running or unknown status"
     turn = server.latest_turn(thread_id)

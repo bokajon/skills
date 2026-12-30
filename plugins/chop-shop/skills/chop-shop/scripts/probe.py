@@ -1,6 +1,6 @@
 """Measure a source mesh so a parts file can be written from numbers, not from guessing.
 
-blender -b --factory-startup -P probe.py -- <source> [bins]
+blender -b --factory-startup --python-exit-code 1 -P probe.py -- <source> [bins]
 
 Prints, in the source axes after import (glTF files arrive with +Y up turned into Blender's +Z up; the cut script
 works in the same axes): bounding box, triangle count, number of loose islands with the largest ones (face count and

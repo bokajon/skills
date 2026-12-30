@@ -15,18 +15,20 @@ Goal: find local commits that are not on the remote and push the ones the user r
 
 Keep the output to one line per branch or worktree, with no logs and no file lists. With no remote configured, say so and stop. If the request names a remote, use it. With several remotes, ask which one to use. With a single remote not named `origin`, use it. Read every `origin` in this skill as the chosen remote. Run `git fetch --no-prune --no-tags --recurse-submodules=no origin` first, so a `fetch.prune` setting deletes nothing. It updates only remote-tracking refs. If it fails, stop and report the first error line.
 
-Push URLs: if `git remote get-url --push --all origin` prints several URLs or another URL than `git remote get-url origin`, name the push URLs in the overview and always ask the question in step 2, also for "push everything". Hide credentials in every URL you show.
+Read `git remote get-url --push --all origin` and compare it with the fetch URL. If different or multiple, identify every destination safely and require explicit approval for that exact set and the selected branches, even for "push everything". Never print credentials, secret paths, query strings or unsanitized errors. Use a distinct label for each endpoint. Stop on unknown URLs, unsafe rewrites, mirror mode or unapproved changes.
 
-- Find the default branch: `git ls-remote --symref origin HEAD` returns a `ref: refs/heads/<default>` line. `origin/HEAD` can be stale after the remote changed its default, so use it only as a fallback. If the `ref:` line is missing and `origin/HEAD` is unset, ask the user.
-- "Remote default" is `origin/<default>`, "local default" is the local branch of that name. If no local default branch exists, skip LOCAL IN DEFAULT and step 4. Take reachability from the fetched `origin/*` refs and the list of remote branches from `git ls-remote --heads origin`. A failed `ls-remote` is no answer: never read it as "branch absent", stop all pushes and report the error. A branch's topic is its name plus its last commit subject.
+Use the fetch remote for local inventory only. For each actual push URL independently, use `git ls-remote --symref <destination> HEAD` and `git ls-remote --heads <destination>`. Apply the following comparisons and counts separately using that destination's live tips, including for ON REMOTE. Never substitute tracking refs from another server. If tips are unavailable locally, a default cannot be established or any lookup fails, stop and report. Never pass credential-bearing URLs on a command line. Use a clean configured endpoint with a credential helper.
+
+- Find the default branch: `git ls-remote --symref <destination> HEAD` returns a `ref: refs/heads/<default>` line. If absent, ask the user.
+- "Remote default" is the destination's live default tip, "local default" is the local branch of that name. If no local default branch exists, skip LOCAL IN DEFAULT and step 4. Take reachability from that destination's live SHAs and the list of remote branches from `git ls-remote --heads <destination>`. A failed `ls-remote` is no answer: never read it as "branch absent", stop all pushes and report the error. A branch's topic is its name plus its last commit subject.
 - Membership is reachability only (`git merge-base --is-ancestor`, `git rev-list`).
 - Leave the default branch out of the branch categories. Step 4 handles it.
 - Give each other local branch the first matching category:
   - **SPECIAL**: `backup/*`, or a remote branch of the same name is not an ancestor of the local tip.
   - **MERGED**: in the remote default. Count only.
   - **LOCAL IN DEFAULT**: in the local default, not in the remote default. Goes with the default-branch push.
-  - **ON REMOTE**: `git ls-remote --heads origin` lists the same branch name at the same SHA, yet the branch is in neither default.
-  - **LOCAL ONLY**: everything else. These are the push candidates. Their commit count is `git rev-list --count <sha> --not <tip SHAs from git ls-remote --heads origin>`, because a remote-tracking ref can outlive a branch deleted on the remote. It is 0 for a new branch name on commits that are already on the remote.
+  - **ON REMOTE**: `git ls-remote --heads <destination>` lists the same branch name at the same SHA, yet the branch is in neither default.
+  - **LOCAL ONLY**: everything else. These are the push candidates. Their commit count is `git rev-list --count <sha> --not <tip SHAs from git ls-remote --heads <destination>>`, because a remote-tracking ref can outlive a branch deleted on the remote. It is 0 for a new branch name on commits that are already on the remote.
 - Default branch states: "ahead, fast-forward" (remote tip is an ancestor of the local tip) and "diverged" (neither tip is an ancestor of the other, keeps its local-only commit count). Test with `git merge-base --is-ancestor`.
 - For each worktree from `git worktree list`, run `git -C <path>` to count the uncommitted files. Note a detached HEAD only if `git -C <path> rev-list --count HEAD --not --branches --remotes` is above 0.
 
@@ -53,19 +55,21 @@ Rules for the answers:
 
 ## 3. Branch pushes
 
-Push each released LOCAL ONLY entry with the exact inspected SHA: `git push --no-follow-tags --recurse-submodules=no origin <sha>:refs/heads/<branch>`. Before each push, read the current remote tip with `git ls-remote --heads origin`, check how many commits the push carries and read their subject lines. If the branch does not exist on the remote yet, the push creates it. If it exists and its tip is not an ancestor of the SHA, skip the branch and report it.
+Push each released LOCAL ONLY entry with the exact inspected SHA: `git push --no-follow-tags --recurse-submodules=no origin <sha>:refs/heads/<branch>`. Before each push, recheck the full URL set and require approval for every destination. At each destination, read the current remote tip with `git ls-remote --heads <destination>`, check how many commits the push carries and read their subject lines. If the branch does not exist on the remote yet, the push creates it. If it exists and its tip is not an ancestor of the SHA, skip the branch and report it. Skip the entire branch if any destination fails preflight. After each push, even on failure, verify the exact ref and SHA separately at every destination. Report partial success per endpoint. Never retry automatically.
 
-If a push fails, report the first error line and go on to the next entry. After a hook failure, leave the hook alone and never use `--no-verify`. After an auth or network error, stop all pushes.
+If a push fails, report the sanitized first error line and go on to the next entry. After a hook failure, leave the hook alone and never use `--no-verify`. After an auth or network error, stop all pushes.
 
 Done when every released entry is pushed, rejected or skipped.
 
 ## 4. Default branch
 
-Run this step only when the user released the default branch: with "Push all", an explicit "push everything", or "Push only this one" naming the default. Compare the local and remote default tips again with a fresh `git ls-remote --heads origin`. Push only when the remote tip is an ancestor of the local default tip: `git push --no-follow-tags --recurse-submodules=no origin <sha>:refs/heads/<default>`. Before pushing, state the commit count and up to 10 subject lines. Then verify the actual remote tip with `git ls-remote --heads origin`. If the remote refuses the push because the default branch is protected, report it and suggest a pull request. If the branches diverge, explain it in two sentences and leave merge, rebase or cherry-pick to the user.
+Run this step only when the user released the default branch: with "Push all", an explicit "push everything", or "Push only this one" naming the default. Recheck the approved URL set. Apply the same preflight and partial failure rules as step 3. Compare the local and remote default tips again with a fresh `git ls-remote --heads <destination>`. Push only when the remote tip is an ancestor of the local default tip: `git push --no-follow-tags --recurse-submodules=no origin <sha>:refs/heads/<default>`. Before pushing, state the commit count and up to 10 subject lines. Then verify the actual remote tip with `git ls-remote --heads <destination>`. If the remote refuses the push because the default branch is protected, report it and suggest a pull request. If the branches diverge, explain it in two sentences and leave merge, rebase or cherry-pick to the user.
 
 ## 5. Report
 
-Run `git ls-remote --heads origin` once, then write at most five lines: pushed, already on the remote before, on the remote but in no default branch (suggest a pull request or a merge into the default), still local only or uncommitted, skipped or rejected with the reason.
+Count a branch as pushed only when all approved destinations return the released SHA.
+
+Run `git ls-remote --heads <destination>` for each destination, then write at most five lines: pushed, already on the remote before, on the remote but in no default branch (suggest a pull request or a merge into the default), still local only or uncommitted, skipped or rejected with the reason.
 
 ## Guardrails
 
