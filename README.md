@@ -1,6 +1,6 @@
 # Agent skills by Jakob Christensen
 
-33 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
+34 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
 
 ## Install
 
@@ -61,6 +61,7 @@ Agents say that numbers are measured, that layouts fit and that nothing got lost
 - [`measure-ui`](https://jakobchristensen.com/skills/measure-ui/) - Checks a web page with measured numbers instead of by eye
 - [`media-review`](https://jakobchristensen.com/skills/media-review/) - Checks generated images, audio, video and 3D models against your brief
 - [`pixel-edit`](https://jakobchristensen.com/skills/pixel-edit/) - Changes one detail and keeps every other pixel in place
+- [`recipe-book`](https://jakobchristensen.com/skills/recipe-book/) - Records how an approved result was made, so it can be repeated
 - [`unrobot`](https://jakobchristensen.com/skills/unrobot/) - Makes a text read as if a person wrote it (WIP)
 
 ### You close a chat and are not sure the work is really finished

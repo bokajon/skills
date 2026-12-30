@@ -145,6 +145,12 @@
       "homepage": "https://jakobchristensen.com/skills/pixel-edit/"
     },
     {
+      "name": "recipe-book",
+      "source": "./plugins/recipe-book",
+      "description": "Writes down how a result the user approved was made (exact values, evidence sample, what failed before, where it does not apply) so an agent can repeat it, and compares new work side by side with that evidence. Use when the user approves or praises a concrete result they have seen or heard (an image, page design, chart, 3D material, animation, sound, text output), before new work on something that may already have a recipe, when the user says \"do X the same way\", before showing a result that has a recipe, and before replacing a method that has one. Not for praise of a plan or an idea, and not for logging decisions or project status.",
+      "homepage": "https://jakobchristensen.com/skills/recipe-book/"
+    },
+    {
       "name": "reroll",
       "source": "./plugins/reroll",
       "description": "Rerolls the last answer blind by handing the user's own request word for word to a brand-new session that has never seen the rejected answer. Use with /reroll, or when the user says \"reroll\", \"ask a fresh chat\" or \"try again without seeing your answer\", or wants an unanchored second attempt at an answer they disliked (ideas, brainstorm, tips, a plan). Not for fixing a factual error in the answer (just fix it) and not for continuing work.",

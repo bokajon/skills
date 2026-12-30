@@ -1,0 +1,10 @@
+{
+  "name": "recipe-book",
+  "description": "Writes down how a result the user approved was made (exact values, evidence sample, what failed before, where it does not apply) so an agent can repeat it, and compares new work side by side with that evidence. Use when the user approves or praises a concrete result they have seen or heard (an image, page design, chart, 3D material, animation, sound, text output), before new work on something that may already have a recipe, when the user says \"do X the same way\", before showing a result that has a recipe, and before replacing a method that has one. Not for praise of a plan or an idea, and not for logging decisions or project status.",
+  "author": {
+    "name": "Jakob Christensen",
+    "url": "https://jakobchristensen.com"
+  },
+  "homepage": "https://jakobchristensen.com/skills/recipe-book/",
+  "license": "MIT"
+}
