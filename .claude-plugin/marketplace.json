@@ -91,6 +91,12 @@
       "homepage": "https://jakobchristensen.com/skills/lanes/"
     },
     {
+      "name": "last-call",
+      "source": "./plugins/last-call",
+      "description": "Saves the state of the work before the plan's usage limit (5-hour or weekly) cuts the session off, and picks it up cleanly after the reset. Reads the real numbers the tool reports, saves a handoff while there is still room, and after the reset checks what is really on disk before going on. Use when the user asks how much of the usage limit is left, says the limit is close or asks to save before it hits, when a note from this skill's hook or the tool warns about the usage limit, before starting several agents or a long unattended job, and when work goes on after a usage limit stopped it. Not for a full context window or a finished task (use fresh), not for explaining what used up the tokens, not for API rate limits in the user's own code.",
+      "homepage": "https://jakobchristensen.com/skills/last-call/"
+    },
+    {
       "name": "lie-detector",
       "source": "./plugins/lie-detector",
       "description": "Measures performance, timing, size, share, ranking and unused-code claims about software itself, with a warm-up, repeated runs, median and spread, a machine-load check and runtime values taken from the running app and not from test fixtures. Use when about to report or confirm that something is faster, slower, smaller, under a time limit, the largest, a given share of a folder or bundle, a frame rate, a load time, or unused or dead code. For a single fixed fact that can be read directly (a line count, one file's size) one command is enough and no repetition applies. It does not review other people's claims or reports.",

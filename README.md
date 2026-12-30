@@ -1,6 +1,6 @@
 # Agent skills by Jakob Christensen
 
-34 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
+35 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
 
 ## Install
 
@@ -69,6 +69,7 @@ Agents say that numbers are measured, that layouts fit and that nothing got lost
 Forgotten commits, unpushed branches and half-done follow-ups hide behind a chat that looks complete. These skills check the state and hand the rest over to a fresh session.
 
 - [`fresh`](https://jakobchristensen.com/skills/fresh/) - Spots when a session gets too long and hands the work to a fresh one
+- [`last-call`](https://jakobchristensen.com/skills/last-call/) - Saves your work before the usage limit cuts it off
 - [`strays`](https://jakobchristensen.com/skills/strays/) - Finds commits you never pushed, and pushes them after your OK
 - [`stamped`](https://jakobchristensen.com/skills/stamped/) - Marks completed chats automatically
 - [`am-i-done`](https://jakobchristensen.com/skills/am-i-done/) - Checks whether the whole task is finished before you close the chat

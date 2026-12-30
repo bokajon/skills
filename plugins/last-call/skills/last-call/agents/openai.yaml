@@ -1,0 +1,4 @@
+interface:
+  display_name: "Last Call"
+  short_description: "Saves your work before the usage limit hits"
+  default_prompt: "Use $last-call to check how close I am to my usage limit and save the state if it is close."
