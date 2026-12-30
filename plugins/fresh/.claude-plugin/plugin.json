@@ -1,6 +1,6 @@
 {
   "name": "fresh",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Use Fresh Pause for a normal handoff followed by an idle new chat. Ends a long or finished session cleanly - writes a handoff file without asking, names the model and effort for the next session, numbers the sessions of one task (part 1, part 2, ...) so the newest is always clear, and offers a fresh one. Also resumes work from a handoff file or after a crash or stop: it checks the real state first, names every difference from the handoff, then continues. Use at a natural break when the context is large (about 150k tokens with a limited startup exception), after a pause of over an hour on a context of 60k tokens or more, when the user moves to a different task with unfinished work behind and the context is already large, after image-heavy work, or when a task is merged and other work follows. Resume from saved or pasted handoffs and after interruptions. Not for sessions with nothing to carry over, and never before the current request is done.",
   "author": {
     "name": "Jakob Christensen",

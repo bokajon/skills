@@ -21,6 +21,8 @@ For example, read a known failing test yourself. For a failure that spans three 
 
 Start each stage once its inputs are ready. Verify its output before starting dependent work. Continue independent work while a helper runs. Only rely on a later notification if the tool can resume the session. Otherwise use its wait or status mechanism. If you lose contact, report the gap.
 
+Do not wait for helpers or long jobs with a large context: once the prompt cache has expired, each wake-up writes the whole context again. When only waiting is left, write down the state and let a fresh session take the result.
+
 ## 2. Choose model and effort
 
 Choose the least expensive available model likely to pass the check for this task. Follow user and project requirements first. For effort, use the tool's current recommendation for that model, or its default if no guidance is available. Even a low-cost model may work best at high effort.
@@ -57,6 +59,7 @@ Check what context, tools and permissions the helper actually receives. A fork m
 
 A useful brief covers these points.
 
+- State the task's complexity (low, medium or high) and choose the model and effort by it.
 - Give a checkable goal, the exact files or area in scope, shared conventions and any actions that need separate authorization. A brief cannot enforce access limits. Use read-only tools for a search or review when available.
 - For implementation or search, include what you already checked. For an independent review, leave out your hypothesis and preferred answer.
 - Give writers separate workspaces based on the intended commit and nonoverlapping file lists. Account for shared lockfiles and generated output. Serialize writes when isolation is unavailable.
