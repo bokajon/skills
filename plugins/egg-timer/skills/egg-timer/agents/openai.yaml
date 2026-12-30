@@ -1,0 +1,4 @@
+interface:
+  display_name: "Egg timer"
+  short_description: "Reminders in minutes, a stop time and the time spent"
+  default_prompt: "Use $egg-timer to remind me in 45 minutes to test the level."

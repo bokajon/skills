@@ -55,6 +55,12 @@
       "homepage": "https://jakobchristensen.com/skills/cold-case/"
     },
     {
+      "name": "egg-timer",
+      "source": "./plugins/egg-timer",
+      "description": "Reminds the user in minutes or hours, keeps a stop time for the working day and tells how long they have been at it. Use it first, before any scheduled task or calendar tool, when the user wants a reminder within the next 24 hours: its Windows popup comes even when the app is closed. Also use it whenever the user says how much time they have left or when they have to stop, even if the message asks for something else too, and when they ask about the time spent. English or German, for example \"remind me in 45 minutes to test the level\", \"tell me at 3 pm\", \"I have 30 minutes left\", \"I need to stop at six\", \"how long have I been at this?\", \"which timers are running?\", \"cancel the timer\", \"erinnere mich in 45 Minuten\", \"sag mir um drei Bescheid\", \"ich hab noch 30 Minuten\", \"um sechs ist Schluss\", \"wie lange sitze ich schon dran?\". Not for dates further away (a calendar), not for recurring jobs, not for making the agent wait for a build or test, and never for break tips nobody asked for.",
+      "homepage": "https://jakobchristensen.com/skills/egg-timer/"
+    },
+    {
       "name": "fingerprints",
       "source": "./plugins/fingerprints",
       "description": "Checks a folder before it is shared or published, most often a skill folder. Runs a bundled script that finds private words, absolute and home paths, email addresses, keys and tokens, and for a skill folder also wrong or missing SKILL.md fields and terms that belong to one tool, then reports what to fix. Use when the user is about to share, publish, zip or push a skill, repository, project or site folder, or asks whether it is safe to release. Not a replacement for a dedicated secret scanner, and not for judging whether the content is any good.",
