@@ -3,13 +3,13 @@
 
 Standard library only, no network access. Everything lives in ~/.egg-timer (or EGG_HOME).
 
-  add     --in 45m | --at 15:20   --text T | --text-file F   [--lang en|de]
-  stop    --in 30m | --at 18:00   [--warn 10m] [--lang en|de]     one stop time, a new one replaces the old
+  add     --in 45m | --at 15:20   --text T | --text-file F   [--lang CODE]
+  stop    --in 30m | --at 18:00   [--warn 10m] [--lang CODE]     one stop time, a new one replaces the old
   list
   cancel  ID | --all
   worked                       how long the user has been writing, with the gaps (needs the hook)
   wait    ID [--warn]          blocks until that timer (or its early warning) is due, for a background job
-  test    [--lang en|de]       shows one popup now
+  test    [--lang CODE]       shows one popup now
   install | uninstall          adds or removes the Claude Code hook in the user-level settings.json
   hook                         called by Claude Code on every message
   ring    ID [--warn]          called by the Windows Task Scheduler
@@ -35,8 +35,25 @@ KEEP_BEATS = dt.timedelta(hours=48)
 TASK_FOLDER = "\\EggTimer\\"
 POWERSHELL_APP = "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe"
 TEXT = {
-    "en": {"stop": "Time to stop", "warn": "{n} min left until {t}", "test": "The popup works.", "ok": "OK"},
-    "de": {"stop": "Feierabend", "warn": "Noch {n} Min. bis {t}", "test": "Die Meldung funktioniert.", "ok": "OK"},
+    "en": {"stop": "Time to stop", "warn": "{n} min left until {t}", "test": "The popup works.", "ok": "Got it"},
+    "de": {"stop": "Feierabend", "warn": "Noch {n} Min. bis {t}", "test": "Die Meldung funktioniert.", "ok": "Alles klar"},
+    "fr": {"stop": "C'est l'heure d'arrêter", "warn": "Encore {n} min jusqu'à {t}", "test": "La notification fonctionne.", "ok": "Compris"},
+    "es": {"stop": "Hora de parar", "warn": "Quedan {n} min hasta las {t}", "test": "La notificación funciona.", "ok": "Entendido"},
+    "it": {"stop": "È ora di smettere", "warn": "Ancora {n} min fino alle {t}", "test": "La notifica funziona.", "ok": "Ho capito"},
+    "pt": {"stop": "Hora de parar", "warn": "Faltam {n} min até às {t}", "test": "A notificação funciona.", "ok": "Entendi"},
+    "nl": {"stop": "Tijd om te stoppen", "warn": "Nog {n} min tot {t}", "test": "De melding werkt.", "ok": "Begrepen"},
+    "sv": {"stop": "Dags att sluta", "warn": "{n} min kvar till {t}", "test": "Aviseringen fungerar.", "ok": "Uppfattat"},
+    "da": {"stop": "Tid til at stoppe", "warn": "{n} min tilbage til {t}", "test": "Notifikationen virker.", "ok": "Forstået"},
+    "nb": {"stop": "På tide å slutte", "warn": "{n} min igjen til {t}", "test": "Varselet fungerer.", "ok": "Skjønner"},
+    "pl": {"stop": "Pora kończyć", "warn": "Jeszcze {n} min do {t}", "test": "Powiadomienie działa.", "ok": "Rozumiem"},
+    "cs": {"stop": "Čas skončit", "warn": "Ještě {n} min do {t}", "test": "Oznámení funguje.", "ok": "Rozumím"},
+    "tr": {"stop": "Bırakma zamanı", "warn": "{t} saatine {n} dk kaldı", "test": "Bildirim çalışıyor.", "ok": "Anladım"},
+    "ru": {"stop": "Пора заканчивать", "warn": "Осталось {n} мин до {t}", "test": "Уведомление работает.", "ok": "Понятно"},
+    "uk": {"stop": "Час закінчувати", "warn": "Залишилося {n} хв до {t}", "test": "Сповіщення працює.", "ok": "Зрозуміло"},
+    "ja": {"stop": "終了の時間です", "warn": "{t}まであと{n}分", "test": "通知は正常に動作しています。", "ok": "了解"},
+    "ko": {"stop": "마칠 시간입니다", "warn": "{t}까지 {n}분 남았습니다", "test": "알림이 작동합니다.", "ok": "확인"},
+    "zh": {"stop": "该收工了", "warn": "距离 {t} 还有 {n} 分钟", "test": "通知正常。", "ok": "知道了"},
+    "zh-tw": {"stop": "該收工了", "warn": "距離 {t} 還有 {n} 分鐘", "test": "通知正常。", "ok": "知道了"},
 }
 
 
@@ -211,6 +228,24 @@ def unschedule(ids):
     if os.name == "nt" and ids:
         powershell(PS_UNREGISTER, EGG_FOLDER=TASK_FOLDER,
                    EGG_TASK=",".join(n for i in ids for n in (f"egg-{i}", f"egg-{i}-warn")))
+
+
+def pick_lang(name):
+    """The key in TEXT for a language name such as de_AT, English when there is no translation."""
+    name = (name or "").lower().replace("_", "-")
+    if name in ("zh-hk", "zh-mo") or name.startswith("zh-hant"):
+        name = "zh-tw"
+    name = {"no": "nb", "nn": "nb"}.get(name.split("-")[0], name)
+    return name if name in TEXT else name.split("-")[0] if name.split("-")[0] in TEXT else "en"
+
+
+def windows_lang():
+    """The display language of Windows. Elsewhere there is no popup, so English is enough."""
+    if os.name != "nt":
+        return "en"
+    import ctypes
+    import locale
+    return pick_lang(locale.windows_locale.get(ctypes.windll.kernel32.GetUserDefaultUILanguage()))
 
 
 def toast_xml(text, lang):
@@ -529,7 +564,7 @@ def main():
         g = c.add_mutually_exclusive_group(required=True)
         g.add_argument("--in", dest="span")
         g.add_argument("--at")
-        c.add_argument("--lang", choices=sorted(TEXT), default="en")
+        c.add_argument("--lang", type=pick_lang, default=windows_lang())
         if name == "add":
             g = c.add_mutually_exclusive_group(required=True)
             g.add_argument("--text")
@@ -543,7 +578,7 @@ def main():
         c = sub.add_parser(name)
         c.add_argument("id", type=int)
         c.add_argument("--warn", action="store_true")
-    sub.add_parser("test").add_argument("--lang", choices=sorted(TEXT), default="en")
+    sub.add_parser("test").add_argument("--lang", type=pick_lang, default=windows_lang())
     for name in ("list", "worked", "install", "uninstall", "hook"):
         sub.add_parser(name)
     a = p.parse_args()
