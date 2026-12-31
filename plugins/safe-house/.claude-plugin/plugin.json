@@ -1,0 +1,10 @@
+{
+  "name": "safe-house",
+  "description": "Back up all git work on this computer to separate private repositories every day - every branch, tag and stash plus the uncommitted changes of every worktree - after a check that strangers cannot read the target and no file matches a known secret pattern. A branch with a finding is saved as a copy without the affected files and the history since they appeared. Once a day it also test-restores one repository, and new projects can be taken in by themselves. Use when the user wants an automatic or off-site backup of their repositories, fears losing uncommitted or unpushed work to a broken disk, asks whether the backup still runs, or needs work restored from it. Not for pushing finished commits to the normal remote once (strays does that), not for files outside git, and not for opening pull requests.",
+  "author": {
+    "name": "Jakob Christensen",
+    "url": "https://jakobchristensen.com"
+  },
+  "homepage": "https://jakobchristensen.com/skills/safe-house/",
+  "license": "MIT"
+}

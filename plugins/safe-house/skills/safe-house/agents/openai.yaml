@@ -1,0 +1,5 @@
+interface:
+  display_name: "Safe House"
+  short_description: "Daily private backup of all branches and open work"
+policy:
+  allow_implicit_invocation: true

@@ -175,6 +175,12 @@
       "homepage": "https://jakobchristensen.com/skills/reroll/"
     },
     {
+      "name": "safe-house",
+      "source": "./plugins/safe-house",
+      "description": "Back up all git work on this computer to separate private repositories every day - every branch, tag and stash plus the uncommitted changes of every worktree - after a check that strangers cannot read the target and no file matches a known secret pattern. A branch with a finding is saved as a copy without the affected files and the history since they appeared. Once a day it also test-restores one repository, and new projects can be taken in by themselves. Use when the user wants an automatic or off-site backup of their repositories, fears losing uncommitted or unpushed work to a broken disk, asks whether the backup still runs, or needs work restored from it. Not for pushing finished commits to the normal remote once (strays does that), not for files outside git, and not for opening pull requests.",
+      "homepage": "https://jakobchristensen.com/skills/safe-house/"
+    },
+    {
       "name": "sprite-shop",
       "source": "./plugins/sprite-shop",
       "description": "Render the animation clips of a 3D model (GLB or FBX, a Mixamo figure, a model from an auto-rigger or the node clips of chop-shop) in Blender as a pixel-art sprite sheet with a fixed palette, light steps, a 1 px outline and stepped motion, plus single frames, a lossless animated WebP and an atlas file for an engine. Use when a 3D character, vehicle or prop with clips must become 2D game sprites, when a 3D walk cycle should look hand-drawn, or when a pixel figure flickers from frame to frame. Not for modeling, rigging or making the clips (use an auto-rigger or chop-shop), not for photoreal renders, not for hand-painted pixel art.",
