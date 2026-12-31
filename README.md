@@ -75,7 +75,7 @@ Forgotten commits, unpushed branches and half-done follow-ups hide behind a chat
 - [`stamped`](https://jakobchristensen.com/skills/stamped/) - Marks completed chats automatically
 - [`fresh`](https://jakobchristensen.com/skills/fresh/) - Spots when a session gets too long and hands the work to a fresh one
 - [`last-call`](https://jakobchristensen.com/skills/last-call/) - Saves your work before the usage limit cuts it off
-- [`safe-house`](https://jakobchristensen.com/skills/safe-house/) - Saves your work before the usage limit cuts it off
+- [`safe-house`](https://jakobchristensen.com/skills/safe-house/) - Saves your work before a broken disk takes it
 
 ### Old sessions, worktrees and files pile up and eat your disk
 
