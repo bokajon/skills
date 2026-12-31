@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lineup"
+  short_description: "Clearly different versions, numbered, side by side"
+  default_prompt: "Use $lineup to make four clearly different versions of this and put them on one comparison page."
