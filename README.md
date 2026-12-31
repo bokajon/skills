@@ -60,7 +60,7 @@ Agents say that numbers are measured, that layouts fit and that nothing got lost
 - [`lie-detector`](https://jakobchristensen.com/skills/lie-detector/) - Makes your agent measure claims like “faster”, “smaller” or “unused”
 - [`blindfold`](https://jakobchristensen.com/skills/blindfold/) - Blind-tests whether a changed prompt really is better
 - [`measure-ui`](https://jakobchristensen.com/skills/measure-ui/) - Checks a web page with measured numbers instead of by eye
-- [`pixel-edit`](https://jakobchristensen.com/skills/pixel-edit/) - Changes one detail and keeps every other pixel in place
+- [`pixel-edit`](https://jakobchristensen.com/skills/pixel-edit/) - Changes one detail in an image and keeps every other pixel
 - [`media-review`](https://jakobchristensen.com/skills/media-review/) - Checks generated images, audio, video and 3D models against your brief
 - [`recipe-book`](https://jakobchristensen.com/skills/recipe-book/) - Records how an approved result was made, so it can be repeated
 - [`fingerprints`](https://jakobchristensen.com/skills/fingerprints/) - Checks a folder for names, paths and keys before you share it
