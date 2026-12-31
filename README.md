@@ -72,7 +72,7 @@ Forgotten commits, unpushed branches and half-done follow-ups hide behind a chat
 
 - [`am-i-done`](https://jakobchristensen.com/skills/am-i-done/) - Checks whether the whole task is finished before you close the chat
 - [`strays`](https://jakobchristensen.com/skills/strays/) - Finds commits you never pushed, and pushes them after your OK
-- [`stamped`](https://jakobchristensen.com/skills/stamped/) - Marks completed chats automatically
+- [`case-closed`](https://jakobchristensen.com/skills/case-closed/) - Marks completed chats automatically
 - [`fresh`](https://jakobchristensen.com/skills/fresh/) - Spots when a session gets too long and hands the work to a fresh one
 - [`last-call`](https://jakobchristensen.com/skills/last-call/) - Saves your work before the usage limit cuts it off
 - [`safe-house`](https://jakobchristensen.com/skills/safe-house/) - Backs up your Git projects daily, including work in progress

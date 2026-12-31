@@ -58,7 +58,7 @@ def main():
     try:
         run(json.load(sys.stdin))
     except (OSError, ValueError, KeyError, RpcError) as error:
-        print(json.dumps({"systemMessage": f"Stamped: {error}"}, ensure_ascii=True))
+        print(json.dumps({"systemMessage": f"Case Closed: {error}"}, ensure_ascii=True))
     else:
         print("{}")
 

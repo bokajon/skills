@@ -70,7 +70,7 @@ You are done only when every item is done, skipped or failed. A step whose comma
 
 1. Run the project's full check once and write its result into the log.
 2. Send a notification where a notification tool exists.
-3. If the `stamped` skill is installed, seal the session once the report is final and nothing waits for the user (otherwise put `✓ ` at the start of the session title). Start with the plain steps done, from the task list in one line, then build the report of decisions from the log file only, never from memory, in this order, one numbered line per entry, color first, each with its logged details (🟡 and 🟢: question, choice, reason, commit), so "undo number 3" works without a question:
+3. If the `case-closed` skill is installed, seal the session once the report is final and nothing waits for the user (otherwise put `✓ ` at the start of the session title). Start with the plain steps done, from the task list in one line, then build the report of decisions from the log file only, never from memory, in this order, one numbered line per entry, color first, each with its logged details (🟡 and 🟢: question, choice, reason, commit), so "undo number 3" works without a question:
    - 🟠 skipped, I need you (decision or action, with link or exact command). **Every 🟠 line also carries the clickable link to the chat that holds the open point** (in the Claude desktop app `[session title](#local_<id>)` with the id from the session list), so the user opens it with one click. A 🟠 line without that link is not finished. Where an open point belongs to no chat, say "no chat" instead of leaving the link out silently.
    - 🔴 failed (what was tried)
    - 🟡 decided by me, other things build on it (look at these first, changing costs rework)

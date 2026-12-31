@@ -1,4 +1,4 @@
-"""Install the two Stamped user hooks, preserving existing files and trust settings."""
+"""Install the two Case Closed user hooks, preserving existing files and trust settings."""
 import argparse
 import datetime
 import json
@@ -44,7 +44,7 @@ def main():
     instruction = (f"When every requested task is completed and verified, end the final response with "
                    f"{args.closing} as its own plain final paragraph. Reserve this exact closing for "
                    "completed work. Open questions, blockers, failed checks, pending work or unanswered "
-                   "approvals must end without it. The Stamped Stop hook reads this closing paragraph.")
+                   "approvals must end without it. The Case Closed Stop hook reads this closing paragraph.")
     original = agents.read_text(encoding="utf-8-sig") if agents.exists() else ""
     start = "<!-- stamped-completion -->"
     end = "<!-- /stamped-completion -->"

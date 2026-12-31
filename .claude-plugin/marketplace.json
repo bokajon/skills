@@ -37,6 +37,12 @@
       "homepage": "https://jakobchristensen.com/skills/bouncer/"
     },
     {
+      "name": "case-closed",
+      "source": "./plugins/case-closed",
+      "description": "Seal a fully completed chat with a leading check mark and a short closing report. On local Windows Codex Desktop, the global Stop and UserPromptSubmit hooks set and clear the mark automatically. Use for finishing or sealing a session, never while work remains open.",
+      "homepage": "https://jakobchristensen.com/skills/case-closed/"
+    },
+    {
       "name": "cheap-agents",
       "source": "./plugins/cheap-agents",
       "description": "Decides when to delegate, picks a cost-effective model and effort, briefs helpers and verifies results. Use when work has independent parts, involves long searches or reading, can run in parallel or in the background, or the user requests subagents, fewer tokens or lower costs. Not for tasks that take only a few tool calls.",
@@ -51,7 +57,7 @@
     {
       "name": "cleanup-crew",
       "source": "./plugins/cleanup-crew",
-      "description": "Runs the whole tidy-up in one fixed order by conducting six single skills - strays, attic, tidy-sessions, tidy-worktrees (a second time after the questions), cold-case, stamped, attic (a second time after the seals). Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes \"show only\" (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.",
+      "description": "Runs the whole tidy-up in one fixed order by conducting six single skills - strays, attic, tidy-sessions, tidy-worktrees (a second time after the questions), cold-case, case-closed, attic (a second time after the seals). Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes \"show only\" (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.",
       "homepage": "https://jakobchristensen.com/skills/cleanup-crew/"
     },
     {
@@ -185,12 +191,6 @@
       "source": "./plugins/sprite-shop",
       "description": "Render the animation clips of a 3D model (GLB or FBX, a Mixamo figure, a model from an auto-rigger or the node clips of chop-shop) in Blender as a pixel-art sprite sheet with a fixed palette, light steps, a 1 px outline and stepped motion, plus single frames, a lossless animated WebP and an atlas file for an engine. Use when a 3D character, vehicle or prop with clips must become 2D game sprites, when a 3D walk cycle should look hand-drawn, or when a pixel figure flickers from frame to frame. Not for modeling, rigging or making the clips (use an auto-rigger or chop-shop), not for photoreal renders, not for hand-painted pixel art.",
       "homepage": "https://jakobchristensen.com/skills/sprite-shop/"
-    },
-    {
-      "name": "stamped",
-      "source": "./plugins/stamped",
-      "description": "Seal a fully completed chat with a leading check mark and a short closing report. On local Windows Codex Desktop, the global Stop and UserPromptSubmit hooks set and clear the mark automatically. Use for finishing or sealing a session, never while work remains open.",
-      "homepage": "https://jakobchristensen.com/skills/stamped/"
     },
     {
       "name": "strays",

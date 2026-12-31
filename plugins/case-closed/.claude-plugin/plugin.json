@@ -1,10 +1,10 @@
 {
-  "name": "stamped",
+  "name": "case-closed",
   "description": "Seal a fully completed chat with a leading check mark and a short closing report. On local Windows Codex Desktop, the global Stop and UserPromptSubmit hooks set and clear the mark automatically. Use for finishing or sealing a session, never while work remains open.",
   "author": {
     "name": "Jakob Christensen",
     "url": "https://jakobchristensen.com"
   },
-  "homepage": "https://jakobchristensen.com/skills/stamped/",
+  "homepage": "https://jakobchristensen.com/skills/case-closed/",
   "license": "MIT"
 }

@@ -18,7 +18,7 @@ For each associated worktree inspect branch and status including untracked and i
 
 ## Windows Codex Desktop
 
-Install the complete skill folder including `scripts/`. Python 3 and the local Desktop-bundled `codex` executable must be on PATH. Use the same closing language as Stamped (set by its Windows installer, default `Done.`, German `Fertig.`).
+Install the complete skill folder including `scripts/`. Python 3 and the local Desktop-bundled `codex` executable must be on PATH. Use the same closing language as Case Closed (set by its Windows installer, default `Done.`, German `Fertig.`).
 
 - `/attic dry-run` or `/attic preview` runs only the read-only preview and never changes titles, pins or archive state. `/attic` or an explicit archive request authorizes archiving only verified candidates.
 - Run `python scripts/attic_preview.py --current <CODEX_THREAD_ID>` from this skill directory. Require the exact current ID (environment or native current-thread context). The script pages through local app-server `thread/list`, reads each candidate via `thread/read`, checks its latest turn via `thread/turns/list`, and recursively checks spawned and attached dependent threads. It finds only leading ✅ titles whose latest successful final answer ends with the configured exact standalone paragraph. It rejects the current chat, active/error status, missing state and unfinished descendants. It sorts deepest first. `--only <id>` provides a read-only recheck of a single candidate. Use it for an isolated test.

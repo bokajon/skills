@@ -1,5 +1,5 @@
 ---
-name: stamped
+name: case-closed
 license: MIT
 description: Seal a fully completed chat with a leading check mark and a short closing report. On local Windows Codex Desktop, the global Stop and UserPromptSubmit hooks set and clear the mark automatically. Use for finishing or sealing a session, never while work remains open.
 compatibility: Windows Codex Desktop with Python 3, local codex app-server and trusted hooks. Claude Code Desktop with get_session, set_session_title and mark_completed.
@@ -8,17 +8,17 @@ metadata:
   source: "https://jakobchristensen.com"
 ---
 
-# Stamped
+# Case Closed
 
 Goal: a finished session says so where the user looks first, the title in the session list. The check mark goes at the start, because titles get cut off at the end in a narrow sidebar.
 
 ## Windows Codex Desktop
 
-The global Stamped hooks use the official local app-server protocol. Install the entire skill folder (including `scripts/`), ensure Python 3 and the Desktop-bundled `codex` executable are on PATH, then run `python scripts/install_windows.py --closing Done.` (use `--closing Fertig.` for German) from this skill folder. Run the installer only with the user's approval to change global instructions and hooks. It preserves existing hook groups and creates a backup. Review and trust the two new command hooks in Codex (`/hooks` in the CLI where available, or the Desktop hook review). Restart the app if the configuration is not refreshed. Do not edit the hook trust records yourself.
+The global Case Closed hooks use the official local app-server protocol. Install the entire skill folder (including `scripts/`), ensure Python 3 and the Desktop-bundled `codex` executable are on PATH, then run `python scripts/install_windows.py --closing Done.` (use `--closing Fertig.` for German) from this skill folder. Run the installer only with the user's approval to change global instructions and hooks. It preserves existing hook groups and creates a backup. Review and trust the two new command hooks in Codex (`/hooks` in the CLI where available, or the Desktop hook review). Restart the app if the configuration is not refreshed. Do not edit the hook trust records yourself.
 
 For every completed task, apply the conditions below and end with the configured closing word as its own plain final paragraph. The synchronous Stop hook reads `last_assistant_message`, reads the exact local session and its latest turn, and prepends `✅ ` to its existing name using `thread/name/set`. It normalizes repeated leading ticks. A new user prompt removes the leading completion mark before the agent responds. A Stop without the closing paragraph also removes a stale mark. If the title is absent or the session cannot be identified, the hook leaves it alone. Never infer completion from an old tick. The hook relies on the closing paragraph as the agent's assertion that every completion condition was checked. The separate Attic skill checks the completed turn again before archiving.
 
-On Windows Codex Desktop, the Stop hook performs the rename after the final response. Do not use the legacy Claude tools or claim a separate completion marker. If hooks are unavailable or pending trust, report that. To seal another chat, use the native Desktop read and title tools only after verifying the latest successful final answer and no open work. Use the same `✅ ` prefix. Never archive in Stamped.
+On Windows Codex Desktop, the Stop hook performs the rename after the final response. Do not use the legacy Claude tools or claim a separate completion marker. If hooks are unavailable or pending trust, report that. To seal another chat, use the native Desktop read and title tools only after verifying the latest successful final answer and no open work. Use the same `✅ ` prefix. Never archive in Case Closed.
 
 ## When to seal
 
@@ -57,4 +57,4 @@ The check mark says "finished now", and a skill that archives ticked sessions ma
 
 ## Works with
 
-Other skills may call this one: a handoff skill sealing the session it hands over from, a "can I close this chat" check on a green result, an away-mode report at its end, a session-tidying skill reading the check mark as one more sign of "finished". Claude integrations keep using `✓ `. On Codex use the configured closing paragraph and Stamped hook to set `✅ `.
+Other skills may call this one: a handoff skill sealing the session it hands over from, a "can I close this chat" check on a green result, an away-mode report at its end, a session-tidying skill reading the check mark as one more sign of "finished". Claude integrations keep using `✓ `. On Codex use the configured closing paragraph and Case Closed hook to set `✅ `.

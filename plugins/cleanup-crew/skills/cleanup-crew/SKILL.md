@@ -1,7 +1,7 @@
 ---
 name: cleanup-crew
 license: MIT
-description: Runs the whole tidy-up in one fixed order by conducting six single skills - strays, attic, tidy-sessions, tidy-worktrees (a second time after the questions), cold-case, stamped, attic (a second time after the seals). Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes "show only" (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.
+description: Runs the whole tidy-up in one fixed order by conducting six single skills - strays, attic, tidy-sessions, tidy-worktrees (a second time after the questions), cold-case, case-closed, attic (a second time after the seals). Reads everything first, then asks its questions bundled. Use with /cleanup-crew, or when the user asks to clean up everything at once. Modes "show only" (changes nothing) and away mode. Not a replacement for the single skills and not for one clean-up alone.
 compatibility: Claude desktop app (Code tab) for the session steps, git for the repository steps. Needs the six single skills installed.
 metadata:
   author: "Jakob Christensen"
@@ -63,11 +63,11 @@ Only if the 4b answers archived sessions: run step 4 once more, for the worktree
 
 Read `cold-case` Cost, steps 2 to 7 and Rules, working from the waiting sessions of step 3 (start cards need its `limit: 40` read-back). Boxes and delivery warning as there. Its "R" rule applies. Away mode: skip, list the questions.
 
-## Step 9: stamped
+## Step 9: case-closed
 
-Seal the unticked leaves of ticked chains (`stamped` "Sealing another session"): the sessions that step 2 reported as kept because a descendant is not ticked. Read their events once, apply the handed-over rule (dated points in the project's open list) and the series rule (a part whose follow-up runs or is finished), and seal only those that hold. In away or show-only mode, list them as "would seal" and change nothing. Write the sealed sessions to the state file: they are the input of step 10.
+Seal the unticked leaves of ticked chains (`case-closed` "Sealing another session"): the sessions that step 2 reported as kept because a descendant is not ticked. Read their events once, apply the handed-over rule (dated points in the project's open list) and the series rule (a part whose follow-up runs or is finished), and seal only those that hold. In away or show-only mode, list them as "would seal" and change nothing. Write the sealed sessions to the state file: they are the input of step 10.
 
-This session itself is sealed last, with the final report after step 10, and only when its conditions hold (`stamped` "When to seal"): nothing waiting, nothing running, git clean. An open question or a pending push means no seal.
+This session itself is sealed last, with the final report after step 10, and only when its conditions hold (`case-closed` "When to seal"): nothing waiting, nothing running, git clean. An open question or a pending push means no seal.
 
 ## Step 10: attic again
 
