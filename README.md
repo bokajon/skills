@@ -62,7 +62,7 @@ Agents say that numbers are measured, that layouts fit and that nothing got lost
 - [`measure-ui`](https://jakobchristensen.com/skills/measure-ui/) - Checks a web page with measured numbers instead of by eye
 - [`pixel-edit`](https://jakobchristensen.com/skills/pixel-edit/) - Changes one detail in an image and keeps every other pixel
 - [`media-review`](https://jakobchristensen.com/skills/media-review/) - Checks generated images, audio, video and 3D models against your brief
-- [`recipe-book`](https://jakobchristensen.com/skills/recipe-book/) - Records how an approved result was made, so it can be repeated
+- [`recipe-book`](https://jakobchristensen.com/skills/recipe-book/) - Brings feedback from earlier work into new chats
 - [`fingerprints`](https://jakobchristensen.com/skills/fingerprints/) - Checks a folder for names, paths and keys before you share it
 - [`unrobot`](https://jakobchristensen.com/skills/unrobot/) - Makes a text read as if a person wrote it (WIP)
 

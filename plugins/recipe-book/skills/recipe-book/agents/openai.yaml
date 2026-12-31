@@ -1,4 +1,4 @@
 interface:
   display_name: "Recipe Book"
-  short_description: "Records how an approved result was made"
-  default_prompt: "Use $recipe-book to write down how the result I just approved was made."
+  short_description: "Reuses feedback and approved methods in new work"
+  default_prompt: "Use $recipe-book to find relevant feedback and test the new result."
