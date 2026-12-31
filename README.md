@@ -1,6 +1,6 @@
 # Agent skills by Jakob Christensen
 
-36 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
+37 free skills for people who run several coding agent sessions at once and want them to stay fast, apart and honest. Every skill comes from a problem I ran into in my own daily work with coding agents. More at https://jakobchristensen.com.
 
 ## Install
 
@@ -47,6 +47,7 @@ Parallel sessions can overwrite each other's work, a blocker can stall a run, an
 - [`lanes`](https://jakobchristensen.com/skills/lanes/) - Keeps agent sessions from overwriting each other's work in one repo
 - [`egg-timer`](https://jakobchristensen.com/skills/egg-timer/) - Reminds you at the right minute and keeps your stop time
 - [`touch-grass`](https://jakobchristensen.com/skills/touch-grass/) - Works through your plan alone while you are away, then reports back
+- [`bouncer`](https://jakobchristensen.com/skills/bouncer/) - Lets only one heavy job run at a time on your computer
 - [`workaround`](https://jakobchristensen.com/skills/workaround/) - Finds another route when the direct one is blocked
 - [`reroll`](https://jakobchristensen.com/skills/reroll/) - Asks again in a new chat that never saw the first answer
 - [`lineup`](https://jakobchristensen.com/skills/lineup/) - Shows you truly different versions side by side, so you can pick one

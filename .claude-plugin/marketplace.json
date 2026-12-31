@@ -31,6 +31,12 @@
       "homepage": "https://jakobchristensen.com/skills/blindfold/"
     },
     {
+      "name": "bouncer",
+      "source": "./plugins/bouncer",
+      "description": "Lets only one heavy job run at a time on this computer, across all agent sessions and terminals of one user account: a bundled script makes every other heavy command wait in line, lets short runs go first and recovers when a queued process dies. Use before starting a large local build, full test suite, render, bake, video encode, training or local model run when other sessions may work on the same machine, when the machine froze or ran out of memory from parallel runs, or when the user asks to stop sessions from running heavy jobs at the same time. Not about access rights or entry checks, not for server or CI job queues, not for keeping sessions' git changes apart (that is /lanes), and not for light commands, dev servers or watchers.",
+      "homepage": "https://jakobchristensen.com/skills/bouncer/"
+    },
+    {
       "name": "cheap-agents",
       "source": "./plugins/cheap-agents",
       "description": "Decides when to delegate, picks a cost-effective model and effort, briefs helpers and verifies results. Use when work has independent parts, involves long searches or reading, can run in parallel or in the background, or the user requests subagents, fewer tokens or lower costs. Not for tasks that take only a few tool calls.",

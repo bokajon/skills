@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bouncer"
+  short_description: "Heavy builds and renders wait in line, one at a time"
+  default_prompt: "Use $bouncer to run the full build when the machine is free."
